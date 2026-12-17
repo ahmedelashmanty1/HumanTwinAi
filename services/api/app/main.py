@@ -8,6 +8,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app import __version__
+from app.auth.router import router as auth_router
 from app.common.errors import install_error_handlers
 from app.common.logging import configure_logging, install_request_middleware
 from app.core.config import get_settings
@@ -15,6 +16,9 @@ from app.db.session import dispose_engine
 from app.health.router import router as health_router
 from app.jobs.router import router as jobs_router
 from app.kg.bridge import get_kg
+from app.profile.router import router as profile_router
+from app.records.medications import router as medications_router
+from app.twin.router import router as twin_router
 
 
 @asynccontextmanager
@@ -42,6 +46,10 @@ def create_app() -> FastAPI:
     install_request_middleware(app)
     install_error_handlers(app)
     app.include_router(health_router)
+    app.include_router(auth_router)
+    app.include_router(profile_router)
+    app.include_router(medications_router)
+    app.include_router(twin_router)
     app.include_router(jobs_router)
     return app
 

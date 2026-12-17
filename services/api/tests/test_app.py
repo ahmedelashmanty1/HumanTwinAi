@@ -77,18 +77,30 @@ def test_request_id_is_echoed_when_valid(client: TestClient) -> None:
     assert r.headers["x-request-id"] != "bad id with spaces"
 
 
-def test_create_requires_idempotency_key(client: TestClient) -> None:
-    r = client.post("/api/v1/jobs/ping")
-    assert r.status_code == 400 and r.json()["code"] == "idempotency_key_required"
-    r = client.post("/api/v1/jobs/ping", headers={"Idempotency-Key": "bad key!"})
-    assert r.status_code == 400 and r.json()["code"] == "idempotency_key_invalid"
+def test_create_requires_idempotency_key() -> None:
+    from app.common.errors import ApiError
+    from app.common.idempotency import require_idempotency_key
+
+    with pytest.raises(ApiError) as missing:
+        require_idempotency_key(None)
+    assert missing.value.status_code == 400 and missing.value.code == "idempotency_key_required"
+    with pytest.raises(ApiError) as bad:
+        require_idempotency_key("bad key!")
+    assert bad.value.code == "idempotency_key_invalid"
+    assert require_idempotency_key("a1b2c3d4-retry") == "a1b2c3d4-retry"
+
+
+def test_protected_routes_reject_missing_token(client: TestClient) -> None:
+    for method, path in (("get", "/api/v1/profile"), ("post", "/api/v1/jobs/ping"), ("get", "/api/v1/twin")):
+        r = client.request(method, path)
+        assert r.status_code == 401 and r.json()["code"] == "unauthorized"
 
 
 def test_validation_error_names_field_without_echoing_value(client: TestClient) -> None:
-    r = client.get("/api/v1/jobs/not-a-uuid")
+    r = client.post("/api/v1/auth/register", json={"name": "A", "email": "a@example.com", "password": "Secret7"})
     assert r.status_code == 422
-    assert r.json()["code"] == "validation_error" and r.json()["field"] == "job_id"
-    assert "not-a-uuid" not in r.text
+    assert r.json()["code"] == "validation_error" and r.json()["field"] == "password"
+    assert "Secret7" not in r.text
 
 
 def test_health_reports_down_services_instead_of_crashing(client: TestClient) -> None:
@@ -103,12 +115,20 @@ def test_health_reports_down_services_instead_of_crashing(client: TestClient) ->
 
 
 def test_logs_carry_no_paths_or_bodies(capsys: pytest.CaptureFixture[str]) -> None:
+    import uuid
+
+    from app.auth.security import create_access_token
+
+    token, _ = create_access_token(uuid.uuid4(), "user", uuid.uuid4())
     with TestClient(create_app(), raise_server_exceptions=False) as client:
         capsys.readouterr()
-        r = client.get("/api/v1/jobs/00000000-0000-0000-0000-000000000000?email=someone@example.com")
+        r = client.get(
+            "/api/v1/jobs/00000000-0000-0000-0000-000000000000?email=someone@example.com",
+            headers={"Authorization": f"Bearer {token}"},
+        )
     assert r.status_code == 500 and r.json()["message"] == "Something went wrong."  # database is down here
     out = capsys.readouterr().out
     lines = [json.loads(x) for x in out.splitlines() if x.startswith("{")]
     request_logs = [x for x in lines if x.get("logger") == "humantwin.request"]
     assert request_logs and request_logs[-1]["route"] == "/api/v1/jobs/{job_id}"
-    assert "example.com" not in out
+    assert "example.com" not in out and token not in out

@@ -13,7 +13,7 @@ export function Txt({ variant = 'body', style, ...rest }: TextProps & { variant?
 export function Screen({ title, subtitle, children }: { title: string; subtitle?: string; children?: ReactNode }) {
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
-      <ScrollView contentContainerStyle={styles.scroll}>
+      <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
         <Txt variant="caption" style={styles.wordmark} accessibilityRole="text">
           HumanTwin AI
         </Txt>
@@ -24,6 +24,19 @@ export function Screen({ title, subtitle, children }: { title: string; subtitle?
         <View style={styles.body}>{children}</View>
       </ScrollView>
     </SafeAreaView>
+  );
+}
+
+/** A pushed screen under a navigation header: no wordmark or big title, just scrolling content. */
+export function Page({ intro, children }: { intro?: string; children?: ReactNode }) {
+  return (
+    <ScrollView
+      style={styles.safe}
+      contentContainerStyle={[styles.scroll, { gap: space.md }]}
+      keyboardShouldPersistTaps="handled">
+      {intro ? <Txt variant="bodySmall">{intro}</Txt> : null}
+      {children}
+    </ScrollView>
   );
 }
 

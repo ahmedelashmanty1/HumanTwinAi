@@ -19,6 +19,8 @@ NAMING = {
 
 class Base(DeclarativeBase):
     metadata = MetaData(naming_convention=NAMING)
+    # Load server-side defaults (created_at, timestamps) with RETURNING, so async code never lazy-loads them
+    __mapper_args__ = {"eager_defaults": True}
 
 
 uuid_pk = Annotated[uuid.UUID, mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)]

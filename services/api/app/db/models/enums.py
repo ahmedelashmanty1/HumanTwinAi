@@ -29,6 +29,22 @@ AGENT_ROLES = (
 )
 SIMULATION_KINDS = ("day_effect", "weight_trajectory", "glycemic_load")
 
+# INC-01
+ROLES = ("user", "dietitian")
+GENDERS = ("female", "male", "other")
+DECLARED_STATUSES = ("unknown", "none", "listed")  # blank = unknown; only an explicit "none" means none
+ALLERGY_MATCH = ("MATCHED", "UNSUPPORTED")  # UNSUPPORTED = outside the KG's 9 groups (rule R10)
+PREFERENCE_TYPES = ("like", "dislike", "dietary_rule", "cuisine", "availability")
+MEDICATION_ROUTES = ("oral", "unknown", "ophthalmic", "otic", "topical", "injection")  # KG engine.py vocabulary
+MEDICATION_MATCH = (
+    "CONFIRMED",  # exact product confirmed (rule R6 satisfied)
+    "NEEDS_PRODUCT",  # medicine recognised, exact product not chosen yet (R6)
+    "UNRESOLVED",  # name not recognised or ambiguous (R8)
+    "WRONG_PRODUCT",  # chosen product belongs to another medicine (R11)
+    "NO_LABEL_COVERAGE",  # recognised medicine outside the KG's labelled pilot products
+    "ROUTE_OUT_OF_SCOPE",  # non-oral route (R12)
+)
+
 
 def one_of(column: str, values: tuple[str, ...], name: str | None = None) -> CheckConstraint:
     quoted = ", ".join(f"'{v}'" for v in values)

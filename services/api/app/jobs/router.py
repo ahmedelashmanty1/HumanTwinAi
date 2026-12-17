@@ -7,6 +7,7 @@ from fastapi import APIRouter, Depends
 from pydantic import BaseModel
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.auth.deps import Me
 from app.common.errors import ApiError, ErrorBody
 from app.common.idempotency import require_idempotency_key
 from app.db.models import Job
@@ -44,14 +45,15 @@ def _out(job: Job) -> JobOut:
     "/ping",
     status_code=202,
     response_model=JobOut,
-    responses={400: {"model": ErrorBody}, 503: {"model": ErrorBody}},
+    responses={400: {"model": ErrorBody}, 401: {"model": ErrorBody}, 503: {"model": ErrorBody}},
 )
 async def enqueue_ping(
+    me: Me,
     session: Annotated[AsyncSession, Depends(get_session)],
     _key: Annotated[str, Depends(require_idempotency_key)],
 ) -> JobOut:
     """Enqueue the sample `ping` job. Poll GET /api/v1/jobs/{job_id} for the result."""
-    job = Job(job_id=uuid.uuid4(), kind="ping", status="queued")
+    job = Job(job_id=uuid.uuid4(), kind="ping", status="queued", user_id=me.user_id)
     session.add(job)
     await session.commit()
     await session.refresh(job)
@@ -64,10 +66,11 @@ async def enqueue_ping(
     return _out(job)
 
 
-@router.get("/{job_id}", response_model=JobOut, responses={404: {"model": ErrorBody}})
-async def get_job(job_id: uuid.UUID, session: Annotated[AsyncSession, Depends(get_session)]) -> JobOut:
+@router.get("/{job_id}", response_model=JobOut, responses={401: {"model": ErrorBody}, 404: {"model": ErrorBody}})
+async def get_job(job_id: uuid.UUID, me: Me, session: Annotated[AsyncSession, Depends(get_session)]) -> JobOut:
+    """A job of the signed-in user. Another user's job answers 404, the same as a missing one (NFR07)."""
     job = await session.get(Job, job_id)
-    if job is None:
+    if job is None or job.user_id != me.user_id:
         raise ApiError(404, "not_found", "No job with this ID.")
     if job.status in ("queued", "started"):
         live = await asyncio.to_thread(queue.fetch, str(job_id))

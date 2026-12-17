@@ -15,35 +15,14 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
+from tests.helpers import clear_rate_limits, key, register, services_up
+
 pytestmark = pytest.mark.integration
 
 API_DIR = Path(__file__).resolve().parents[1]
 
 
-def _services_up() -> bool:
-    try:
-        import asyncio
-
-        import asyncpg  # type: ignore[import-untyped]
-        from redis import Redis
-
-        from app.core.config import get_settings
-
-        s = get_settings()
-        Redis.from_url(s.redis_url, socket_connect_timeout=1).ping()
-        dsn = s.database_url.replace("postgresql+asyncpg", "postgresql")
-
-        async def ping() -> None:
-            conn = await asyncpg.connect(dsn, timeout=2)
-            await conn.close()
-
-        asyncio.run(ping())
-        return True
-    except Exception:
-        return False
-
-
-if not _services_up():
+if not services_up():
     pytest.skip("PostgreSQL/Redis not reachable (start them with docker compose)", allow_module_level=True)
 
 
@@ -56,6 +35,7 @@ def client() -> Iterator[TestClient]:
     _alembic("upgrade", "head")
     from app.main import create_app
 
+    clear_rate_limits()
     with TestClient(create_app()) as c:
         yield c
 
@@ -102,7 +82,8 @@ def test_health_all_up_with_kg_counts(client: TestClient) -> None:
 
 
 def test_ping_job_completes_in_worker(client: TestClient) -> None:
-    r = client.post("/api/v1/jobs/ping", headers={"Idempotency-Key": uuid.uuid4().hex})
+    me = register(client)
+    r = client.post("/api/v1/jobs/ping", headers=me["headers"] | key())
     assert r.status_code == 202
     job_id = r.json()["job_id"]
     assert r.json()["status"] == "queued"
@@ -121,17 +102,19 @@ def test_ping_job_completes_in_worker(client: TestClient) -> None:
     deadline = time.time() + 10
     status = None
     while time.time() < deadline:
-        body = client.get(f"/api/v1/jobs/{job_id}").json()
+        body = client.get(f"/api/v1/jobs/{job_id}", headers=me["headers"]).json()
         status = body["status"]
         if status == "finished":
             assert body["result"]["pong"] is True and body["finished_at"]
             break
         time.sleep(0.3)
     assert status == "finished"
+    other = register(client)
+    assert client.get(f"/api/v1/jobs/{job_id}", headers=other["headers"]).status_code == 404  # NFR07
 
 
 def test_unknown_job_is_404(client: TestClient) -> None:
-    r = client.get(f"/api/v1/jobs/{uuid.uuid4()}")
+    r = client.get(f"/api/v1/jobs/{uuid.uuid4()}", headers=register(client)["headers"])
     assert r.status_code == 404 and r.json()["code"] == "not_found"
 
 

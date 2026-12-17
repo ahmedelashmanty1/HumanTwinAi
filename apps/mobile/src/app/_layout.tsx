@@ -7,6 +7,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
 
+import { AuthProvider, useAuth } from '@/lib/auth';
 import { colors, fonts } from '@/theme/tokens';
 
 SplashScreen.preventAutoHideAsync();
@@ -29,17 +30,47 @@ export default function RootLayout() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <StatusBar style="dark" />
-      <Stack
-        screenOptions={{
-          contentStyle: { backgroundColor: colors.bg },
-          headerTintColor: colors.ink,
-          headerTitleStyle: { fontFamily: fonts.headline },
-          headerStyle: { backgroundColor: colors.bg },
-        }}>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="connection" options={{ title: 'Connection' }} />
-      </Stack>
+      <AuthProvider>
+        <StatusBar style="dark" />
+        <Routes />
+      </AuthProvider>
     </QueryClientProvider>
+  );
+}
+
+/** Signed-out users see only sign-in, sign-up and the connection check; everything else needs an account. */
+function Routes() {
+  const { status } = useAuth();
+  if (status === 'loading') return null;
+  const signedIn = status === 'signedIn';
+  return (
+    <Stack
+      screenOptions={{
+        contentStyle: { backgroundColor: colors.bg },
+        headerTintColor: colors.ink,
+        headerTitleStyle: { fontFamily: fonts.headline },
+        headerStyle: { backgroundColor: colors.bg },
+        headerBackButtonDisplayMode: 'minimal',
+      }}>
+      <Stack.Protected guard={!signedIn}>
+        <Stack.Screen name="sign-in" options={{ headerShown: false }} />
+        <Stack.Screen name="sign-up" options={{ title: 'Create account' }} />
+      </Stack.Protected>
+      <Stack.Protected guard={signedIn}>
+        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+        <Stack.Screen name="onboarding" options={{ title: 'Set up your twin', gestureEnabled: false }} />
+        <Stack.Screen name="profile/about" options={{ title: 'About you' }} />
+        <Stack.Screen name="profile/allergies" options={{ title: 'Allergies' }} />
+        <Stack.Screen name="profile/conditions" options={{ title: 'Health conditions' }} />
+        <Stack.Screen name="profile/preferences" options={{ title: 'Food preferences' }} />
+        <Stack.Screen name="profile/goals" options={{ title: 'Goals' }} />
+        <Stack.Screen name="profile/labs" options={{ title: 'Lab results' }} />
+        <Stack.Screen name="medications/index" options={{ title: 'Medicines' }} />
+        <Stack.Screen name="medications/add" options={{ title: 'Add a medicine' }} />
+        <Stack.Screen name="medications/[id]" options={{ title: 'Medicine' }} />
+        <Stack.Screen name="twin/history" options={{ title: 'Twin history' }} />
+      </Stack.Protected>
+      <Stack.Screen name="connection" options={{ title: 'Connection' }} />
+    </Stack>
   );
 }

@@ -30,6 +30,18 @@ def _body(request: Request, code: str, message: str, field: str | None = None) -
     return ErrorBody(code=code, message=message, field=field, request_id=rid).model_dump(exclude_none=True)
 
 
+def _friendly(error: dict[str, Any], loc: list[str]) -> str:
+    """Plain wording for the few validator messages people see often; otherwise Pydantic's own message."""
+    field = loc[-1] if loc else ""
+    kind = str(error.get("type", ""))
+    if field == "email":
+        return "Enter a valid email address."
+    if field == "password" and kind == "string_too_short":
+        return "Use at least 10 characters for the password."
+    msg = str(error.get("msg", "Invalid input"))
+    return msg.removeprefix("Value error, ")
+
+
 def install_error_handlers(app: FastAPI) -> None:
     @app.exception_handler(ApiError)
     async def _api_error(request: Request, exc: ApiError) -> JSONResponse:
@@ -49,7 +61,7 @@ def install_error_handlers(app: FastAPI) -> None:
         # The message names the field and the problem, never echoes the submitted value (it may be health data).
         return JSONResponse(
             status_code=422,
-            content=_body(request, "validation_error", str(first.get("msg", "Invalid input")), ".".join(loc) or None),
+            content=_body(request, "validation_error", _friendly(first, loc), ".".join(loc) or None),
         )
 
     @app.exception_handler(Exception)

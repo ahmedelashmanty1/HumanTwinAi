@@ -88,6 +88,10 @@ class KnowledgeGraph:
         """Full KG pipeline: graph query -> facts -> rule decisions -> RAG evidence pack (with Cypher trace)."""
         return dict(self.run(self.pipeline.run, payload, question))
 
+    def timing(self, medication: dict[str, Any]) -> dict[str, Any]:
+        """KG medication lookup: drug, exact product options, selected label source text (R6-R8, R11, R12)."""
+        return dict(self.run(self.graph.timing, medication))
+
     def test_meta(self) -> dict[str, Any] | None:
         try:
             data: dict[str, Any] = json.loads(
@@ -114,7 +118,55 @@ class KnowledgeGraph:
             self.graph = None
 
 
+class AllergenTable:
+    """The KG's 9 allergen groups and alias table (data/allergens.json), with the KG's own name normaliser.
+
+    Plain data, read once; it does not need Ladybug, so allergy matching still works when the graph is down.
+    A name outside the table is UNSUPPORTED: it is stored and shown, but no check can clear it (KG rule R10).
+    """
+
+    def __init__(self, root: Path) -> None:
+        core = str(root / "core")
+        if core not in sys.path:
+            sys.path.insert(0, core)
+        from common import normalize  # type: ignore[import-not-found]
+
+        self._normalize = normalize
+        groups = json.loads((root / "data" / "allergens.json").read_text(encoding="utf-8"))
+        self.groups: dict[str, str] = {g["id"]: g["name"] for g in groups}
+        self.aliases: dict[str, str] = {
+            normalize(v): g["id"] for g in groups for v in [g["id"], g["name"], *g["aliases"]]
+        }
+
+    def match(self, name: str) -> str | None:
+        return self.aliases.get(self._normalize(name))
+
+
+_products: dict[str, dict[str, Any]] | None = None
+
+
+def get_products() -> dict[str, dict[str, Any]]:
+    """openFDA product records from data/products.json, by SPL set id (manufacturer and DailyMed source URL)."""
+    global _products
+    if _products is None:
+        from app.core.config import get_settings
+
+        rows = json.loads((get_settings().kg_path / "data" / "products.json").read_text(encoding="utf-8"))
+        _products = {r["set_id"]: r for r in rows}
+    return _products
+
+
 _kg: KnowledgeGraph | None = None
+_allergens: AllergenTable | None = None
+
+
+def get_allergens() -> AllergenTable:
+    global _allergens
+    if _allergens is None:
+        from app.core.config import get_settings
+
+        _allergens = AllergenTable(get_settings().kg_path.resolve())
+    return _allergens
 
 
 def get_kg() -> KnowledgeGraph:

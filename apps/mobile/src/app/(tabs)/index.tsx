@@ -1,15 +1,63 @@
-import { Link } from 'expo-router';
+import { Link, useRouter } from 'expo-router';
 import { Pressable } from 'react-native';
 
 import { ApiStatusCard } from '@/components/ApiStatusCard';
-import { ComingSoon, Screen, Txt } from '@/components/ui';
+import { Button, Pill } from '@/components/form';
+import { Card, ComingSoon, Screen, Txt } from '@/components/ui';
 import { useHealth } from '@/lib/api';
+import { useAuth } from '@/lib/auth';
+import { useProfile } from '@/lib/queries';
 import { colors, minTouch } from '@/theme/tokens';
+
+function TwinCard() {
+  const router = useRouter();
+  const profile = useProfile();
+  const p = profile.data;
+  if (!p) return null;
+  if (p.twin.current_version === 0) {
+    return (
+      <Card testID="twin-setup">
+        <Txt variant="heading">Set up your twin</Txt>
+        <Txt variant="bodySmall">
+          A few questions about you, your allergies and your goal. You can skip any of them.
+        </Txt>
+        <Button title="Start" onPress={() => router.push('/onboarding')} />
+      </Card>
+    );
+  }
+  const unknown = p.unknown.length;
+  return (
+    <Card testID="twin-card">
+      <Txt variant="heading">Your twin</Txt>
+      <Pill text={`Version ${p.twin.current_version}`} tone="ok" />
+      {p.twin.updated_at ? <Txt variant="caption">Updated {new Date(p.twin.updated_at).toLocaleString()}</Txt> : null}
+      {unknown ? (
+        <Txt variant="bodySmall">
+          Still unknown: {p.unknown.map((u) => u.replace(/_/g, ' ').replace(' cm', '').replace(' kg', '')).join(', ')}.
+        </Txt>
+      ) : (
+        <Txt variant="bodySmall">All profile questions answered.</Txt>
+      )}
+      <Link href="/twin/history" asChild>
+        <Pressable accessibilityRole="link" style={{ minHeight: minTouch, justifyContent: 'center' }}>
+          <Txt variant="body" style={{ color: colors.twin }}>
+            Twin history →
+          </Txt>
+        </Pressable>
+      </Link>
+    </Card>
+  );
+}
 
 export default function TodayScreen() {
   const health = useHealth();
+  const { user } = useAuth();
   return (
-    <Screen title="Today" subtitle="Your twin, today's totals and your next meal.">
+    <Screen
+      title={user ? `Hello, ${user.name.split(' ')[0]}` : 'Today'}
+      subtitle="Your twin, today's totals and your next meal.">
+      <TwinCard />
+      <ComingSoon what="Today's meals and totals" increment="Increment 2" />
       <ApiStatusCard
         health={health.data}
         isLoading={health.isLoading}
@@ -23,7 +71,6 @@ export default function TodayScreen() {
           </Txt>
         </Pressable>
       </Link>
-      <ComingSoon what="Twin summary and quick add" increment="Increments 1 and 2" />
     </Screen>
   );
 }

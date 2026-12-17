@@ -1,6 +1,15 @@
 """Import every model so Base.metadata knows all tables (used by Alembic)."""
 
-from app.db.models.profile import Allergy, Goal, HealthCondition, HealthProfile, LabResult, Preference, User
+from app.db.models.profile import (
+    Allergy,
+    Goal,
+    HealthCondition,
+    HealthProfile,
+    LabResult,
+    Preference,
+    Session,
+    User,
+)
 from app.db.models.recommend import (
     AgentResult,
     Dietitian,
@@ -27,7 +36,7 @@ ERD1_TABLES = frozenset(
         "food", "food_nutrient", "catalogue_meal", "catalogue_meal_item", "evidence",
     }
 )  # fmt: skip
-EXTENSION_TABLES = frozenset({"simulation_run", "job", "audit_event", "idempotency_key"})
+EXTENSION_TABLES = frozenset({"simulation_run", "job", "audit_event", "idempotency_key", "session"})
 
 __all__ = [
     "ERD1_TABLES", "EXTENSION_TABLES",
@@ -35,5 +44,5 @@ __all__ = [
     "DigitalTwin", "Drug", "Evidence", "Feedback", "Food", "FoodItem", "FoodNutrient", "Goal", "HealthCondition",
     "HealthProfile", "IdempotencyKey", "Job", "LabResult", "Meal", "MealComparison", "Medication", "Preference",
     "ProfessionalReview", "Recommendation", "RecommendationEvidence", "RecommendedItem", "SafetyCheck",
-    "SharingPermission", "SimulationRun", "TwinState", "TwinStateSource", "User",
+    "Session", "SharingPermission", "SimulationRun", "TwinState", "TwinStateSource", "User",
 ]  # fmt: skip

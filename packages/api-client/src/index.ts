@@ -12,6 +12,28 @@ export type ServiceStatus = components['schemas']['ServiceStatus'];
 export type JobOut = components['schemas']['JobOut'];
 export type ApiErrorBody = components['schemas']['ErrorBody'];
 
+type S = components['schemas'];
+export type Tokens = S['TokensOut'];
+export type User = S['UserOut'];
+export type Profile = S['ProfileOut'];
+export type ProfileIn = S['ProfileIn'];
+export type SavedProfile = S['SavedOut'];
+export type DeclaredList = S['DeclaredList'];
+export type Allergy = S['AllergyOut'];
+export type AllergenGroup = S['AllergenGroupOut'];
+export type Goal = S['GoalOut'];
+export type GoalIn = S['GoalIn'];
+export type Lab = S['LabOut'];
+export type LabIn = S['LabIn'];
+export type Medication = S['MedicationOut'];
+export type MedicationIn = S['MedicationIn'];
+export type MedicationLookup = S['LookupOut'];
+export type ProductOption = S['ProductOption'];
+export type Twin = S['TwinOut'];
+export type TwinVersion = S['VersionOut'];
+export type TwinVersionDetail = S['VersionDetailOut'];
+export type TwinChange = S['ChangeOut'];
+
 export function createApiClient(baseUrl: string, fetchImpl?: typeof fetch) {
   return createClient<paths>({ baseUrl, ...(fetchImpl ? { fetch: fetchImpl } : {}) });
 }

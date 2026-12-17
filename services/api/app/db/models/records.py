@@ -8,7 +8,7 @@ from sqlalchemy import Boolean, Date, DateTime, ForeignKey, Numeric, String, Tex
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db.base import Base, Timestamps, uuid_pk
-from app.db.models.enums import CONFIRMATION_STATUSES, MEAL_SOURCES, one_of
+from app.db.models.enums import CONFIRMATION_STATUSES, MEAL_SOURCES, MEDICATION_MATCH, MEDICATION_ROUTES, one_of
 
 
 class Meal(Timestamps, Base):
@@ -74,6 +74,7 @@ class Drug(Base):
 
 class Medication(Timestamps, Base):
     __tablename__ = "medication"
+    __table_args__ = (one_of("matching_status", MEDICATION_MATCH), one_of("route", MEDICATION_ROUTES))
 
     medication_id: Mapped[uuid_pk]
     user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("user.user_id", ondelete="CASCADE"), index=True)
@@ -92,3 +93,4 @@ class Medication(Timestamps, Base):
     product_set_id: Mapped[str | None] = mapped_column(String(100))
     product_title: Mapped[str | None] = mapped_column(Text)
     replaced_by: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("medication.medication_id"))
+    route: Mapped[str] = mapped_column(String(20), default="oral", server_default="oral")  # INC-01 ext. (R12)

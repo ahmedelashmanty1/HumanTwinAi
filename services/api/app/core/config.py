@@ -28,6 +28,11 @@ class Settings(BaseSettings):
     signed_url_seconds: int = Field(default=300, ge=30, le=3600)
 
     jwt_secret: str = "change-me"  # noqa: S105 - placeholder, real value only in .env
+    access_token_minutes: int = Field(default=15, ge=1, le=60)
+    refresh_token_days: int = Field(default=30, ge=1, le=90)
+    # Rate limits on the auth endpoints (per client address, per minute) and failed sign-ins per email (15 min)
+    auth_rate_limit_per_minute: int = Field(default=20, ge=1)
+    login_failures_per_email: int = Field(default=10, ge=1)
 
     kg_path: Path = REPO_ROOT / "services" / "kg"
     kg_enabled: bool = True
