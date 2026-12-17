@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HumanTwin AI · Printable cards</title>
+<style>
+@page{size:A4;margin:10mm}
+*{box-sizing:border-box;margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#13243A;background:#eef2f4}
+.bar{padding:12px 16px;background:#0E2A47;color:#fff;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.bar input{flex:1;min-width:260px;padding:8px;border-radius:8px;border:0;font:inherit}
+.bar button{padding:8px 14px;border-radius:8px;border:0;background:#12A57A;color:#fff;font-weight:700;cursor:pointer}
+.sheet{display:grid;gap:8mm;padding:8mm;justify-content:center}
+.card{width:148mm;height:88mm;background:#fff;border-radius:6mm;overflow:hidden;display:grid;grid-template-columns:1fr 52mm;border:1px solid #ccd;break-inside:avoid}
+.l{padding:7mm;border-top:5mm solid var(--c);display:flex;flex-direction:column}
+.l small{text-transform:uppercase;letter-spacing:.08em;font-weight:700;color:#5B6B7B;font-size:9pt}
+.l h1{font-size:28pt;line-height:1.05;margin:2mm 0}
+.l p{font-size:13pt}
+.l .f{margin-top:auto;display:flex;align-items:center;gap:3mm;font-size:8pt;color:#5B6B7B}
+.l .f img{height:9mm;border-radius:2mm}
+.r{background:var(--c);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3mm;color:#fff;padding:4mm;text-align:center}
+.r img{width:42mm;height:42mm;background:#fff;border-radius:3mm;padding:2mm}
+.r b{font-size:12pt}
+@media print{.bar{display:none}body{background:#fff}.sheet{padding:0}}
+</style>
+</head>
+<body>
+<div class="bar"><span>Link the QR codes open (must be reachable from the guests' phones):</span><input id="base"><button id="go">Update</button><button onclick="print()">Print</button></div>
+<div class="sheet" id="sheet"></div>
+<script>
+const COL={green:'#12A57A',red:'#C62828',amber:'#B26A00'};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const qs=new URLSearchParams(location.search);
+document.getElementById('base').value=(qs.get('base')||location.origin).replace(/\/$/,'');
+document.getElementById('go').onclick=()=>{location.search='?base='+encodeURIComponent(document.getElementById('base').value.trim())};
+fetch('/api/stage/personas').then(r=>r.json()).then(d=>{const b=document.getElementById('base').value;
+ document.getElementById('sheet').innerHTML=Object.entries(d.personas).map(([k,p])=>{const u=`${b}/join?p=${k}`;return`<div class="card" style="--c:${COL[p.color]}">
+ <div class="l"><small>Scan to become</small><h1>${esc(p.name)}, ${p.age}</h1><p>${esc(p.line)}</p><div class="f"><img src="/assets/logo-icon.png" alt=""><span>HumanTwin AI · Same plate, different person<br>Fictional person, synthetic data</span></div></div>
+ <div class="r"><img src="/api/stage/qr?u=${encodeURIComponent(u)}" alt="QR code"><b>Scan me</b></div></div>`}).join('')});
+</script>
+</body>
+</html>

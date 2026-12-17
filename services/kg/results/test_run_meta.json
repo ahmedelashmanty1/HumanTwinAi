@@ -1,0 +1,62 @@
+{
+ "run_at": "2026-12-13T04:09:27",
+ "python": "3.12.10",
+ "os": "Windows-11-10.0.26300-SP0",
+ "engine": "Ladybug 0.23.1",
+ "passed": 15,
+ "total": 15,
+ "fresh_run": true,
+ "invariants": [
+  {
+   "invariant": "Every graph fact names its source and whether it was imported or added by the team",
+   "passed": true,
+   "detail": "49 facts checked; missing: []"
+  },
+  {
+   "invariant": "A \"nothing found\" result is never presented as an imported or curated fact",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "invariant": "Every study, allergen-mapping and label fact carries a source link",
+   "passed": true,
+   "detail": "missing: []"
+  },
+  {
+   "invariant": "No case ever produces an overall \"safe\" or \"unsafe\" verdict",
+   "passed": true,
+   "detail": "violations: []"
+  },
+  {
+   "invariant": "Decision levels are limited to alert / review / cannot-clear / ask-user / out-of-scope / no-evidence",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "invariant": "Every RAG summary sentence cites a passage that was actually retrieved",
+   "passed": true,
+   "detail": "violations: []"
+  },
+  {
+   "invariant": "Every RAG result lists what HumanTwin cannot conclude",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "invariant": "Every decision points only to facts that exist (decisions are derived from facts)",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "invariant": "Label timing rules are shown in plain language, with no raw field names",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "invariant": "Every case has a recorded trace of the Cypher queries that were really executed",
+   "passed": true,
+   "detail": "[]"
+  }
+ ],
+ "invariants_passed": 10
+}

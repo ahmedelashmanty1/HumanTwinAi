@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E2A47">
+<link rel="icon" href="/assets/icon-192.png">
+<title>HumanTwin AI · Same plate, different person</title>
+<style>
+:root{--navy:#0E2A47;--g:#12A57A;--gT:#E3F6EF;--bg:#F4F7F6;--card:#fff;--ink:#13243A;--mut:#5B6B7B;--line:#DCE4E8;--red:#C62828;--redT:#FDECEA;--amb:#B26A00;--ambT:#FFF4DC;--c:var(--g)}
+*{box-sizing:border-box;margin:0}
+body{font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);-webkit-tap-highlight-color:transparent}
+button,input,select{font:inherit;color:inherit}
+#app{max-width:480px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--navy);color:#fff}
+.top img{width:30px;height:30px;border-radius:8px}.top b{flex:1}
+.top .who{background:#ffffff22;border-radius:99px;padding:3px 12px;font-size:.85rem;font-weight:700}
+main{padding:18px 16px 40px;display:grid;gap:14px}
+.persona{border-radius:24px;padding:26px 22px;color:#fff;background:var(--c);box-shadow:0 10px 30px #0e2a4733}
+.persona small{opacity:.85;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.75rem}
+.persona h1{font-size:2.3rem;line-height:1.1;margin:6px 0}
+.persona p{font-size:1.15rem}
+.btn{border:0;border-radius:16px;padding:15px 18px;font-weight:700;background:var(--g);color:#fff;min-height:56px;width:100%;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;font-size:1.05rem}
+.btn.c{background:var(--c)}
+.btn.sec{background:transparent;border:2px solid var(--line);color:var(--ink)}
+.btn:disabled{opacity:.55}
+.link{background:none;border:0;color:var(--mut);text-decoration:underline;padding:8px;cursor:pointer;font-size:.95rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px}
+.mut{color:var(--mut)}.sm{font-size:.88rem}
+h2{font-size:1.3rem}
+.photo{width:100%;border-radius:18px;display:block;aspect-ratio:4/3;object-fit:cover}
+.it{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.it:first-child{border-top:0}
+.it input[type=checkbox]{width:24px;height:24px;accent-color:var(--g);flex:none}
+.it .nm{flex:1;min-width:0}
+.it .gw{flex:none;white-space:nowrap}
+main{overflow-x:hidden}
+.it .gr{width:84px;border:1.5px solid var(--line);border-radius:10px;padding:8px;text-align:right}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;border-radius:99px;padding:2px 8px;background:#E4EEF9;color:#1D5FA8;margin-top:3px}
+.off{opacity:.5}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px dashed var(--g);color:var(--g);background:none;border-radius:99px;padding:7px 12px;font-weight:600;font-size:.9rem;cursor:pointer}
+.verdict{border-radius:24px;padding:24px 20px;text-align:center;color:#fff}
+.verdict .ic{font-size:3rem;line-height:1}
+.verdict h1{font-size:1.75rem;margin:8px 0 6px;line-height:1.15}
+.verdict p{font-size:1.02rem;opacity:.95}
+.v-ok{background:var(--g)}.v-bad{background:var(--red)}.v-amb{background:var(--amb)}
+.chk{display:grid;grid-template-columns:28px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line);align-items:start}
+.chk:first-child{border-top:0}
+.dot{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:.85rem}
+.d-PASSED{background:var(--g)}.d-FAILED{background:var(--red)}.d-UNRESOLVED{background:var(--amb)}.d-NOT_APPLICABLE{background:#B8C4CE}.d-ERROR{background:var(--amb)}
+.spin{width:24px;height:24px;border:3px solid #fff6;border-top-color:#fff;border-radius:50%;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.msg{border-radius:14px;padding:12px 14px;font-size:.95rem;background:var(--ambT);color:#6B4300}
+.pick{display:grid;gap:10px}
+.pick button{display:flex;align-items:center;gap:14px;text-align:left;border-radius:20px;padding:16px;border:0;color:#fff;cursor:pointer}
+.pick b{font-size:1.25rem}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const COL={green:'#12A57A',red:'#C62828',amber:'#B26A00'};
+const LABELS=['Do we know every food?','Does it touch an allergy?','Could it clash with a medicine?','Does a health limit apply?','Is it built on the latest you?'];
+const MARK={PASSED:'✓',FAILED:'✕',UNRESOLVED:'?',NOT_APPLICABLE:'–',ERROR:'!'};
+const seat=new URLSearchParams(location.search).get('p');
+const S={tok:sessionStorage.getItem('st_tok_'+seat),p:JSON.parse(sessionStorage.getItem('st_p_'+seat)||'null'),plate:[],foods:{},view:'card',photo:null,preds:null,items:[],res:null,alt:null,busy:false,err:''};
+if(S.tok&&S.p)S.view='camera';
+
+async function api(path,body){const h={'content-type':'application/json'};if(S.tok)h.authorization='Bearer '+S.tok;
+ const r=await fetch(path,{method:body===undefined?'GET':'POST',headers:h,body:body===undefined?undefined:JSON.stringify(body)});
+ let d=null;try{d=await r.json()}catch{}
+ if(r.status===401){sessionStorage.removeItem('st_tok_'+seat);S.tok=null;S.view='card';render();throw new Error('This seat was reset. Tap the button to join again.')}
+ if(!r.ok)throw new Error((d&&(typeof d.detail==='string'?d.detail:JSON.stringify(d.detail)))||('Request failed ('+r.status+')'));return d}
+
+function topBar(){return`<header class="top"><img src="/assets/logo-icon.png" alt=""><b>HumanTwin AI</b>${S.p&&S.view!=='card'?`<span class="who">You are ${esc(S.p.name)}</span>`:''}</header>`}
+function render(){
+ if(S.p)document.documentElement.style.setProperty('--c',COL[S.p.color]);
+ const v={pick:pickV,card:cardV,camera:cameraV,confirm:confirmV,result:resultV}[seat&&!S.p&&S.view==='card'?'card':(!seat?'pick':S.view)];
+ $('#app').innerHTML=topBar()+`<main>${v()}${S.err?`<div class="msg">${esc(S.err)}</div>`:''}</main>`;bind();
+}
+// --- no seat in the link: choose one ---
+function pickV(){return`<h2>Same plate. Different person.</h2><p class="mut">Choose who you will be for the next three minutes.</p><div class="pick" id="pk"><p class="mut sm">Loading…</p></div>`}
+// --- 1. the card ---
+function cardV(){const p=S.p;if(!p)return`<p class="mut">Loading your card…</p>`;
+ return`<div class="persona"><small>For the next 3 minutes you are</small><h1>${esc(p.name)}, ${p.age}</h1><p>${esc(p.line)}</p></div>
+ <p class="mut">A fictional person. HumanTwin creates a digital twin from this card: what ${esc(p.name)} can't eat, what ${esc(p.name)} takes.</p>
+ <button class="btn c" id="join" ${S.busy?'disabled':''}>${S.busy?'<span class="spin"></span>':''} Become ${esc(p.name)}</button>`}
+// --- 2. photo ---
+function cameraV(){
+ if(S.busy)return`${S.photo?`<img class="photo" src="${S.photo}" alt="Your photo of the plate">`:''}<div class="card" style="display:flex;gap:12px;align-items:center"><span class="spin" style="border-color:#0001;border-top-color:var(--g)"></span><div><b id="el">Qwen2.5-VL is looking at the plate…</b><p class="sm mut">It lists what it can see. You confirm.</p></div></div>`;
+ return`<h2>Photograph the plate</h2><p class="mut">The same plate everyone else is photographing.</p>
+ <label class="btn c">📷 Take the photo<input id="fcam" type="file" accept="image/*" capture="environment" hidden></label>
+ <label class="btn sec">Choose from gallery<input id="fgal" type="file" accept="image/*" hidden></label>
+ <button class="link" id="manual">The camera isn't working: enter the plate by hand</button>`}
+// --- 3. confirm ---
+function confirmV(){
+ const have=new Set(S.items.map(i=>i.id));
+ const add=Object.keys(S.foods).filter(f=>!have.has(f));
+ return`${S.photo?`<img class="photo" src="${S.photo}" alt="Your photo of the plate">`:''}
+ <div class="card"><h2>Is this what you're eating?</h2><p class="sm mut">${S.manual?'Entered by hand.':`Qwen2.5-VL saw these. It can be wrong: untick anything that isn't there, add anything it missed.`}</p>
+ <div style="margin-top:8px">${S.items.map((it,i)=>`<div class="it"><input type="checkbox" id="k${i}" ${it.on?'checked':''}><label class="nm" for="k${i}"><b>${esc(S.foods[it.id])}</b><br>${it.from?`<span class="tag">saw “${esc(it.from)}”</span>`:''}</label><span class="gw"><input class="gr" id="g${i}" type="number" inputmode="numeric" min="1" max="1500" value="${it.g}" aria-label="grams"> g</span></div>`).join('')}
+ ${(S.preds||[]).filter(n=>!n.food).map(n=>`<div class="it off"><input type="checkbox" disabled><span class="nm">${esc(n.name)} <span class="tag" style="background:#eee;color:#666">not in our food list</span></span></div>`).join('')}</div>
+ ${add.length?`<p class="sm mut" style="margin:10px 0 6px">Did it miss something?</p><div class="chips">${add.map(f=>`<button class="chip" data-add="${f}">+ ${esc(S.foods[f])}</button>`).join('')}</div>`:''}</div>
+ <button class="btn c" id="go" ${S.busy?'disabled':''}>${S.busy?'<span class="spin"></span> Checking…':'This is what I\'m eating'}</button>
+ <button class="link" id="again">Take another photo</button>`}
+// --- 4. result ---
+function verdictBox(vd,cells){
+ const bad=cells.find(c=>c.s==='FAILED'),unk=cells.find(c=>c.s==='UNRESOLVED'||c.s==='ERROR');
+ if(vd==='RELEASED')return`<div class="verdict v-ok"><div class="ic">✓</div><h1>Safe for you to eat</h1><p>Every check passed or did not apply to ${esc(S.p.name)}.</p></div>`;
+ if(bad)return`<div class="verdict v-bad"><div class="ic">✕</div><h1>Stop: not safe for you</h1><p>${esc(bad.d)}</p></div>`;
+ return`<div class="verdict v-amb"><div class="ic">?</div><h1>I can't be sure, so I won't guess</h1><p>${esc(unk?unk.d:'')}${unk&&/medicine|product/i.test(unk.d)?' Please ask your pharmacist.':''}</p></div>`}
+function resultV(){const r=S.res;
+ let h=verdictBox(r.verdict,r.cells)+`<div class="card"><h2 style="font-size:1.05rem;margin-bottom:4px">The five checks, on your twin v${r.v}</h2>${r.cells.map((c,i)=>`<div class="chk"><span class="dot d-${c.s}">${MARK[c.s]||'·'}</span><div><b>${LABELS[i]||''}</b><p class="sm mut">${esc(c.d)}</p></div></div>`).join('')}</div>`;
+ if(r.verdict!=='RELEASED'){
+  if(!S.alt)h+=`<button class="btn c" id="alt" ${S.busy?'disabled':''}>${S.busy?'<span class="spin"></span>':''} What can I eat instead?</button>`;
+  else h+=S.alt.pick?`<div class="card" style="border:2px solid var(--g)"><p class="sm mut">Instead, for ${esc(S.p.name)}:</p><h2>${esc(S.alt.pick.n)}</h2><p class="sm">About ${Math.round(S.alt.pick.kcal)} kcal. Passes all five checks on your twin v${S.alt.v}.</p></div>`
+   :`<div class="msg"><b>No meal can be released yet.</b> ${esc(S.alt.msg)}</div>`;
+ }
+ return h+`<button class="link" id="again">Photograph the plate again</button><p class="sm mut" style="text-align:center">Fictional person, synthetic data. A demonstration, not medical advice.</p>`}
+
+function bind(){
+ const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
+ on('#join',join);on('#manual',manual);on('#again',()=>{S.view='camera';S.photo=null;S.res=null;S.alt=null;S.err='';render()});
+ on('#go',check);on('#alt',alt);
+ const fc=$('#fcam'),fg=$('#fgal');[fc,fg].forEach(e=>e&&(e.onchange=ev=>photo(ev.target.files[0])));
+ document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{keep();const f=b.dataset.add;S.items.push({id:f,g:(S.plate.find(x=>x[0]===f)||[0,100])[1],on:true});render()});
+ if(!seat)loadPick();
+}
+async function loadPick(){const d=await api('/api/stage/personas');$('#pk').innerHTML=Object.entries(d.personas).map(([k,p])=>`<button style="background:${COL[p.color]}" onclick="location.href='/join?p=${k}'"><div><b>${esc(p.name)}, ${p.age}</b><br>${esc(p.line)}</div></button>`).join('')}
+async function join(){S.busy=true;S.err='';render();
+ try{const r=await api('/api/stage/join',{seat});S.tok=r.token;S.p=r.persona;S.plate=r.plate;S.foods=r.foods;
+  sessionStorage.setItem('st_tok_'+seat,r.token);sessionStorage.setItem('st_p_'+seat,JSON.stringify(r.persona));S.view='camera'}
+ catch(e){S.err=e.message}S.busy=false;render()}
+function shrink(img,max,q){const s=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);return c.toDataURL('image/jpeg',q)}
+function photo(file){if(!file)return;const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>analyse(shrink(im,1280,.88),shrink(im,520,.8));im.onerror=()=>{S.err='That file is not a readable image.';render()};im.src=rd.result};rd.readAsDataURL(file)}
+function fromNames(preds){const seen=new Set();S.items=[];
+ preds.forEach(p=>{if(p.food&&!seen.has(p.food)){seen.add(p.food);S.items.push({id:p.food,g:(S.plate.find(x=>x[0]===p.food)||[0,100])[1],on:true,from:p.name})}})}
+async function analyse(full,thumb){
+ S.photo=thumb;S.busy=true;S.err='';S.manual=false;render();const t0=Date.now();
+ const iv=setInterval(()=>{const e=$('#el');if(e)e.textContent=`Qwen2.5-VL is looking at the plate… ${Math.round((Date.now()-t0)/1000)} s`},1000);
+ api('/api/stage/photo',{thumb,names:[]}).catch(()=>{});
+ try{const r=await api('/api/photo/analyse',{image:full});
+  if(r.status!=='PREDICTED'){S.err=(r.reason||'The model could not read the photo.')+' You can enter the plate by hand instead.';S.preds=[];S.items=[];S.view='camera'}
+  else{S.preds=r.predictions.map(p=>({name:p.name,food:p.catalogue?p.catalogue.food:null}));fromNames(S.preds);S.view='confirm';
+   api('/api/stage/photo',{thumb,names:S.preds.map(p=>p.name),seconds:r.inference_seconds,model:(r.model&&r.model.model)||''}).catch(()=>{})}}
+ catch(e){S.err=e.message+' You can enter the plate by hand instead.';S.view='camera'}
+ clearInterval(iv);S.busy=false;render()}
+async function manual(){S.manual=true;S.preds=[];S.photo=null;S.items=S.plate.map(([f,g])=>({id:f,g,on:true}));
+ api('/api/stage/photo',{thumb:'',names:S.plate.map(([f])=>S.foods[f]),manual:true}).catch(()=>{});S.view='confirm';S.err='';render()}
+function keep(){S.items.forEach((it,i)=>{const k=$('#k'+i),g=$('#g'+i);if(k)it.on=k.checked;if(g)it.g=parseFloat(g.value)||0})}
+async function check(){keep();const items=S.items.filter(i=>i.on).map(i=>[i.id,i.g]);
+ if(!items.length){S.err='Tick at least one food.';render();return}
+ if(items.some(([,g])=>!(g>0&&g<=1500))){S.err='Each food needs grams between 1 and 1500.';render();return}
+ S.busy=true;S.err='';render();
+ try{S.res=await api('/api/stage/check',{items});S.alt=null;S.view='result'}catch(e){S.err=e.message}S.busy=false;render();scrollTo(0,0)}
+async function alt(){S.busy=true;render();try{S.alt=await api('/api/stage/alt',{})}catch(e){S.err=e.message}S.busy=false;render()}
+
+(async()=>{try{const d=await api('/api/stage/personas');S.foods=d.foods;S.plate=d.plate;if(seat&&!S.p){if(!d.personas[seat]){S.err='This card link is not valid.';}else S.p=d.personas[seat]}}catch(e){S.err=e.message}render()})();
+</script>
+</body>
+</html>

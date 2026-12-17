@@ -1,0 +1,100 @@
+[
+  {
+    "id": "sesame",
+    "name": "Sesame",
+    "aliases": [
+      "sesame",
+      "sesame allergy",
+      "سمسم"
+    ],
+    "source_url": "https://www.fda.gov/food/food-labeling-nutrition/food-allergies",
+    "scope": "major-allergen group; not an exhaustive list of all allergens"
+  },
+  {
+    "id": "milk",
+    "name": "Milk",
+    "aliases": [
+      "milk",
+      "milk allergy",
+      "لبن",
+      "حليب"
+    ],
+    "source_url": "https://www.fda.gov/food/food-labeling-nutrition/food-allergies",
+    "scope": "major-allergen group; not an exhaustive list of all allergens"
+  },
+  {
+    "id": "egg",
+    "name": "Egg",
+    "aliases": [
+      "egg",
+      "eggs",
+      "بيض"
+    ],
+    "source_url": "https://www.fda.gov/food/food-labeling-nutrition/food-allergies",
+    "scope": "major-allergen group; not an exhaustive list of all allergens"
+  },
+  {
+    "id": "fish",
+    "name": "Fish",
+    "aliases": [
+      "fish",
+      "سمك"
+    ],
+    "source_url": "https://www.fda.gov/food/food-labeling-nutrition/food-allergies",
+    "scope": "major-allergen group; not an exhaustive list of all allergens"
+  },
+  {
+    "id": "crustacean",
+    "name": "Crustacean shellfish",
+    "aliases": [
+      "crustacean",
+      "crustacean shellfish"
+    ],
+    "source_url": "https://www.fda.gov/food/food-labeling-nutrition/food-allergies",
+    "scope": "major-allergen group; not an exhaustive list of all allergens"
+  },
+  {
+    "id": "tree_nuts",
+    "name": "Tree nuts",
+    "aliases": [
+      "tree nuts",
+      "tree nut"
+    ],
+    "source_url": "https://www.fda.gov/food/food-labeling-nutrition/food-allergies",
+    "scope": "major-allergen group; not an exhaustive list of all allergens"
+  },
+  {
+    "id": "peanut",
+    "name": "Peanut",
+    "aliases": [
+      "peanut",
+      "peanuts",
+      "فول سوداني"
+    ],
+    "source_url": "https://www.fda.gov/food/food-labeling-nutrition/food-allergies",
+    "scope": "major-allergen group; not an exhaustive list of all allergens"
+  },
+  {
+    "id": "wheat",
+    "name": "Wheat",
+    "aliases": [
+      "wheat",
+      "قمح"
+    ],
+    "source_url": "https://www.fda.gov/food/food-labeling-nutrition/food-allergies",
+    "scope": "major-allergen group; not an exhaustive list of all allergens"
+  },
+  {
+    "id": "soy",
+    "name": "Soybean",
+    "aliases": [
+      "soy",
+      "soya",
+      "soybean",
+      "soybeans",
+      "صويا"
+    ],
+    "source_url": "https://www.fda.gov/food/food-labeling-nutrition/food-allergies",
+    "scope": "major-allergen group; not an exhaustive list of all allergens"
+  }
+]

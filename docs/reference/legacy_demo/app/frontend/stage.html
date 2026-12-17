@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/assets/icon-192.png">
+<title>HumanTwin AI · Stage</title>
+<style>
+:root{--navy:#0B2340;--navy2:#0E2A47;--panel:#12335A;--line:#24507F;--ink:#F2F7FB;--mut:#A9C0D6;--g:#1FC28F;--red:#FF5A4E;--amb:#FFB020;--na:#4D6A88}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:radial-gradient(ellipse at 50% -20%,#1A4E7A 0%,var(--navy) 60%);color:var(--ink);font-size:1.6vh}
+.wrap{height:100vh;display:grid;grid-template-rows:auto 1fr auto;padding:2.2vh 2.4vw;gap:2vh}
+header{display:flex;align-items:center;gap:1.4vw}
+header img{height:6vh;border-radius:1.2vh}
+header .t{flex:1;text-align:center}
+#head{font-size:5.2vh;font-weight:800;letter-spacing:-.01em;transition:opacity .4s}
+#sub{color:var(--mut);font-size:2.2vh;margin-top:.4vh}
+header .sp{width:6vh}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6vw;min-height:0}
+.col{background:var(--panel);border:1px solid var(--line);border-radius:2.4vh;border-top:.9vh solid var(--c);padding:2vh 1.4vw;display:flex;flex-direction:column;gap:1.4vh;min-height:0;overflow:hidden;position:relative;transition:opacity .5s}
+.col.empty{opacity:.92}
+.who,.line,.wait{flex:none}
+.who{display:flex;align-items:baseline;gap:1vw}
+.who h2{font-size:4.2vh;line-height:1}
+.who .v{margin-left:auto;font-size:1.9vh;color:var(--mut);font-weight:700;background:#ffffff14;border-radius:99px;padding:.3vh 1vw;white-space:nowrap}
+.line{font-size:2.3vh;color:#DCE8F2}
+.qr{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4vh;text-align:center}
+.qr img{width:min(26vh,90%);background:#fff;border-radius:1.6vh;padding:1vh}
+.qr b{font-size:2.6vh}.qr small{color:var(--mut);font-size:1.6vh;word-break:break-all}
+.ph{width:100%;height:17vh;flex:none;object-fit:cover;border-radius:1.6vh;background:#0004;animation:drop .6s cubic-bezier(.2,1.4,.4,1)}
+.ph.blank{display:grid;place-items:center;color:var(--mut);font-size:2.2vh}
+@keyframes drop{from{transform:translateY(-4vh) scale(.92);opacity:0}}
+.chips{display:flex;flex-wrap:wrap;gap:.6vh .5vw;min-height:3.6vh;flex:none}
+.chip{background:#ffffff1a;border-radius:99px;padding:.4vh .8vw;font-size:1.75vh;font-weight:600;animation:pop .35s both}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.wait{color:var(--mut);font-size:2.1vh;display:flex;align-items:center;gap:.8vw}
+.spin{width:2.4vh;height:2.4vh;border:.35vh solid #ffffff33;border-top-color:#fff;border-radius:50%;animation:sp 1s linear infinite;flex:none}
+@keyframes sp{to{transform:rotate(360deg)}}
+.lights{display:grid;gap:.5vh;flex:none}
+.lt{display:grid;grid-template-columns:2.9vh 1fr;align-items:center;gap:.8vw;font-size:2.05vh}
+.dot{width:2.9vh;height:2.9vh;border-radius:50%;background:#ffffff12;border:.25vh solid #ffffff30;display:grid;place-items:center;font-weight:900;font-size:1.8vh;color:#0B2340}
+.dot.on{animation:light .35s both}
+@keyframes light{0%{transform:scale(.4)}70%{transform:scale(1.25)}100%{transform:scale(1)}}
+.s-PASSED{background:var(--g);border-color:var(--g)}.s-FAILED{background:var(--red);border-color:var(--red)}.s-UNRESOLVED,.s-ERROR{background:var(--amb);border-color:var(--amb)}.s-NOT_APPLICABLE{background:var(--na);border-color:var(--na);color:#cfe0ef}
+.lt span{opacity:.92}
+.ban{flex:none;border-radius:1.8vh;padding:1.3vh 1.1vw;font-weight:800;animation:up .55s cubic-bezier(.2,1.2,.4,1) both;margin-top:auto}
+.ban h3{font-size:3vh;line-height:1.1}.ban p{font-size:1.85vh;font-weight:500;margin-top:.6vh;opacity:.95}
+@keyframes up{from{transform:translateY(5vh);opacity:0}}
+.b-ok{background:var(--g);color:#06291D}.b-bad{background:var(--red);color:#fff}.b-amb{background:var(--amb);color:#2A1A00}
+.alt{flex:none;border:.3vh solid var(--g);border-radius:1.6vh;padding:1.1vh 1vw;font-size:1.9vh;animation:up .5s both}
+.alt b{font-size:2.4vh;display:block}
+.has-alt .ph{height:10vh}
+.log{display:none;font-size:1.75vh;gap:.6vh;overflow:auto}
+.tl .log{display:grid;align-content:start;flex:1;min-height:0;font-size:2vh;gap:1vh}.tl .hide-tl{display:none!important}
+.log div{display:grid;grid-template-columns:auto 1fr;gap:.6vw;border-left:.35vh solid var(--c);padding-left:.7vw}
+.log i{color:var(--mut);font-style:normal}
+footer{display:flex;justify-content:space-between;align-items:center;color:var(--mut);font-size:1.7vh}
+footer .pill{border-radius:99px;padding:.3vh .9vw;background:#ffffff12;margin-left:.6vw}
+.warn{color:var(--amb)}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+<header><img src="/assets/logo-icon.png" alt="HumanTwin AI"><div class="t"><div id="head">Same plate. Different person.</div><div id="sub">Scan a card to become one of these people, then photograph the plate.</div></div><div class="sp"></div></header>
+<section class="cols" id="cols"></section>
+<footer><span>HumanTwin AI · Qwen2.5-VL · Knowledge graph · 5 safety checks · Versioned twin <span id="vlm" class="pill"></span></span><span>Fictional people, synthetic data · <b>T</b> timeline · <b>R</b> reset</span></footer>
+</div>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const COL={green:'#1FC28F',red:'#FF5A4E',amber:'#FFB020'};
+const LABELS=['Do we know every food?','Allergy','Medicine','Health limit','Latest twin'];
+const MARK={PASSED:'✓',FAILED:'✕',UNRESOLVED:'?',ERROR:'!',NOT_APPLICABLE:'–'};
+const qs=new URLSearchParams(location.search);
+const BASE=(qs.get('base')||location.origin).replace(/\/$/,'');
+const seen={},thumbs={};let seq=0,first=true;
+
+function verdict(s){const c=s.check;const bad=c.cells.find(x=>x.s==='FAILED'),unk=c.cells.find(x=>x.s==='UNRESOLVED'||x.s==='ERROR');
+ if(c.verdict==='RELEASED')return['b-ok','Safe to eat','Every check passed or does not apply.'];
+ if(bad)return['b-bad','Stop: not safe',bad.d];
+ return['b-amb',"Not sure. Won't guess.",(unk?unk.d:'')+(unk&&/medicine|product/i.test(unk.d)?' Ask a pharmacist.':'')]}
+
+function colHTML(k,p,s,anim){
+ const head=`<div class="who"><h2>${esc(p.name)}, ${p.age}</h2>${s&&s.v?`<span class="v">Twin v${(s.check&&s.check.v)||s.v}</span>`:''}</div><div class="line">${esc(p.line)}</div>`;
+ if(!s){const u=`${BASE}/join?p=${k}`;return head+`<div class="qr"><img src="/api/stage/qr?u=${encodeURIComponent(u)}" alt="QR code to join as ${esc(p.name)}"><b>Scan to become ${esc(p.name)}</b><small>${esc(u)}</small></div>`}
+ let h=head+'<div class="hide-tl" style="display:flex;flex-direction:column;gap:1.4vh;flex:1;min-height:0">';
+ if(s.state==='joined')return h+`<div class="ph blank">Waiting for a photo of the plate…</div><div class="wait"><span class="spin"></span>${esc(p.name)} is taking the photo</div></div>`+logHTML(s);
+ const th=thumbs[k];
+ h+=th?`<img class="ph" src="${th}" alt="">`:`<div class="ph blank">${s.manual?'Entered by hand':'Photo received'}</div>`;
+ const chipsList=s.check?s.items.map(i=>i.n):(s.names||[]);
+ h+=`<div class="chips">${chipsList.length?chipsList.map((n,i)=>`<span class="chip" style="animation-delay:${anim?i*120:0}ms">${esc(n)}</span>`).join(''):`<span class="wait"><span class="spin"></span>Qwen2.5-VL is looking…</span>`}</div>`;
+ if(!s.check)return h+(chipsList.length?`<div class="wait"><span class="spin"></span>${esc(p.name)} is confirming the foods</div>`:'')+'</div>'+logHTML(s);
+ const c=s.check,D=anim?380:0;
+ h+=`<div class="lights">${c.cells.map((x,i)=>`<div class="lt"><span class="dot on s-${x.s}" style="animation-delay:${i*D}ms;${anim?'':''}">${MARK[x.s]||''}</span><span>${LABELS[i]||''}</span></div>`).join('')}</div>`;
+ const [cls,t,d]=verdict(s);
+ h+=`<div class="ban ${cls}" style="animation-delay:${anim?5*D+150:0}ms"><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`;
+ if(s.alt)h+=s.alt.pick?`<div class="alt">Instead: <b>${esc(s.alt.pick.n)}</b>passes all five checks for ${esc(p.name)}.</div>`:`<div class="alt" style="border-color:var(--amb)">No meal can be released yet: ${esc(s.alt.msg)}</div>`;
+ return h+'</div>'+logHTML(s);
+}
+function logHTML(s){return`<div class="log">${(s.log||[]).map(l=>`<div><i>${esc(l.at.slice(11,19))}</i><span>${esc(l.text)}</span></div>`).join('')}</div>`}
+
+async function poll(){
+ try{const r=await (await fetch('/api/stage?since='+seq,{cache:'no-store'})).json();
+  const cols=$('#cols');if(first){cols.innerHTML=Object.keys(r.seats).map(k=>`<div class="col" id="c-${k}"></div>`).join('');first=false}
+  let done=0,taken=0;
+  for(const [k,{persona:p,seat:s}] of Object.entries(r.seats)){
+   const el=$('#c-'+k);el.style.setProperty('--c',COL[p.color]);
+   const key=s?s.seq:0;
+   if(s&&s.thumb!==undefined)thumbs[k]=s.thumb||null;
+   if(!s)delete thumbs[k];
+   if(seen[k]!==key){const prev=seen[k];seen[k]=key;const anim=s&&s.check&&(!prev||!el.dataset.checked||el.dataset.checked!=String(s.check.v)+s.items.length+s.check.verdict);
+    el.innerHTML=colHTML(k,p,s,anim);el.className='col'+(s?'':' empty')+(s&&s.alt?' has-alt':'');if(s&&s.check)el.dataset.checked=String(s.check.v)+s.items.length+s.check.verdict;else delete el.dataset.checked}
+   if(s)taken++;if(s&&s.check)done++;
+  }
+  const verdicts=new Set(Object.values(r.seats).filter(x=>x.seat&&x.seat.check).map(x=>x.seat.check.verdict));
+  const hd=$('#head'),sb=$('#sub');
+  if(done>=2&&verdicts.size>=2){hd.textContent=done===3?'One plate. Three people. Three answers.':'Same plate. Different answers.';sb.textContent='Nothing about the food changed. Only the person did.'}
+  else{hd.textContent='Same plate. Different person.';sb.textContent=taken?'Photograph the plate on the table.':'Scan a card to become one of these people, then photograph the plate.'}
+  const v=r.vlm||{};$('#vlm').innerHTML=v.enabled?(v.state==='ready'?'● '+esc(v.model||'Qwen2.5-VL')+' ready':`<span class="warn">Qwen: ${esc(v.state)}</span>`):'<span class="warn">Qwen off: confirm by hand</span>';
+  seq=r.seq;
+ }catch(e){$('#sub').textContent='Reconnecting to the app…'}
+ setTimeout(poll,900);
+}
+document.addEventListener('keydown',async e=>{
+ if(e.key==='r'||e.key==='R'){if(confirm('Reset all three seats for the next group?')){await fetch('/api/stage/reset',{method:'POST'});Object.keys(seen).forEach(k=>delete seen[k]);Object.keys(thumbs).forEach(k=>delete thumbs[k]);seq=0}}
+ if(e.key==='t'||e.key==='T')$('#wrap').classList.toggle('tl');
+ if(e.key==='f'||e.key==='F')document.documentElement.requestFullscreen?.();
+});
+if(/^(127\.|localhost)/.test(new URL(BASE).hostname))$('#vlm').insertAdjacentHTML('afterend',' <span class="pill warn">QR codes point to this computer only: open /stage?base=http://YOUR-IP:8770</span>');
+poll();
+</script>
+</body>
+</html>

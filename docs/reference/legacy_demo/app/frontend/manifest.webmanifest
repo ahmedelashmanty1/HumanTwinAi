@@ -1,0 +1,15 @@
+{
+  "name": "HumanTwin AI",
+  "short_name": "HumanTwin",
+  "description": "Personalised nutrition digital twin: snap a meal, confirm it, and get checked meal suggestions.",
+  "start_url": "/m",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F4F7F6",
+  "theme_color": "#0E2A47",
+  "icons": [
+    {"src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}

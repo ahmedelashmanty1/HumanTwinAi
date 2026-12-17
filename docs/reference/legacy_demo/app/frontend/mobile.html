@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E2A47">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/assets/icon-192.png">
+<link rel="apple-touch-icon" href="/assets/icon-192.png">
+<title>HumanTwin AI</title>
+<style>
+:root{--navy:#0E2A47;--navy2:#163C63;--g:#12A57A;--g2:#3CCB9C;--gT:#E3F6EF;--bg:#F4F7F6;--card:#FFFFFF;--ink:#13243A;--mut:#5B6B7B;--line:#DCE4E8;
+--red:#B3261E;--redT:#FCE8E6;--amb:#8A5A00;--ambT:#FFF3D6;--blu:#1D5FA8;--bluT:#E4EEF9;--r:18px;--sh:0 2px 10px #0e2a4714}
+[data-theme=dark]{--bg:#0B1724;--card:#13233A;--ink:#E8EEF4;--mut:#9DB0C2;--line:#24384F;--gT:#123A33;--redT:#3A1B1B;--ambT:#3A2E12;--bluT:#14304F;--sh:none}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);-webkit-tap-highlight-color:transparent}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+#app{max-width:480px;margin:0 auto;min-height:100%;position:relative;background:var(--bg)}
+@media(min-width:600px){body{background:#d9e2e6}[data-theme=dark] body,body[data-theme=dark]{background:#050b12}#app{box-shadow:0 0 40px #0003;min-height:100vh}}
+.scr{padding:16px 16px 110px}
+.top{display:flex;align-items:center;gap:10px;padding:14px 16px;background:var(--navy);color:#fff;position:sticky;top:0;z-index:5}
+.top img{width:34px;height:34px;border-radius:9px}
+.top b{font-size:1.1rem;flex:1}
+.top .ib{background:#ffffff1f;border:0;border-radius:12px;width:40px;height:40px;display:grid;place-items:center;color:#fff}
+.hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 55%,#1B6E6A 100%);color:#fff;padding:28px 20px 30px;border-radius:0 0 28px 28px}
+.hero h1{font-size:1.55rem;line-height:1.2;margin:10px 0 6px}
+.hero p{color:#D5E3EE}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--sh)}
+.stack{display:grid;gap:12px}
+.row{display:flex;align-items:center;gap:10px}
+.btn{border:0;border-radius:14px;padding:13px 18px;font-weight:650;background:var(--g);color:#fff;min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.sec{background:transparent;border:1.5px solid currentColor;color:var(--g)}
+.btn.ghost{background:var(--gT);color:var(--g)}
+.btn.w{width:100%}
+.btn:disabled{opacity:.55}
+.hero .btn.sec{color:#fff}
+.mut{color:var(--mut)}.sm{font-size:.86rem}.xs{font-size:.76rem}
+h2{font-size:1.2rem;margin-bottom:4px}h3{font-size:1rem}
+.tile{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;box-shadow:var(--sh)}
+.ic{width:42px;height:42px;border-radius:12px;background:var(--gT);color:var(--g);display:grid;place-items:center;flex:none}
+.ic svg,.nav svg,.top svg{width:22px;height:22px}
+.btn svg,.ib svg{width:20px;height:20px;flex:none}
+.pill{display:inline-flex;align-items:center;gap:5px;border-radius:99px;padding:3px 10px;font-size:.76rem;font-weight:650;background:var(--gT);color:var(--g)}
+.pill.red{background:var(--redT);color:var(--red)}.pill.amb{background:var(--ambT);color:var(--amb)}.pill.blu{background:var(--bluT);color:var(--blu)}.pill.gry{background:var(--line);color:var(--mut)}
+[data-theme=dark] .pill.red{color:#FF9C92}[data-theme=dark] .pill.amb{color:#F2C35B}[data-theme=dark] .pill.blu{color:#8DBBF0}
+label.f{display:grid;gap:6px;font-weight:600;font-size:.9rem}
+input.i,select.i{border:1.5px solid var(--line);border-radius:12px;padding:12px;background:var(--card);width:100%;min-height:48px}
+input.i:focus,select.i:focus{outline:2px solid var(--g2);border-color:transparent}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:6px 6px calc(8px + env(safe-area-inset-bottom));z-index:9}
+.nav button{background:none;border:0;display:grid;justify-items:center;gap:2px;font-size:.72rem;color:var(--mut);padding:4px 0;min-height:48px}
+.nav button.on{color:var(--g);font-weight:700}
+.nav .fab{width:62px;height:62px;border-radius:50%;background:var(--g);color:#fff;margin:-30px auto 0;box-shadow:0 6px 16px #12a57a66;display:grid;place-items:center;border:4px solid var(--bg)}
+.nav .fab svg{width:28px;height:28px}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.stat b{display:block;font-size:1.35rem}
+.photo{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;background:#0001;display:block}
+.drop{border:2px dashed var(--line);border-radius:18px;padding:26px 16px;text-align:center;display:grid;gap:12px;justify-items:center}
+.ing{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;padding:12px 0;border-top:1px solid var(--line)}
+.ing:first-child{border-top:0}
+.ing input[type=checkbox]{width:22px;height:22px;margin-top:2px;accent-color:var(--g)}
+.ing .g{display:grid;grid-template-columns:1fr 92px;gap:8px;margin-top:8px}
+.msg{border-radius:14px;padding:12px 14px;font-size:.92rem}
+.msg.red{background:var(--redT);color:var(--red)}.msg.amb{background:var(--ambT);color:var(--amb)}.msg.inf{background:var(--bluT);color:var(--blu)}.msg.ok{background:var(--gT);color:var(--g)}
+[data-theme=dark] .msg.red{color:#FFB4AB}[data-theme=dark] .msg.amb{color:#F2C35B}[data-theme=dark] .msg.inf{color:#A8CBF2}
+.chk{display:grid;grid-template-columns:auto 1fr;gap:8px;font-size:.86rem;padding:6px 0;border-top:1px dashed var(--line)}
+.spin{width:22px;height:22px;border:3px solid #fff5;border-top-color:#fff;border-radius:50%;animation:sp 1s linear infinite}
+.spin.d{border-color:var(--line);border-top-color:var(--g)}
+@keyframes sp{to{transform:rotate(360deg)}}
+.chat{display:grid;gap:10px;padding-bottom:70px}.chat .b{scroll-margin-bottom:150px}
+.b{max-width:86%;padding:10px 14px;border-radius:18px;white-space:pre-wrap;font-size:.95rem}
+.b.u{justify-self:end;background:var(--g);color:#fff;border-bottom-right-radius:5px}
+.b.a{justify-self:start;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:5px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--g);color:var(--g);background:transparent;border-radius:99px;padding:7px 13px;font-size:.86rem;font-weight:600}
+.cbar{position:fixed;bottom:76px;left:50%;transform:translateX(-50%);width:100%;max-width:480px;display:grid;grid-template-columns:1fr auto;gap:8px;padding:8px 12px;background:var(--bg);border-top:1px solid var(--line)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:.92rem}.kv dt{color:var(--mut)}
+.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;z-index:50;font-size:.9rem;max-width:90%}
+.ver{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:.88rem}
+a{color:var(--g)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const I={
+ home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
+ lunch:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>',
+ cam:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg>',
+ chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>',
+ user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>',
+ img:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 17l-5-5-9 8"/></svg>',
+ moon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg>',
+ back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>',
+ send:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>',
+ graph:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><path d="M8 8l3 7M16 8l-3 7M9 6h6"/></svg>',
+ hist:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>'
+};
+const CHECKS=['Do we know every food?','Does it touch an allergy?','Could it clash with a medicine?','Does a clinical limit apply?','Is it built on the current twin?'];
+const G={tok:localStorage.getItem('ht_tok'),name:localStorage.getItem('ht_name')||'',tab:'home',screen:null,foods:{},vlm:null,photo:null,result:null,guest:false,busy:false};
+document.documentElement.dataset.theme=localStorage.getItem('ht_theme')||'light';
+
+async function api(path,body,method){
+ const h={'content-type':'application/json'};if(G.tok)h.authorization='Bearer '+G.tok;
+ const r=await fetch(path,{method:method||(body?'POST':'GET'),headers:h,body:body?JSON.stringify(body):undefined});
+ let d=null;try{d=await r.json()}catch{}
+ if(r.status===401&&G.tok){logout(true);throw new Error('Your session ended. Sign in again.')}
+ if(!r.ok)throw new Error((d&&(typeof d.detail==='string'?d.detail:JSON.stringify(d.detail)))||('Request failed ('+r.status+')'));
+ return d;
+}
+function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),3200)}
+function pill(s){const m={PASSED:['','Passed'],RELEASED:['','Released'],FAILED:['red','Failed'],BLOCKED:['red','Blocked'],WITHHELD:['red','Withheld'],UNRESOLVED:['amb','Unresolved'],NEEDS_INFORMATION:['amb','Needs information'],NOT_APPLICABLE:['gry','Not applicable'],RANKED_OUT:['blu','Allowed, not chosen'],PREDICTED:['blu','Predicted'],INCOMPLETE:['amb','Incomplete'],OUTDATED:['amb','Outdated']}[s]||['gry',s];return`<span class="pill ${m[0]}">${esc(m[1])}</span>`}
+
+// ---------- shell ----------
+function render(){
+ const a=$('#app');
+ if(!G.tok&&!G.guest){a.innerHTML=G.screen==='login'?loginV():welcomeV();bindAuth();return}
+ const views={home:homeV,lunch:lunchV,scan:scanV,chat:chatV,me:meV};
+ a.innerHTML=topV()+`<main class="scr" id="main">${views[G.tab]()}</main>`+navV();
+ bindApp();
+}
+function topV(){return`<header class="top"><img src="/assets/logo-icon.png" alt=""><b>HumanTwin AI</b>${G.guest?'<span class="pill amb">Guest</span>':''}<button class="ib" id="theme" aria-label="Dark mode">${I.moon}</button></header>`}
+function navV(){const t=[['home','Home',I.home],['lunch','Lunch',I.lunch],['scan','Scan',I.cam],['chat','Assistant',I.chat],['me','Profile',I.user]];
+ return`<nav class="nav" aria-label="Main">${t.map(([k,l,ic])=>k==='scan'?`<button data-tab="scan" aria-label="Scan a meal"><span class="fab">${ic}</span></button>`:`<button data-tab="${k}" class="${G.tab===k?'on':''}" ${G.guest&&k!=='home'?'disabled style="opacity:.4"':''}>${ic}<span>${l}</span></button>`).join('')}</nav>`}
+
+// ---------- welcome / login ----------
+function welcomeV(){return`<div class="hero" style="text-align:center"><img src="/assets/logo-icon.png" alt="HumanTwin AI logo" style="width:86px;height:86px;border-radius:22px;margin:8px auto 0;display:block">
+<h1>Welcome to<br><span style="color:#5FE0B4">HumanTwin AI</span></h1><p>Your life. Your health. Your twin.<br>Snap a meal, confirm it, and get meal suggestions checked against your allergies and medicines.</p>
+<div class="row" style="justify-content:center;margin-top:20px"><button class="btn" data-go="login">Sign in</button><button class="btn sec" id="guest">Try a photo</button></div></div>
+<div class="scr stack" style="padding-bottom:30px">
+<div class="tile"><span class="ic">${I.cam}</span><div><h3>Snap your meal</h3><p class="sm mut">Qwen2.5-VL lists the ingredients it sees. You confirm each one and its grams.</p></div></div>
+<div class="tile"><span class="ic">${I.graph}</span><div><h3>Checked with the knowledge graph</h3><p class="sm mut">Allergies and medicines are checked with sourced facts. A guess never clears an allergy.</p></div></div>
+<div class="tile"><span class="ic">${I.hist}</span><div><h3>A twin that keeps its history</h3><p class="sm mut">Every confirmed change makes a new twin version. Nothing is overwritten.</p></div></div>
+<p class="xs mut" style="text-align:center">Graduation project demo. Synthetic data only; not medical advice.</p></div>`}
+function loginV(){return`<header class="top"><button class="ib" data-go="welcome" aria-label="Back">${I.back}</button><b>Sign in</b></header>
+<div class="scr stack"><div style="text-align:center;padding:10px 0"><img src="/assets/logo-icon.png" alt="" style="width:64px;height:64px;border-radius:16px"><h2 style="margin-top:10px">Welcome back</h2><p class="mut sm">Sign in to save meals and get checked recommendations.</p></div>
+<form id="lf" class="stack"><label class="f">Email<input class="i" name="email" type="email" autocomplete="username" required></label>
+<label class="f">Password<input class="i" name="password" type="password" autocomplete="current-password" required></label>
+<button class="btn w" type="submit">Sign in</button></form>
+<div class="msg inf sm">Demo account from the project README: <b>sara@demo.humantwin</b> / <b>sara-demo</b>. <button class="chip" id="fill" type="button" style="margin-top:8px">Fill it in</button></div>
+<p class="xs mut" id="lerr" role="alert"></p></div>`}
+function bindAuth(){
+ document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{G.screen=b.dataset.go;render()});
+ const gb=$('#guest');if(gb)gb.onclick=()=>{G.guest=true;G.tab='scan';render()};
+ const f=$('#fill');if(f)f.onclick=()=>{$('[name=email]').value='sara@demo.humantwin';$('[name=password]').value='sara-demo'};
+ const lf=$('#lf');if(lf)lf.onsubmit=async e=>{e.preventDefault();const fd=new FormData(lf);
+  try{const r=await api('/api/login',{email:fd.get('email'),password:fd.get('password')});G.tok=r.token;G.name=r.name;localStorage.setItem('ht_tok',r.token);localStorage.setItem('ht_name',r.name);G.tab='home';render()}catch(err){$('#lerr').textContent=err.message}};
+}
+function logout(quiet){if(G.tok&&!quiet)api('/api/logout',{}).catch(()=>{});G.tok=null;G.guest=false;localStorage.removeItem('ht_tok');G.screen=null;G.tab='home';G.result=null;G.photo=null;render()}
+
+// ---------- home ----------
+function homeV(){
+ if(G.guest)return`<div class="stack"><div class="card"><h2>Guest mode</h2><p class="mut sm">Try the photo check without an account. Nothing is saved.</p><div class="row" style="margin-top:12px"><button class="btn" data-tab="scan">${I.cam} Scan a meal</button><button class="btn sec" id="out">Sign in</button></div></div></div>`;
+ return`<div class="stack"><div><p class="mut sm" id="hv">Loading your twin…</p><h2 style="font-size:1.45rem">Hi, ${esc(G.name)} 👋</h2></div>
+<div class="card" id="today"><div class="row"><span class="spin d"></span><span class="mut sm">Reading today’s records…</span></div></div>
+<button class="tile" data-tab="scan"><span class="ic">${I.cam}</span><div><h3>Scan a meal</h3><p class="sm mut">Take a photo; Qwen2.5-VL suggests the ingredients.</p><p class="xs" id="vlmst"></p></div></button>
+<button class="tile" data-tab="lunch"><span class="ic">${I.lunch}</span><div><h3>What should I eat for lunch?</h3><p class="sm mut">Five checks run on every candidate before one is released.</p></div></button>
+<button class="tile" data-tab="chat"><span class="ic">${I.chat}</span><div><h3>Ask the assistant</h3><p class="sm mut">“Can I eat tahini?”, “I slept 7 hours”, “I take simvastatin”.</p></div></button>
+<button class="tile" data-tab="me"><span class="ic">${I.hist}</span><div><h3>My twin and history</h3><p class="sm mut">Profile, medicines and every twin version.</p></div></button></div>`}
+async function loadHome(){
+ try{const [p,h]=await Promise.all([api('/api/progress'),api('/api/health')]);G.vlm=h.vlm;
+  const d=(p.days||[]).slice(-1)[0];const v=(p.versions||[]).slice(-1)[0];
+  if($('#hv'))$('#hv').textContent=v?`Twin v${v.v} · updated ${v.at.slice(0,16)}`:'No twin yet: start in the assistant';
+  if($('#today'))$('#today').innerHTML=`<p class="sm mut">${d?'Latest day with meals · '+esc(d.day):'No meals recorded yet'}</p><div class="stat" style="margin-top:10px"><div><b>${d?Math.round(d.kcal):'–'}</b><span class="xs mut">kcal</span></div><div><b>${d?d.meals:0}</b><span class="xs mut">meals</span></div><div><b>${(p.weights||[]).slice(-1)[0]?.kg??'–'}</b><span class="xs mut">kg</span></div></div>${d&&d.incomplete?'<p class="xs mut" style="margin-top:8px">Some values are missing in the food record; the total is incomplete, not zero.</p>':''}<p class="xs mut" style="margin-top:8px">No daily target is shown: none has a sourced value yet.</p>`;
+  if($('#vlmst'))$('#vlmst').innerHTML=vlmBadge(h.vlm);
+ }catch(e){if($('#today'))$('#today').innerHTML=`<p class="msg red">${esc(e.message)}</p>`}
+}
+function vlmBadge(v){if(!v)return'';return v.state==='ready'?`<span class="pill">● ${esc(v.model)} ready</span>`:v.enabled?`<span class="pill amb">${esc(v.model)}: ${esc(v.state)}</span>`:`<span class="pill gry">Qwen2.5-VL off</span>`}
+
+// ---------- scan ----------
+function scanV(){
+ const R=G.result;
+ let h=`<div class="stack"><div><h2>Scan a meal</h2><p class="mut sm">Qwen2.5-VL lists what it can see. You decide what counts.</p><p class="xs" id="vlmst" style="margin-top:6px">${vlmBadge(G.vlm)}</p></div>`;
+ if(!G.photo)h+=`<div class="drop card"><span class="ic" style="width:60px;height:60px">${I.cam}</span><p class="sm mut">Hold the phone above the plate, in good light.</p>
+  <label class="btn w">${I.cam} Take a photo<input id="fcam" type="file" accept="image/*" capture="environment" hidden></label>
+  <label class="btn sec w">${I.img} Choose from gallery<input id="fgal" type="file" accept="image/*" hidden></label></div>`;
+ else{h+=`<img class="photo" src="${G.photo}" alt="Your meal photo">`;
+  if(!R)h+=`<div class="row"><button class="btn" id="go" style="flex:1" ${G.busy?'disabled':''}>${G.busy?'<span class="spin"></span> <span id="el">Qwen is looking…</span>':'Find the ingredients'}</button><button class="btn sec" id="retake" ${G.busy?'disabled':''}>Retake</button></div>${G.busy?'<p class="xs mut">On a computer without a GPU this can take a minute or more.</p>':''}`;
+  else h+=resultV(R);}
+ return h+'</div>';
+}
+function resultV(R){
+ if(R.status!=='PREDICTED'){const t=R.status==='MODEL_UNAVAILABLE'?'The model is not running':'The photo could not be used';
+  return`<div class="msg amb"><b>${t}</b><br>${esc(R.reason)}</div>${R.quality&&!R.quality.ok?'':''}<button class="btn sec w" id="retake">Try another photo</button>`}
+ const opts=Object.entries(G.foods).map(([id,f])=>`<option value="${id}">${esc(f.n)}</option>`).join('');
+ let h=`<div class="msg inf sm"><b>${R.predictions.length} ingredient${R.predictions.length>1?'s':''} suggested</b> by ${esc(R.model?.model||'Qwen2.5-VL')} in ${R.inference_seconds}s. No confidence score: the model gives names only.</div><div class="card"><h3>Confirm what you ate</h3>`;
+ R.predictions.forEach((p,i)=>{const c=p.catalogue;const al=p.allergy;const warn=al&&al.potential&&al.potential.length;
+  h+=`<div class="ing"><input type="checkbox" id="k${i}" ${c?'checked':''} aria-label="Keep ${esc(p.name)}"><div><label for="k${i}"><b>${esc(p.name)}</b></label> ${pill('PREDICTED')}
+  <div class="xs mut" style="margin-top:3px">${p.kg?(p.kg.status==='RESOLVED'?`Graph: ${esc(p.kg.entity?.name||'')} · ${esc(p.kg.entity?.id||'')}`:(p.kg.status==='AMBIGUOUS'||p.kg.status==='AMBIGUOUS_ENTITY')?'Graph: several matches, '+esc(p.kg.candidates.join(', ')):'Graph: no match for this name'):'Graph not checked'}</div>
+  ${warn?`<div class="msg red sm" style="margin-top:6px">Possible ${esc(al.potential.join(', '))} allergen. A prediction never clears an allergy; confirm it before eating.</div>`:''}
+  ${al&&al.unsupported&&al.unsupported.length?`<div class="xs" style="margin-top:4px;color:var(--amb)">Your allergy “${esc(al.unsupported.join(', '))}” has no graph group, so it cannot be cleared.</div>`:''}
+  <div class="g"><select class="i" id="m${i}" aria-label="Food record for ${esc(p.name)}"><option value="">Not in the food list</option>${opts}</select><input class="i" id="w${i}" type="number" min="1" max="1500" inputmode="numeric" placeholder="g" aria-label="Grams of ${esc(p.name)}"></div>
+  ${c&&c.match==='nearest'?`<div class="xs" style="margin-top:4px;color:var(--amb)">Nearest record only. Check it is right.</div>`:''}</div></div>`});
+ h+=`<label class="f" style="margin-top:12px">Meal<select class="i" id="mt"><option>Breakfast</option><option selected>Lunch</option><option>Dinner</option><option>Snack</option></select></label>`;
+ h+=G.guest?`<p class="msg amb sm" style="margin-top:12px">Guest mode: nothing is saved. Sign in to add this meal to your twin.</p>`:`<button class="btn w" id="save" style="margin-top:12px">Save to my twin</button>`;
+ h+=`<p class="xs mut" style="margin-top:10px">${esc(R.note||'')} Only foods with a FoodData Central record in the demo list can be saved; others are never guessed.</p></div><button class="btn sec w" id="retake">New photo</button>`;
+ if(R.raw_reply)h+=`<details class="card sm"><summary>What the model replied</summary><pre style="white-space:pre-wrap;margin-top:8px" class="xs">${esc(R.raw_reply)}</pre></details>`;
+ return h;
+}
+function onPhoto(file){if(!file)return;const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,1280/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);G.photo=c.toDataURL('image/jpeg',.88);G.result=null;render()};im.onerror=()=>toast('This file is not a readable image.');im.src=rd.result};rd.readAsDataURL(file)}
+async function analyse(){
+ G.busy=true;render();const t0=Date.now();const iv=setInterval(()=>{const e=$('#el');if(e)e.textContent=`Qwen is looking… ${Math.round((Date.now()-t0)/1000)}s`},1000);
+ try{G.result=G.guest?await api('/api/photo/try',{image:G.photo,allergies:[]}):await api('/api/photo/analyse',{image:G.photo})}
+ catch(e){G.result={status:'MODEL_UNAVAILABLE',reason:e.message}}
+ clearInterval(iv);G.busy=false;render();
+ if(G.result&&G.result.predictions)G.result.predictions.forEach((p,i)=>{const s=$('#m'+i);if(s&&p.catalogue)s.value=p.catalogue.food});
+}
+async function saveMeal(){
+ const R=G.result,items=[],rejected=[],skipped=[];
+ R.predictions.forEach((p,i)=>{const keep=$('#k'+i).checked,f=$('#m'+i).value,g=parseFloat($('#w'+i).value);
+  if(!keep){rejected.push(p.name);return}if(!f){skipped.push(p.name);return}if(!(g>0)){throw new Error(`Enter the grams for ${p.name}.`)}items.push([f,g])});
+ if(!items.length)throw new Error('Keep at least one ingredient that has a food record, with its grams.');
+ const r=await api('/api/meals',{items,meal_time:$('#mt').value,source:'photo',rejected});
+ const al=r.allergy;const hits=al&&al.potential_matches&&al.potential_matches.length;
+ toast(`Saved: ${Math.round(r.totals.k)} kcal. Twin v${r.v}.`);
+ G.result=null;G.photo=null;G.tab='home';render();
+ if(skipped.length)setTimeout(()=>toast(`Not saved (no food record): ${skipped.join(', ')}`),3300);
+ if(hits)setTimeout(()=>toast('Allergy note: '+al.potential_matches.map(m=>m.name).join(', ')),hits&&skipped.length?6600:3300);
+}
+
+// ---------- lunch ----------
+function lunchV(){return`<div class="stack"><div><h2>What should I eat for lunch?</h2><p class="mut sm">The coordinator proposes catalogue meals. Five fixed checks run on each one; a meal is released only if every check passes or does not apply.</p></div>
+<button class="btn w" id="rec">${I.lunch} Suggest a lunch</button><div id="recout" class="stack"></div></div>`}
+async function recommend(){
+ const o=$('#recout');o.innerHTML='<div class="row"><span class="spin d"></span><span class="mut sm">Running the checks on your current twin…</span></div>';
+ try{const r=await api('/api/recommend',{});
+  let h=`<div class="msg ${r.status==='RELEASED'?'ok':r.status==='WITHHELD'?'red':'amb'}"><b>${r.status==='RELEASED'?'Released: '+esc(r.rec?.name||''):r.status==='WITHHELD'?'No lunch can be released':'More information is needed'}</b>${r.msg?'<br>'+esc(r.msg):''}<br><span class="xs">Built on twin v${r.v}.</span></div>`;
+  (r.rows||[]).forEach(x=>{h+=`<div class="card"><div class="row" style="justify-content:space-between"><h3>${esc(x.n)}</h3>${pill(x.vd)}</div><p class="xs mut">${Math.round(x.kcal)} kcal${x.fixture?' · labelled test meal':''}${x.sub?' · '+esc(x.sub):''}</p>
+   ${(x.cells||[]).map((c,i)=>`<div class="chk"><span>${pill(c.s)}</span><span><b class="xs">${CHECKS[i]||''}</b><br>${esc(c.d)}</span></div>`).join('')}</div>`});
+  o.innerHTML=h;
+ }catch(e){o.innerHTML=`<p class="msg red">${esc(e.message)}</p>`}
+}
+
+// ---------- chat ----------
+function chatV(){return`<div class="chat" id="msgs"><div class="row"><span class="spin d"></span><span class="mut sm">Loading the conversation…</span></div></div><div id="chips" class="chips" style="margin-bottom:70px"></div>
+<form class="cbar" id="cf"><input class="i" id="ct" placeholder="Type a message…" autocomplete="off" aria-label="Message"><button class="btn" aria-label="Send">${I.send}</button></form>`}
+function bubble(role,text){const d=document.createElement('div');d.className='b '+(role==='user'?'u':'a');d.textContent=text;$('#msgs').appendChild(d);d.scrollIntoView({block:'end'})}
+function chips(list){$('#chips').innerHTML=(list||[]).map(c=>`<button class="chip" type="button">${esc(c)}</button>`).join('');document.querySelectorAll('#chips .chip').forEach(b=>b.onclick=()=>sendChat(b.textContent))}
+async function loadChat(){
+ try{const h=await api('/api/chat/history');$('#msgs').innerHTML='';(h.messages||[]).forEach(m=>bubble(m.role,m.text));
+  if(!(h.messages||[]).length){const r=await api('/api/chat',{text:''});bubble('bot',r.reply);chips(r.chips)}else chips(['What should I eat?','Can I eat tahini?','My progress'])}
+ catch(e){$('#msgs').innerHTML=`<p class="msg red">${esc(e.message)}</p>`}
+}
+async function sendChat(t){t=(t||'').trim();if(!t)return;bubble('user',t);$('#ct').value='';chips([]);
+ try{const r=await api('/api/chat',{text:t});bubble('bot',r.reply);chips(r.chips);if(r.saved&&r.saved.length)toast('Saved to your twin: '+r.saved.join(', '))}catch(e){bubble('bot',e.message)}}
+
+// ---------- profile ----------
+function meV(){return`<div class="stack" id="me"><div class="row"><span class="spin d"></span><span class="mut sm">Loading your twin…</span></div></div>`}
+async function loadMe(){
+ try{const [r,p]=await Promise.all([api('/api/records'),api('/api/progress')]);const v=(r.versions||[]).slice(-1)[0];const s=v?v.state:{};
+  const al=s.alState==='none'?'None':(s.al||[]).map(a=>a.raw+(a.id?'':' (no graph group)')).join(', ')||'Not told yet';
+  const meds=(s.meds||[]).map(m=>m.name+(m.product?' · '+m.product:' · product not confirmed')).join('; ')||'None recorded';
+  $('#me').innerHTML=`<div class="card"><div class="row"><span class="ic" style="width:54px;height:54px">${I.user}</span><div><h2>${esc(s.name||G.name)}</h2><p class="xs mut">${v?'Twin v'+v.v:'No twin yet'}</p></div></div>
+  <dl class="kv" style="margin-top:14px"><dt>Age</dt><dd>${esc(s.age??'–')}</dd><dt>Height</dt><dd>${s.height?esc(s.height)+' cm':'–'}</dd><dt>Allergies</dt><dd>${esc(al)}</dd><dt>Dislikes</dt><dd>${esc((s.dis||[]).join(', ')||'–')}</dd><dt>Medicines</dt><dd>${esc(meds)}</dd><dt>Goal</dt><dd>${esc(s.goal||'–')}</dd></dl>
+  <button class="btn ghost w" data-tab="chat" style="margin-top:14px">${I.chat} Update it with the assistant</button></div>
+  <div class="card"><h3>Twin versions</h3><p class="xs mut">Each confirmed change adds a version; old ones are kept.</p>${(p.versions||[]).slice(-8).reverse().map(x=>`<div class="ver"><b>v${x.v}</b><span style="flex:1">${esc(x.why)}</span><span class="mut xs">${esc(x.at.slice(5,16))}</span></div>`).join('')}</div>
+  <div class="card"><h3>Lunch history</h3>${Object.entries(p.rec_status||{}).map(([k,n])=>`<div class="ver"><span>${pill(k)}</span><b>${n}</b></div>`).join('')||'<p class="sm mut">No lunch requested yet.</p>'}</div>
+  <a class="btn sec w" href="/full" style="text-decoration:none">Open the web demo</a><button class="btn sec w" id="out" style="color:var(--red)">Sign out</button>`;
+  bindApp(true);
+ }catch(e){$('#me').innerHTML=`<p class="msg red">${esc(e.message)}</p>`}
+}
+
+// ---------- bindings ----------
+function bindApp(inner){
+ document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{if(G.guest&&b.dataset.tab!=='scan'&&b.dataset.tab!=='home')return;G.tab=b.dataset.tab;render();scrollTo(0,0)});
+ const o=$('#out');if(o)o.onclick=()=>logout();
+ if(inner)return;
+ $('#theme').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;localStorage.setItem('ht_theme',t)};
+ const fc=$('#fcam'),fg=$('#fgal');if(fc)fc.onchange=e=>onPhoto(e.target.files[0]);if(fg)fg.onchange=e=>onPhoto(e.target.files[0]);
+ const go=$('#go');if(go)go.onclick=analyse;
+ const rt=$('#retake');if(rt)rt.onclick=()=>{G.photo=null;G.result=null;render()};
+ const sv=$('#save');if(sv)sv.onclick=async()=>{sv.disabled=true;try{await saveMeal()}catch(e){toast(e.message);sv.disabled=false}};
+ const rc=$('#rec');if(rc)rc.onclick=recommend;
+ const cf=$('#cf');if(cf)cf.onsubmit=e=>{e.preventDefault();sendChat($('#ct').value)};
+ if(G.tab==='home'&&!G.guest)loadHome();
+ if(G.tab==='chat')loadChat();
+ if(G.tab==='me')loadMe();
+ if(G.tab==='scan'&&!G.vlm)api('/api/health').then(h=>{G.vlm=h.vlm;const e=$('#vlmst');if(e)e.innerHTML=vlmBadge(h.vlm)}).catch(()=>{});
+ if(G.result&&G.result.predictions)G.result.predictions.forEach((p,i)=>{const s=$('#m'+i);if(s&&!s.value&&p.catalogue)s.value=p.catalogue.food});
+}
+api('/api/catalogue').then(c=>{G.foods=c.foods||{}}).catch(()=>{});
+if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1'))navigator.serviceWorker.register('/sw.js').catch(()=>{});
+render();
+</script>
+</body>
+</html>

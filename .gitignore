@@ -1,0 +1,40 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# node / expo
+node_modules/
+.expo/
+dist/
+web-build/
+apps/mobile/android/
+apps/mobile/ios/
+*.tsbuildinfo
+coverage/
+
+# data never committed (raw downloads, photos)
+data/fdc/raw/
+data/fdc/*.zip
+data/fdc/*.csv
+uploads/
+
+# KG runtime artefacts
+services/kg/.runtime/
+services/kg/wheels/
+*.wal
+
+# os / editors
+.DS_Store
+.idea/
+.vscode/

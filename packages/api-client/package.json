@@ -1,0 +1,17 @@
+{
+  "name": "@humantwin/api-client",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Typed HumanTwin API client generated from the FastAPI OpenAPI schema. Do not edit src/schema.d.ts by hand.",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "generate": "bash ../../scripts/generate_api_client.sh"
+  },
+  "dependencies": {
+    "openapi-fetch": "^0.17.0"
+  },
+  "devDependencies": {
+    "openapi-typescript": "^7.13.0"
+  }
+}

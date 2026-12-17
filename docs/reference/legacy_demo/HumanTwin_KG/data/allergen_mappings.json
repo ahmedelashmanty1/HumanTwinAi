@@ -1,0 +1,114 @@
+[
+  {
+    "food_id": "FOODON_03310306",
+    "allergen_id": "sesame",
+    "source_url": "https://www.fda.gov/food/food-labeling-nutrition/food-allergies",
+    "method": "HumanTwin manually curated source-food mapping",
+    "review_status": "SOURCE_CHECKED_NOT_CLINICALLY_VALIDATED",
+    "inherit_to_descendants": false
+  },
+  {
+    "food_id": "FOODON_00004578",
+    "allergen_id": "sesame",
+    "source_url": "https://www.fda.gov/food/food-labeling-nutrition/food-allergies",
+    "method": "HumanTwin manually curated source-food mapping",
+    "review_status": "SOURCE_CHECKED_NOT_CLINICALLY_VALIDATED",
+    "inherit_to_descendants": false
+  },
+  {
+    "food_id": "FOODON_00003855",
+    "allergen_id": "sesame",
+    "source_url": "https://www.fda.gov/food/conversations-experts-food-topics/current-food-allergen-landscape",
+    "method": "HumanTwin manually curated source-food mapping",
+    "review_status": "SOURCE_CHECKED_NOT_CLINICALLY_VALIDATED",
+    "inherit_to_descendants": false
+  },
+  {
+    "food_id": "FOODON_00003873",
+    "allergen_id": "sesame",
+    "source_url": "https://www.fda.gov/food/conversations-experts-food-topics/current-food-allergen-landscape",
+    "method": "HumanTwin manually curated source-food mapping",
+    "review_status": "SOURCE_CHECKED_NOT_CLINICALLY_VALIDATED",
+    "inherit_to_descendants": false
+  },
+  {
+    "food_id": "FOODON_03304154",
+    "allergen_id": "sesame",
+    "source_url": "https://www.fda.gov/food/conversations-experts-food-topics/current-food-allergen-landscape",
+    "method": "HumanTwin manually curated source-food mapping",
+    "review_status": "SOURCE_CHECKED_NOT_CLINICALLY_VALIDATED",
+    "inherit_to_descendants": false
+  },
+  {
+    "food_id": "FOODON_03302116",
+    "allergen_id": "milk",
+    "source_url": "https://www.fda.gov/food/food-labeling-nutrition/food-allergies",
+    "method": "HumanTwin manually curated source-food mapping",
+    "review_status": "SOURCE_CHECKED_NOT_CLINICALLY_VALIDATED",
+    "inherit_to_descendants": false
+  },
+  {
+    "food_id": "FOODON_00001275",
+    "allergen_id": "egg",
+    "source_url": "https://www.fda.gov/food/food-labeling-nutrition/food-allergies",
+    "method": "HumanTwin manually curated source-food mapping",
+    "review_status": "SOURCE_CHECKED_NOT_CLINICALLY_VALIDATED",
+    "inherit_to_descendants": false
+  },
+  {
+    "food_id": "FOODON_00001248",
+    "allergen_id": "fish",
+    "source_url": "https://www.fda.gov/food/food-labeling-nutrition/food-allergies",
+    "method": "HumanTwin manually curated source-food mapping",
+    "review_status": "SOURCE_CHECKED_NOT_CLINICALLY_VALIDATED",
+    "inherit_to_descendants": false
+  },
+  {
+    "food_id": "FOODON_00002239",
+    "allergen_id": "crustacean",
+    "source_url": "https://www.fda.gov/food/food-labeling-nutrition/food-allergies",
+    "method": "HumanTwin manually curated source-food mapping",
+    "review_status": "SOURCE_CHECKED_NOT_CLINICALLY_VALIDATED",
+    "inherit_to_descendants": false
+  },
+  {
+    "food_id": "FOODON_00003523",
+    "allergen_id": "tree_nuts",
+    "source_url": "https://www.fda.gov/food/food-labeling-nutrition/food-allergies",
+    "method": "HumanTwin manually curated source-food mapping",
+    "review_status": "SOURCE_CHECKED_NOT_CLINICALLY_VALIDATED",
+    "inherit_to_descendants": false
+  },
+  {
+    "food_id": "FOODON_03301364",
+    "allergen_id": "tree_nuts",
+    "source_url": "https://www.fda.gov/food/food-labeling-nutrition/food-allergies",
+    "method": "HumanTwin manually curated source-food mapping",
+    "review_status": "SOURCE_CHECKED_NOT_CLINICALLY_VALIDATED",
+    "inherit_to_descendants": false
+  },
+  {
+    "food_id": "FOODON_00003206",
+    "allergen_id": "peanut",
+    "source_url": "https://www.fda.gov/food/food-labeling-nutrition/food-allergies",
+    "method": "HumanTwin manually curated source-food mapping",
+    "review_status": "SOURCE_CHECKED_NOT_CLINICALLY_VALIDATED",
+    "inherit_to_descendants": false
+  },
+  {
+    "food_id": "FOODON_00001141",
+    "allergen_id": "wheat",
+    "source_url": "https://www.fda.gov/food/food-labeling-nutrition/food-allergies",
+    "method": "HumanTwin manually curated source-food mapping",
+    "review_status": "SOURCE_CHECKED_NOT_CLINICALLY_VALIDATED",
+    "inherit_to_descendants": false
+  },
+  {
+    "food_id": "FOODON_03301415",
+    "allergen_id": "soy",
+    "source_url": "https://www.fda.gov/food/food-labeling-nutrition/food-allergies",
+    "method": "HumanTwin manually curated source-food mapping",
+    "review_status": "SOURCE_CHECKED_NOT_CLINICALLY_VALIDATED",
+    "inherit_to_descendants": false
+  }
+]

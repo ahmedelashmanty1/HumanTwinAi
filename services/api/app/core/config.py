@@ -1,0 +1,69 @@
+"""Application settings, read from environment variables (see the repository's .env.example)."""
+
+from functools import lru_cache
+from pathlib import Path
+from typing import Any, Literal
+
+from pydantic import Field, field_validator
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+# services/api/app/core/config.py -> repository root (in Docker the KG and data paths come from the environment)
+_parents = Path(__file__).resolve().parents
+REPO_ROOT = _parents[4] if len(_parents) > 4 else Path("/")
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=None, extra="ignore")
+
+    app_env: Literal["development", "test", "production"] = "development"
+    database_url: str = "postgresql+asyncpg://humantwin:humantwin@localhost:5432/humantwin"
+    redis_url: str = "redis://localhost:6379/0"
+
+    s3_endpoint: str = "http://localhost:9000"
+    s3_public_endpoint: str | None = None  # endpoint the phone uses for signed URLs; defaults to s3_endpoint
+    s3_access_key: str = "change-me"
+    s3_secret_key: str = "change-me"  # noqa: S105 - placeholder, real value only in .env
+    s3_bucket: str = "humantwin-photos"
+    s3_region: str = "us-east-1"
+    signed_url_seconds: int = Field(default=300, ge=30, le=3600)
+
+    jwt_secret: str = "change-me"  # noqa: S105 - placeholder, real value only in .env
+
+    kg_path: Path = REPO_ROOT / "services" / "kg"
+    kg_enabled: bool = True
+    fdc_data_dir: Path = REPO_ROOT / "data" / "fdc"
+
+    meal_analyzer: Literal["groq", "ollama", "remote", "none"] = "none"
+    groq_api_key: str | None = None
+    ollama_url: str | None = None
+    vlm_remote_url: str | None = None
+    llm_provider: str | None = None
+    llm_api_key: str | None = None
+    llm_enabled: bool = False
+    simulation_enabled: bool = True
+
+    job_default_timeout_s: int = 60
+    cors_origins: list[str] = ["*"]
+
+    @field_validator(
+        "kg_path",
+        "fdc_data_dir",
+        "s3_public_endpoint",
+        "groq_api_key",
+        "ollama_url",
+        "vlm_remote_url",
+        "llm_provider",
+        "llm_api_key",
+        mode="before",
+    )
+    @classmethod
+    def _blank_means_default(cls, value: Any, info: Any) -> Any:
+        """A blank line in .env (KG_PATH=) means "use the default", not an empty path."""
+        if isinstance(value, str) and not value.strip():
+            return cls.model_fields[info.field_name].get_default(call_default_factory=True)
+        return value
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()

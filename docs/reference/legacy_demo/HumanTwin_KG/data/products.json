@@ -1,0 +1,1828 @@
+[
+  {
+    "id": "SPL:00afce9b-48c9-487a-a738-e359c005c707",
+    "set_id": "00afce9b-48c9-487a-a738-e359c005c707",
+    "spl_version": "6",
+    "record_id": "05b0f170-ac97-4a83-b03a-659a4b493ee2",
+    "effective_time": "20250828",
+    "drug_id": "DDID:D00597",
+    "ingredient": "atorvastatin",
+    "generic_names": [
+      "ATORVASTATIN CALCIUM"
+    ],
+    "title": "Atorvastatin calcium",
+    "route": "oral",
+    "formulation": "oral-tablet",
+    "manufacturer": [
+      "Bryant Ranch Prepack"
+    ],
+    "rxcui": [
+      "259255"
+    ],
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00afce9b-48c9-487a-a738-e359c005c707",
+    "source": "openFDA",
+    "collected_on": "2026-11-18"
+  },
+  {
+    "id": "SPL:01eadde8-37f3-4474-995f-22c1a65adf12",
+    "set_id": "01eadde8-37f3-4474-995f-22c1a65adf12",
+    "spl_version": "5",
+    "record_id": "6a5806cd-a79c-44aa-9ed5-2c8831606df0",
+    "effective_time": "20230407",
+    "drug_id": "DDID:D00597",
+    "ingredient": "atorvastatin",
+    "generic_names": [
+      "ATORVASTATIN CALCIUM"
+    ],
+    "title": "Atorvastatin calcium",
+    "route": "oral",
+    "formulation": "oral-tablet",
+    "manufacturer": [
+      "A-S Medication Solutions"
+    ],
+    "rxcui": [
+      "259255"
+    ],
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=01eadde8-37f3-4474-995f-22c1a65adf12",
+    "source": "openFDA",
+    "collected_on": "2026-11-18"
+  },
+  {
+    "id": "SPL:06028adf-fcb5-452c-ba67-ee53bc65c519",
+    "set_id": "06028adf-fcb5-452c-ba67-ee53bc65c519",
+    "spl_version": "4",
+    "record_id": "81d15801-dbb6-486a-9257-d80f6c3bc867",
+    "effective_time": "20250530",
+    "drug_id": "DDID:D00597",
+    "ingredient": "atorvastatin",
+    "generic_names": [
+      "ATORVASTATIN CALCIUM"
+    ],
+    "title": "atorvastatin calcium",
+    "route": "oral",
+    "formulation": "oral-product-form-not-confirmed",
+    "manufacturer": [
+      "Zydus Lifesciences Limited"
+    ],
+    "rxcui": [
+      "259255",
+      "617310",
+      "617311",
+      "617312"
+    ],
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=06028adf-fcb5-452c-ba67-ee53bc65c519",
+    "source": "openFDA",
+    "collected_on": "2026-11-18"
+  },
+  {
+    "id": "SPL:06abf2dc-5ebd-4d42-b43c-7deeb93925dd",
+    "set_id": "06abf2dc-5ebd-4d42-b43c-7deeb93925dd",
+    "spl_version": "1",
+    "record_id": "16400a94-a140-4df0-bd7f-52a6e117dec3",
+    "effective_time": "20251204",
+    "drug_id": "DDID:D00597",
+    "ingredient": "atorvastatin",
+    "generic_names": [
+      "ATORVASTATIN CALCIUM"
+    ],
+    "title": "ATORVASTATIN CALCIUM",
+    "route": "oral",
+    "formulation": "oral-tablet",
+    "manufacturer": [
+      "A-S Medication Solutions"
+    ],
+    "rxcui": [
+      "617311"
+    ],
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=06abf2dc-5ebd-4d42-b43c-7deeb93925dd",
+    "source": "openFDA",
+    "collected_on": "2026-11-18"
+  },
+  {
+    "id": "SPL:09c6c750-ae05-459f-83e8-4a9e4fd85212",
+    "set_id": "09c6c750-ae05-459f-83e8-4a9e4fd85212",
+    "spl_version": "33",
+    "record_id": "5c2bb6c2-4bb4-c845-e063-6294a90ac675",
+    "effective_time": "20260923",
+    "drug_id": "DDID:D00597",
+    "ingredient": "atorvastatin",
+    "generic_names": [
+      "ATORVASTATIN CALCIUM"
+    ],
+    "title": "ATORVASTATIN CALCIUM",
+    "route": "oral",
+    "formulation": "oral-tablet",
+    "manufacturer": [
+      "PD-Rx Pharmaceuticals, Inc."
+    ],
+    "rxcui": [
+      "617312"
+    ],
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=09c6c750-ae05-459f-83e8-4a9e4fd85212",
+    "source": "openFDA",
+    "collected_on": "2026-11-18"
+  },
+  {
+    "id": "SPL:09cb8375-075c-47e8-a4eb-8ac667ed849e",
+    "set_id": "09cb8375-075c-47e8-a4eb-8ac667ed849e",
+    "spl_version": "10",
+    "record_id": "57ee0215-d6a8-9170-e063-6294a90a0621",
+    "effective_time": "20260731",
+    "drug_id": "DDID:D00597",
+    "ingredient": "atorvastatin",
+    "generic_names": [
+      "ATORVASTATIN CALCIUM"
+    ],
+    "title": "Atorvastatin Calcium",
+    "route": "oral",
+    "formulation": "oral-tablet",
+    "manufacturer": [
+      "REMEDYREPACK INC."
+    ],
+    "rxcui": [
+      "617310"
+    ],
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=09cb8375-075c-47e8-a4eb-8ac667ed849e",
+    "source": "openFDA",
+    "collected_on": "2026-11-18"
+  },
+  {
+    "id": "SPL:0ab0bcac-10a3-4178-9674-3730683a4183",
+    "set_id": "0ab0bcac-10a3-4178-9674-3730683a4183",
+    "spl_version": "2",
+    "record_id": "ca11c467-1901-4879-9e30-90c916fe56af",
+    "effective_time": "20230721",
+    "drug_id": "DDID:D00597",
+    "ingredient": "atorvastatin",
+    "generic_names": [
+      "ATORVASTATIN CALCIUM"
+    ],
+    "title": "ATORVASTATIN CALCIUM",
+    "route": "oral",
+    "formulation": "oral-tablet",
+    "manufacturer": [
+      "A-S Medication Solutions"
+    ],
+    "rxcui": [
+      "617311"
+    ],
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0ab0bcac-10a3-4178-9674-3730683a4183",
+    "source": "openFDA",
+    "collected_on": "2026-11-18"
+  },
+  {
+    "id": "SPL:0c5823ce-ed5c-356c-e063-6394a90aa15d",
+    "set_id": "0c5823ce-ed5c-356c-e063-6394a90aa15d",
+    "spl_version": "3",
+    "record_id": "46dca66b-0910-165c-e063-6294a90a1d9a",
+    "effective_time": "20251226",
+    "drug_id": "DDID:D00597",
+    "ingredient": "atorvastatin",
+    "generic_names": [
+      "ATORVASTATIN CALCIUM"
+    ],
+    "title": "ATORVASTATIN CALCIUM",
+    "route": "oral",
+    "formulation": "oral-tablet",
+    "manufacturer": [
+      "Northwind Health Company, LLC"
+    ],
+    "rxcui": [
+      "617311"
+    ],
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0c5823ce-ed5c-356c-e063-6394a90aa15d",
+    "source": "openFDA",
+    "collected_on": "2026-11-18"
+  },
+  {
+    "id": "SPL:0e10adb3-8d3a-412f-ae56-d9b9bed4641f",
+    "set_id": "0e10adb3-8d3a-412f-ae56-d9b9bed4641f",
+    "spl_version": "4",
+    "record_id": "49743995-7fc8-3d7a-e063-6394a90a0755",
+    "effective_time": "20260101",
+    "drug_id": "DDID:D00597",
+    "ingredient": "atorvastatin",
+    "generic_names": [
+      "ATORVASTATIN CALCIUM"
+    ],
+    "title": "ATORVASTATIN CALCIUM",
+    "route": "oral",
+    "formulation": "oral-tablet",
+    "manufacturer": [
+      "Northwind Health Company, LLC"
+    ],
+    "rxcui": [
+      "617310"
+    ],
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0e10adb3-8d3a-412f-ae56-d9b9bed4641f",
+    "source": "openFDA",
+    "collected_on": "2026-11-18"
+  },
+  {
+    "id": "SPL:0e24e7cb-1949-6686-e063-6394a90a4760",
+    "set_id": "0e24e7cb-1949-6686-e063-6394a90a4760",
+    "spl_version": "2",
+    "record_id": "4c5d2d2b-9b9d-3a37-e063-6294a90a4137",
+    "effective_time": "20260306",
+    "drug_id": "DDID:D00597",
+    "ingredient": "atorvastatin",
+    "generic_names": [
+      "ATORVASTATIN CALCIUM"
+    ],
+    "title": "Atorvastatin Calcium",
+    "route": "oral",
+    "formulation": "oral-tablet",
+    "manufacturer": [
+      "Direct_Rx"
+    ],
+    "rxcui": [
+      "617312"
+    ],
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0e24e7cb-1949-6686-e063-6394a90a4760",
+    "source": "openFDA",
+    "collected_on": "2026-11-18"
+  },
+  {
+    "id": "SPL:0fac4466-fbe5-49d2-96e3-e3ac2739bd5b",
+    "set_id": "0fac4466-fbe5-49d2-96e3-e3ac2739bd5b",
+    "spl_version": "3",
+    "record_id": "4ee184ee-4a54-cd3f-e063-6394a90af736",
+    "effective_time": "20260407",
+    "drug_id": "DDID:D00093",
+    "ingredient": "ciprofloxacin",
+    "generic_names": [
+      "CIPROFLOXACIN HYDROCHLORIDE"
+    ],
+    "title": "Ciprofloxacin",
+    "route": "oral",
+    "formulation": "oral-tablet",
+    "manufacturer": [
+      "American Health Packaging"
+    ],
+    "rxcui": [
+      "309309"
+    ],
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0fac4466-fbe5-49d2-96e3-e3ac2739bd5b",
+    "source": "openFDA",
+    "collected_on": "2026-11-18"
+  },
+  {
+    "id": "SPL:0fe3becb-f90e-4187-a8e8-bd0de5a79ad2",
+    "set_id": "0fe3becb-f90e-4187-a8e8-bd0de5a79ad2",
+    "spl_version": "1",
+    "record_id": "56776b15-35d3-3952-e063-6294a90a91e6",
+    "effective_time": "20260713",
+    "drug_id": "DDID:D00093",
+    "ingredient": "ciprofloxacin",
+    "generic_names": [
+      "CIPROFLOXACIN HYDROCHLORIDE"
+    ],
+    "title": "Ciprofloxacin",
+    "route": "oral",
+    "formulation": "oral-tablet",
+    "manufacturer": [
+      "HAWAII REPACK, INC."
+    ],
+    "rxcui": [
+      "197511",
+      "197512",
+      "309309"
+    ],
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0fe3becb-f90e-4187-a8e8-bd0de5a79ad2",
+    "source": "openFDA",
+    "collected_on": "2026-11-18"
+  },
+  {
+    "id": "SPL:1057be77-00bb-4839-be3d-c8e11ae531a2",
+    "set_id": "1057be77-00bb-4839-be3d-c8e11ae531a2",
+    "spl_version": "1",
+    "record_id": "0865c2c3-d66b-407c-a9bc-8a25c9f2b20d",
+    "effective_time": "20260108",
+    "drug_id": "DDID:D00093",
+    "ingredient": "ciprofloxacin",
+    "generic_names": [
+      "CIPROFLOXACIN HYDROCHLORIDE"
+    ],
+    "title": "Ciprofloxacin Hydrochloride",
+    "route": "oral",
+    "formulation": "oral-tablet",
+    "manufacturer": [
+      "A-S Medication Solutions"
+    ],
+    "rxcui": [
+      "309309"
+    ],
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1057be77-00bb-4839-be3d-c8e11ae531a2",
+    "source": "openFDA",
+    "collected_on": "2026-11-18"
+  },
+  {
+    "id": "SPL:14c3bc33-201d-492e-9aee-a4d84c813a3d",
+    "set_id": "14c3bc33-201d-492e-9aee-a4d84c813a3d",
+    "spl_version": "5",
+    "record_id": "5d5aebca-674b-1cfd-e063-6294a90a9845",
+    "effective_time": "20261008",
+    "drug_id": "DDID:D00093",
+    "ingredient": "ciprofloxacin",
+    "generic_names": [
+      "CIPROFLOXACIN HYDROCHLORIDE"
+    ],
+    "title": "Ciprofloxacin Hydrochloride",
+    "route": "oral",
+    "formulation": "oral-tablet",
+    "manufacturer": [
+      "PD-Rx Pharmaceuticals, Inc."
+    ],
+    "rxcui": [
+      "309309"
+    ],
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=14c3bc33-201d-492e-9aee-a4d84c813a3d",
+    "source": "openFDA",
+    "collected_on": "2026-11-18"
+  },
+  {
+    "id": "SPL:1b54c195-71ba-2523-e063-6294a90ada73",
+    "set_id": "1b54c195-71ba-2523-e063-6294a90ada73",
+    "spl_version": "4",
+    "record_id": "2eed2f37-4778-58f4-e063-6294a90a348e",
+    "effective_time": "20250224",
+    "drug_id": "DDID:D00093",
+    "ingredient": "ciprofloxacin",
+    "generic_names": [
+      "CIPROFLOXACIN HYDROCHLORIDE"
+    ],
+    "title": "Ciprofloxacin",
+    "route": "oral",
+    "formulation": "oral-tablet",
+    "manufacturer": [
+      "Golden State Medical Supply, Inc."
+    ],
+    "rxcui": [
+      "197511",
+      "197512"
+    ],
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1b54c195-71ba-2523-e063-6294a90ada73",
+    "source": "openFDA",
+    "collected_on": "2026-11-18"
+  },
+  {
+    "id": "SPL:1cb05412-372e-4b49-92e1-532caa05f38f",
+    "set_id": "1cb05412-372e-4b49-92e1-532caa05f38f",
+    "spl_version": "4",
+    "record_id": "e6e1419a-65f6-42a7-a4f9-67a2fdf7aa53",
+    "effective_time": "20250228",
+    "drug_id": "DDID:D00093",
+    "ingredient": "ciprofloxacin",
+    "generic_names": [
+      "CIPROFLOXACIN HYDROCHLORIDE"
+    ],
+    "title": "Ciprofloxacin",
+    "route": "oral",
+    "formulation": "oral-tablet",
+    "manufacturer": [
+      "Preferred Pharmaceuticals Inc."
+    ],
+    "rxcui": [
+      "309309"
+    ],
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1cb05412-372e-4b49-92e1-532caa05f38f",
+    "source": "openFDA",
+    "collected_on": "2026-11-18"
+  },
+  {
+    "id": "SPL:1dca6149-00ca-480e-a887-6861e40803b9",
+    "set_id": "1dca6149-00ca-480e-a887-6861e40803b9",
+    "spl_version": "6",
+    "record_id": "c0735e0a-75d4-43f5-9be6-3508104d4142",
+    "effective_time": "20251029",
+    "drug_id": "DDID:D00093",
+    "ingredient": "ciprofloxacin",
+    "generic_names": [
+      "CIPROFLOXACIN HYDROCHLORIDE"
+    ],
+    "title": "Ciprofloxacin",
+    "route": "oral",
+    "formulation": "oral-tablet",
+    "manufacturer": [
+      "A-S Medication Solutions"
+    ],
+    "rxcui": [
+      "197511"
+    ],
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1dca6149-00ca-480e-a887-6861e40803b9",
+    "source": "openFDA",
+    "collected_on": "2026-11-18"
+  },
+  {
+    "id": "SPL:26e2d370-f59c-40ae-9c1e-7f8bf1f9fde4",
+    "set_id": "26e2d370-f59c-40ae-9c1e-7f8bf1f9fde4",
+    "spl_version": "2",
+    "record_id": "c75d65dc-e756-4444-bb23-a92fbba7cb1d",
+    "effective_time": "20260423",
+    "drug_id": "DDID:D00093",
+    "ingredient": "ciprofloxacin",
+    "generic_names": [
+      "CIPROFLOXACIN HYDROCHLORIDE"
+    ],
+    "title": "Ciprofloxacin",
+    "route": "oral",
+    "formulation": "oral-tablet",
+    "manufacturer": [
+      "NCS HealthCare of KY, LLC dba Vangard Labs"
+    ],
+    "rxcui": [
+      "309309"
+    ],
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=26e2d370-f59c-40ae-9c1e-7f8bf1f9fde4",
+    "source": "openFDA",
+    "collected_on": "2026-11-18"
+  },
+  {
+    "id": "SPL:275de35b-5c97-4ff8-a571-42e23c1cd83e",
+    "set_id": "275de35b-5c97-4ff8-a571-42e23c1cd83e",
+    "spl_version": "1",
+    "record_id": "5161db36-4cf5-589c-e063-6394a90ab75c",
+    "effective_time": "20260503",
+    "drug_id": "DDID:D00093",
+    "ingredient": "ciprofloxacin",
+    "generic_names": [
+      "CIPROFLOXACIN HYDROCHLORIDE"
+    ],
+    "title": "Ciprofloxacin",
+    "route": "oral",
+    "formulation": "oral-tablet",
+    "manufacturer": [
+      "American Health Packaging"
+    ],
+    "rxcui": [
+      "309309"
+    ],
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=275de35b-5c97-4ff8-a571-42e23c1cd83e",
+    "source": "openFDA",
+    "collected_on": "2026-11-18"
+  },
+  {
+    "id": "SPL:2b3b6a9f-259c-4736-b88f-f49d1eb64286",
+    "set_id": "2b3b6a9f-259c-4736-b88f-f49d1eb64286",
+    "spl_version": "33",
+    "record_id": "9e7eb1ac-3e09-4b4c-8ce1-ab16c3102a10",
+    "effective_time": "20250728",
+    "drug_id": "DDID:D00093",
+    "ingredient": "ciprofloxacin",
+    "generic_names": [
+      "CIPROFLOXACIN HYDROCHLORIDE"
+    ],
+    "title": "Ciprofloxacin",
+    "route": "oral",
+    "formulation": "oral-tablet",
+    "manufacturer": [
+      "Aurobindo Pharma Limited"
+    ],
+    "rxcui": [
+      "197511",
+      "197512",
+      "309309"
+    ],
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2b3b6a9f-259c-4736-b88f-f49d1eb64286",
+    "source": "openFDA",
+    "collected_on": "2026-11-18"
+  },
+  {
+    "id": "SPL:4670cf21-eb0e-4f5a-ab22-41af85733525",
+    "set_id": "4670cf21-eb0e-4f5a-ab22-41af85733525",
+    "spl_version": "2",
+    "record_id": "d3fa269f-43c4-4862-b4d2-ec5b04d050c8",
+    "effective_time": "20260203",
+    "drug_id": "DDID:D00162",
+    "ingredient": "flurbiprofen",
+    "generic_names": [
+      "FLURBIPROFEN"
+    ],
+    "title": "Flurbiprofen",
+    "route": "oral",
+    "formulation": "oral-tablet",
+    "manufacturer": [
+      "Genus Lifesciences"
+    ],
+    "rxcui": [
+      "197724"
+    ],
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4670cf21-eb0e-4f5a-ab22-41af85733525",
+    "source": "openFDA",
+    "collected_on": "2026-11-18"
+  },
+  {
+    "id": "SPL:6c6a0daa-de1b-5455-e053-2991aa0a4cf8",
+    "set_id": "6c6a0daa-de1b-5455-e053-2991aa0a4cf8",
+    "spl_version": "6",
+    "record_id": "1a8c403f-badb-36b1-e063-6394a90a18d5",
+    "effective_time": "20240610",
+    "drug_id": "DDID:D00162",
+    "ingredient": "flurbiprofen",
+    "generic_names": [
+      "FLURBIPROFEN"
+    ],
+    "title": "Flurbiprofen",
+    "route": "oral",
+    "formulation": "oral-tablet",
+    "manufacturer": [
+      "NuCare Pharmaceuticals,Inc."
+    ],
+    "rxcui": [
+      "197724"
+    ],
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6c6a0daa-de1b-5455-e053-2991aa0a4cf8",
+    "source": "openFDA",
+    "collected_on": "2026-11-18"
+  },
+  {
+    "id": "SPL:7ebf7427-eaae-4035-a6b2-0ea6381e8763",
+    "set_id": "7ebf7427-eaae-4035-a6b2-0ea6381e8763",
+    "spl_version": "2",
+    "record_id": "5d1c694f-f678-baf4-e063-6394a90aa30d",
+    "effective_time": "20261005",
+    "drug_id": "DDID:D00162",
+    "ingredient": "flurbiprofen",
+    "generic_names": [
+      "FLURBIPROFEN"
+    ],
+    "title": "LURBIRO",
+    "route": "oral",
+    "formulation": "oral-tablet",
+    "manufacturer": [
+      "IPG Pharmaceuticals, Inc."
+    ],
+    "rxcui": [
+      "197724",
+      "2720355"
+    ],
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7ebf7427-eaae-4035-a6b2-0ea6381e8763",
+    "source": "openFDA",
+    "collected_on": "2026-11-18"
+  },
+  {
+    "id": "SPL:008de8fd-150f-4022-8ccb-c8bfa94875c7",
+    "set_id": "008de8fd-150f-4022-8ccb-c8bfa94875c7",
+    "spl_version": "8",
+    "record_id": "f059a576-bb4b-441d-917e-4338bc3df403",
+    "effective_time": "20260324",
+    "drug_id": "DDID:D00403",
+    "ingredient": "levothyroxine",
+    "generic_names": [
+      "LEVOTHYROXINE SODIUM"
+    ],
+    "title": "Levothyroxine sodium",
+    "route": "oral",
+    "formulation": "oral-tablet",
+    "manufacturer": [
+      "A-S Medication Solutions"
+    ],
+    "rxcui": [
+      "966249"
+    ],
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=008de8fd-150f-4022-8ccb-c8bfa94875c7",
+    "source": "openFDA",
+    "collected_on": "2026-11-18"
+  },
+  {
+    "id": "SPL:00a4fc0b-7162-455e-8ed3-56efdbbe182e",
+    "set_id": "00a4fc0b-7162-455e-8ed3-56efdbbe182e",
+    "spl_version": "2",
+    "record_id": "f62f1fc7-cc68-45c6-bfdd-bce15cb526f5",
+    "effective_time": "20251001",
+    "drug_id": "DDID:D00403",
+    "ingredient": "levothyroxine",
+    "generic_names": [
+      "LEVOTHYROXINE SODIUM"
+    ],
+    "title": "levothyroxine sodium",
+    "route": "oral",
+    "formulation": "oral-tablet",
+    "manufacturer": [
+      "Proficient Rx LP"
+    ],
+    "rxcui": [
+      "966222",
+      "966270"
+    ],
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00a4fc0b-7162-455e-8ed3-56efdbbe182e",
+    "source": "openFDA",
+    "collected_on": "2026-11-18"
+  },
+  {
+    "id": "SPL:01d2c8c9-db54-4002-8f79-4ec396531024",
+    "set_id": "01d2c8c9-db54-4002-8f79-4ec396531024",
+    "spl_version": "1",
+    "record_id": "279ef03b-db79-41c1-a9ff-6fafbe1f4e06",
+    "effective_time": "20260918",
+    "drug_id": "DDID:D00403",
+    "ingredient": "levothyroxine",
+    "generic_names": [
+      "LEVOTHYROXINE SODIUM"
+    ],
+    "title": "LEVOTHYROXINE SODIUM",
+    "route": "oral",
+    "formulation": "oral-tablet",
+    "manufacturer": [
+      "A-S Medication Solutions"
+    ],
+    "rxcui": [
+      "966222"
+    ],
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=01d2c8c9-db54-4002-8f79-4ec396531024",
+    "source": "openFDA",
+    "collected_on": "2026-11-18"
+  },
+  {
+    "id": "SPL:0210a600-747e-433a-8ba9-11692ecfb54a",
+    "set_id": "0210a600-747e-433a-8ba9-11692ecfb54a",
+    "spl_version": "102",
+    "record_id": "699247e5-3bc2-4ef3-aed5-48b44c6c7722",
+    "effective_time": "20260407",
+    "drug_id": "DDID:D00403",
+    "ingredient": "levothyroxine",
+    "generic_names": [
+      "LEVOTHYROXINE SODIUM"
+    ],
+    "title": "Levothyroxine Sodium",
+    "route": "oral",
+    "formulation": "oral-tablet",
+    "manufacturer": [
+      "Bryant Ranch Prepack"
+    ],
+    "rxcui": [
+      "966253"
+    ],
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0210a600-747e-433a-8ba9-11692ecfb54a",
+    "source": "openFDA",
+    "collected_on": "2026-11-18"
+  },
+  {
+    "id": "SPL:0235176b-ec39-44c4-a9e1-e0729a7989fa",
+    "set_id": "0235176b-ec39-44c4-a9e1-e0729a7989fa",
+    "spl_version": "1",
+    "record_id": "0235176b-ec39-44c4-a9e1-e0729a7989fa",
+    "effective_time": "20260401",
+    "drug_id": "DDID:D00403",
+    "ingredient": "levothyroxine",
+    "generic_names": [
+      "LEVOTHYROXINE SODIUM"
+    ],
+    "title": "Levothyroxine Sodium",
+    "route": "oral",
+    "formulation": "oral-tablet",
+    "manufacturer": [
+      "Proficient Rx LP"
+    ],
+    "rxcui": [
+      "966253"
+    ],
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0235176b-ec39-44c4-a9e1-e0729a7989fa",
+    "source": "openFDA",
+    "collected_on": "2026-11-18"
+  },
+  {
+    "id": "SPL:0266d5d9-edb3-4d0d-ab24-5d1d65f7e501",
+    "set_id": "0266d5d9-edb3-4d0d-ab24-5d1d65f7e501",
+    "spl_version": "1",
+    "record_id": "da7de015-49ae-46a7-8aee-6e7baae59b13",
+    "effective_time": "20260916",
+    "drug_id": "DDID:D00403",
+    "ingredient": "levothyroxine",
+    "generic_names": [
+      "LEVOTHYROXINE SODIUM"
+    ],
+    "title": "LEVOTHYROXINE SODIUM",
+    "route": "oral",
+    "formulation": "oral-tablet",
+    "manufacturer": [
+      "A-S Medication Solutions"
+    ],
+    "rxcui": [
+      "966220"
+    ],
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0266d5d9-edb3-4d0d-ab24-5d1d65f7e501",
+    "source": "openFDA",
+    "collected_on": "2026-11-18"
+  },
+  {
+    "id": "SPL:05ab038e-45fa-488e-a05e-12a2dd3564c1",
+    "set_id": "05ab038e-45fa-488e-a05e-12a2dd3564c1",
+    "spl_version": "3",
+    "record_id": "71aa09de-da41-40e4-8d5c-28cf1da86064",
+    "effective_time": "20200101",
+    "drug_id": "DDID:D00403",
+    "ingredient": "levothyroxine",
+    "generic_names": [
+      "LEVOTHYROXINE SODIUM"
+    ],
+    "title": "Levothyroxine Sodium",
+    "route": "oral",
+    "formulation": "oral-product-form-not-confirmed",
+    "manufacturer": [
+      "Proficient Rx LP"
+    ],
+    "rxcui": [
+      "892246"
+    ],
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=05ab038e-45fa-488e-a05e-12a2dd3564c1",
+    "source": "openFDA",
+    "collected_on": "2026-11-18"
+  },
+  {
+    "id": "SPL:07562e72-7eaa-4ce6-94f0-e08814787e50",
+    "set_id": "07562e72-7eaa-4ce6-94f0-e08814787e50",
+    "spl_version": "13",
+    "record_id": "35a7647b-9644-4c4c-8011-a0d5969c0a56",
+    "effective_time": "20190619",
+    "drug_id": "DDID:D00403",
+    "ingredient": "levothyroxine",
+    "generic_names": [
+      "LEVOTHYROXINE SODIUM"
+    ],
+    "title": "Unithroid",
+    "route": "oral",
+    "formulation": "oral-tablet",
+    "manufacturer": [
+      "Amneal Pharmaceuticals LLC"
+    ],
+    "rxcui": [
+      "892246",
+      "892251",
+      "892255",
+      "966220",
+      "966221",
+      "966222",
+      "966224",
+      "966225",
+      "966228",
+      "966232",
+      "966233",
+      "966235",
+      "966237",
+      "966238",
+      "966241",
+      "966243",
+      "966244",
+      "966246",
+      "966248",
+      "966249",
+      "966253",
+      "966270",
+      "966286",
+      "966436"
+    ],
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=07562e72-7eaa-4ce6-94f0-e08814787e50",
+    "source": "openFDA",
+    "collected_on": "2026-11-18"
+  },
+  {
+    "id": "SPL:0b9d21d8-9b49-4fd2-b516-b25bc6a6b671",
+    "set_id": "0b9d21d8-9b49-4fd2-b516-b25bc6a6b671",
+    "spl_version": "102",
+    "record_id": "d3a36085-78fd-423c-9487-5437909d1507",
+    "effective_time": "20260407",
+    "drug_id": "DDID:D00403",
+    "ingredient": "levothyroxine",
+    "generic_names": [
+      "LEVOTHYROXINE SODIUM"
+    ],
+    "title": "Levothyroxine Sodium",
+    "route": "oral",
+    "formulation": "oral-tablet",
+    "manufacturer": [
+      "Bryant Ranch Prepack"
+    ],
+    "rxcui": [
+      "892251"
+    ],
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0b9d21d8-9b49-4fd2-b516-b25bc6a6b671",
+    "source": "openFDA",
+    "collected_on": "2026-11-18"
+  },
+  {
+    "id": "SPL:0c839877-50e4-455f-9b6c-462efb09cb96",
+    "set_id": "0c839877-50e4-455f-9b6c-462efb09cb96",
+    "spl_version": "2",
+    "record_id": "390a4d8d-b481-0d9a-e063-6394a90a9b53",
+    "effective_time": "20250703",
+    "drug_id": "DDID:D00403",
+    "ingredient": "levothyroxine",
+    "generic_names": [
+      "LEVOTHYROXINE SODIUM"
+    ],
+    "title": "THYQUIDITY",
+    "route": "oral",
+    "formulation": "oral-product-form-not-confirmed",
+    "manufacturer": [
+      "Oliva Therapeutics, LLC"
+    ],
+    "rxcui": [
+      "2473276",
+      "2473282"
+    ],
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0c839877-50e4-455f-9b6c-462efb09cb96",
+    "source": "openFDA",
+    "collected_on": "2026-11-18"
+  },
+  {
+    "id": "SPL:011de1a5-1ac0-4831-9e8d-26ec79ba2205",
+    "set_id": "011de1a5-1ac0-4831-9e8d-26ec79ba2205",
+    "spl_version": "6",
+    "record_id": "19e4bfb8-2ed1-4a6b-adf5-853ad2953362",
+    "effective_time": "20240821",
+    "drug_id": "DDID:D00230",
+    "ingredient": "metformin",
+    "generic_names": [
+      "METFORMIN HYDROCHLORIDE"
+    ],
+    "title": "Metformin Hydrochloride",
+    "route": "oral",
+    "formulation": "oral-tablet",
+    "manufacturer": [
+      "A-S Medication Solutions"
+    ],
+    "rxcui": [
+      "861007"
+    ],
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=011de1a5-1ac0-4831-9e8d-26ec79ba2205",
+    "source": "openFDA",
+    "collected_on": "2026-11-18"
+  },
+  {
+    "id": "SPL:014f2a32-8440-4d0c-8f5d-c4b3a49e0dec",
+    "set_id": "014f2a32-8440-4d0c-8f5d-c4b3a49e0dec",
+    "spl_version": "3",
+    "record_id": "5bfdea6b-84b7-766e-e063-6394a90a33c4",
+    "effective_time": "20260921",
+    "drug_id": "DDID:D00230",
+    "ingredient": "metformin",
+    "generic_names": [
+      "METFORMIN HYDROCHLORIDE"
+    ],
+    "title": "Metformin hydrochloride",
+    "route": "oral",
+    "formulation": "extended-release",
+    "manufacturer": [
+      "REMEDYREPACK INC."
+    ],
+    "rxcui": [
+      "1807894"
+    ],
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=014f2a32-8440-4d0c-8f5d-c4b3a49e0dec",
+    "source": "openFDA",
+    "collected_on": "2026-11-18"
+  },
+  {
+    "id": "SPL:0178b9dd-bafa-9e81-e063-6294a90a88b0",
+    "set_id": "0178b9dd-bafa-9e81-e063-6294a90a88b0",
+    "spl_version": "4",
+    "record_id": "4b81b8de-7de7-2dc4-e063-6294a90a7a10",
+    "effective_time": "20260101",
+    "drug_id": "DDID:D00230",
+    "ingredient": "metformin",
+    "generic_names": [
+      "METFORMIN HYDROCHLORIDE"
+    ],
+    "title": "Metformin Hydrochloride",
+    "route": "oral",
+    "formulation": "oral-tablet",
+    "manufacturer": [
+      "Northwind Health Company, LLC"
+    ],
+    "rxcui": [
+      "861004"
+    ],
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0178b9dd-bafa-9e81-e063-6294a90a88b0",
+    "source": "openFDA",
+    "collected_on": "2026-11-18"
+  },
+  {
+    "id": "SPL:0230a3c3-34cf-478b-88c3-4d96e5300018",
+    "set_id": "0230a3c3-34cf-478b-88c3-4d96e5300018",
+    "spl_version": "20",
+    "record_id": "5fdea826-dae7-66ee-e063-6294a90af0db",
+    "effective_time": "20261109",
+    "drug_id": "DDID:D00230",
+    "ingredient": "metformin",
+    "generic_names": [
+      "METFORMIN HYDROCHLORIDE"
+    ],
+    "title": "Metformin Hydrochloride",
+    "route": "oral",
+    "formulation": "oral-tablet",
+    "manufacturer": [
+      "PD-Rx Pharmaceuticals, Inc."
+    ],
+    "rxcui": [],
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0230a3c3-34cf-478b-88c3-4d96e5300018",
+    "source": "openFDA",
+    "collected_on": "2026-11-18"
+  },
+  {
+    "id": "SPL:041632fa-9bf4-8d7c-e063-6294a90adefb",
+    "set_id": "041632fa-9bf4-8d7c-e063-6294a90adefb",
+    "spl_version": "2",
+    "record_id": "1ef48a70-a4ad-28bf-e063-6394a90a9795",
+    "effective_time": "20240805",
+    "drug_id": "DDID:D00230",
+    "ingredient": "metformin",
+    "generic_names": [
+      "METFORMIN HYDROCHLORIDE"
+    ],
+    "title": "Metformin Hydrochloride",
+    "route": "oral",
+    "formulation": "oral-tablet",
+    "manufacturer": [
+      "NuCare Pharmaceuticals,Inc."
+    ],
+    "rxcui": [
+      "861010"
+    ],
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=041632fa-9bf4-8d7c-e063-6294a90adefb",
+    "source": "openFDA",
+    "collected_on": "2026-11-18"
+  },
+  {
+    "id": "SPL:0448c618-2f0d-4ed3-866f-74b413cf902d",
+    "set_id": "0448c618-2f0d-4ed3-866f-74b413cf902d",
+    "spl_version": "6",
+    "record_id": "eda81df8-05d9-4eac-b058-7eb51d7aa6e4",
+    "effective_time": "20260416",
+    "drug_id": "DDID:D00230",
+    "ingredient": "metformin",
+    "generic_names": [
+      "METFORMIN HYDROCHLORIDE"
+    ],
+    "title": "Metformin Hydrochloride",
+    "route": "oral",
+    "formulation": "oral-tablet",
+    "manufacturer": [
+      "NCS HealthCare of KY, LLC dba Vangard Labs"
+    ],
+    "rxcui": [
+      "861004",
+      "861007",
+      "861010"
+    ],
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0448c618-2f0d-4ed3-866f-74b413cf902d",
+    "source": "openFDA",
+    "collected_on": "2026-11-18"
+  },
+  {
+    "id": "SPL:056072d8-6228-4914-831d-ee7c0661b742",
+    "set_id": "056072d8-6228-4914-831d-ee7c0661b742",
+    "spl_version": "15",
+    "record_id": "37b108d1-319e-4c34-8ac2-38540b38ff67",
+    "effective_time": "20261009",
+    "drug_id": "DDID:D00230",
+    "ingredient": "metformin",
+    "generic_names": [
+      "METFORMIN HYDROCHLORIDE"
+    ],
+    "title": "Metformin Hydrochloride",
+    "route": "oral",
+    "formulation": "extended-release",
+    "manufacturer": [
+      "A-S Medication Solutions"
+    ],
+    "rxcui": [
+      "860981"
+    ],
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=056072d8-6228-4914-831d-ee7c0661b742",
+    "source": "openFDA",
+    "collected_on": "2026-11-18"
+  },
+  {
+    "id": "SPL:0710e208-5b2c-3c72-e063-6394a90a4dac",
+    "set_id": "0710e208-5b2c-3c72-e063-6394a90a4dac",
+    "spl_version": "4",
+    "record_id": "230dcecd-8f28-d624-e063-6394a90ae9cf",
+    "effective_time": "20240926",
+    "drug_id": "DDID:D00230",
+    "ingredient": "metformin",
+    "generic_names": [
+      "METFORMIN HYDROCHLORIDE"
+    ],
+    "title": "METFORMIN HYDROCHLORIDE",
+    "route": "oral",
+    "formulation": "oral-tablet",
+    "manufacturer": [
+      "NuCare Pharmaceuticals,Inc."
+    ],
+    "rxcui": [
+      "861007"
+    ],
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0710e208-5b2c-3c72-e063-6394a90a4dac",
+    "source": "openFDA",
+    "collected_on": "2026-11-18"
+  },
+  {
+    "id": "SPL:073cf6d9-7142-4d8b-898e-174c62a1f76f",
+    "set_id": "073cf6d9-7142-4d8b-898e-174c62a1f76f",
+    "spl_version": "15",
+    "record_id": "598ecc34-b44e-d3a1-e063-6394a90a2d78",
+    "effective_time": "20260821",
+    "drug_id": "DDID:D00230",
+    "ingredient": "metformin",
+    "generic_names": [
+      "METFORMIN HYDROCHLORIDE"
+    ],
+    "title": "Metformin Hydrochloride",
+    "route": "oral",
+    "formulation": "oral-tablet",
+    "manufacturer": [
+      "REMEDYREPACK INC."
+    ],
+    "rxcui": [
+      "861007"
+    ],
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=073cf6d9-7142-4d8b-898e-174c62a1f76f",
+    "source": "openFDA",
+    "collected_on": "2026-11-18"
+  },
+  {
+    "id": "SPL:07b4ee2a-8435-4d38-a6b0-b919e3424153",
+    "set_id": "07b4ee2a-8435-4d38-a6b0-b919e3424153",
+    "spl_version": "2",
+    "record_id": "ea475e88-7c54-4d2a-9ae5-a1c3d1cf19f2",
+    "effective_time": "20261109",
+    "drug_id": "DDID:D00230",
+    "ingredient": "metformin",
+    "generic_names": [
+      "METFORMIN HYDROCHLORIDE"
+    ],
+    "title": "METFORMIN HYDROCHLORIDE",
+    "route": "oral",
+    "formulation": "extended-release",
+    "manufacturer": [
+      "Westminster Pharmaceuticals, LLC"
+    ],
+    "rxcui": [],
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=07b4ee2a-8435-4d38-a6b0-b919e3424153",
+    "source": "openFDA",
+    "collected_on": "2026-11-18"
+  },
+  {
+    "id": "SPL:0a2acdc0-aab6-462e-a377-67a0f3d55ec6",
+    "set_id": "0a2acdc0-aab6-462e-a377-67a0f3d55ec6",
+    "spl_version": "5",
+    "record_id": "1980a55f-434f-5c45-e063-6394a90a014e",
+    "effective_time": "20240528",
+    "drug_id": "DDID:D00550",
+    "ingredient": "nadolol",
+    "generic_names": [
+      "NADOLOL"
+    ],
+    "title": "Nadolol",
+    "route": "oral",
+    "formulation": "oral-product-form-not-confirmed",
+    "manufacturer": [
+      "BluePoint Laboratories"
+    ],
+    "rxcui": [
+      "198006",
+      "198007",
+      "198008"
+    ],
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0a2acdc0-aab6-462e-a377-67a0f3d55ec6",
+    "source": "openFDA",
+    "collected_on": "2026-11-18"
+  },
+  {
+    "id": "SPL:0bd202e3-c673-4945-b828-1a5bc6a896ae",
+    "set_id": "0bd202e3-c673-4945-b828-1a5bc6a896ae",
+    "spl_version": "1",
+    "record_id": "0bd202e3-c673-4945-b828-1a5bc6a896ae",
+    "effective_time": "20230608",
+    "drug_id": "DDID:D00550",
+    "ingredient": "nadolol",
+    "generic_names": [
+      "NADOLOL"
+    ],
+    "title": "NADOLOL",
+    "route": "oral",
+    "formulation": "oral-tablet",
+    "manufacturer": [
+      "Alembic Pharmaceuticals Limited"
+    ],
+    "rxcui": [
+      "198006",
+      "198007",
+      "198008"
+    ],
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0bd202e3-c673-4945-b828-1a5bc6a896ae",
+    "source": "openFDA",
+    "collected_on": "2026-11-18"
+  },
+  {
+    "id": "SPL:0d66548a-231e-4104-be0c-c6ce1586b46c",
+    "set_id": "0d66548a-231e-4104-be0c-c6ce1586b46c",
+    "spl_version": "9",
+    "record_id": "ad14afa3-9268-4b13-a987-94b243a54385",
+    "effective_time": "20241002",
+    "drug_id": "DDID:D00550",
+    "ingredient": "nadolol",
+    "generic_names": [
+      "NADOLOL"
+    ],
+    "title": "Nadolol",
+    "route": "oral",
+    "formulation": "oral-tablet",
+    "manufacturer": [
+      "Bryant Ranch Prepack"
+    ],
+    "rxcui": [
+      "198008"
+    ],
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0d66548a-231e-4104-be0c-c6ce1586b46c",
+    "source": "openFDA",
+    "collected_on": "2026-11-18"
+  },
+  {
+    "id": "SPL:15822faf-6924-4a63-a4e1-6058b308708c",
+    "set_id": "15822faf-6924-4a63-a4e1-6058b308708c",
+    "spl_version": "3",
+    "record_id": "32599062-2d4b-2ba7-e063-6394a90a05f0",
+    "effective_time": "20250409",
+    "drug_id": "DDID:D00550",
+    "ingredient": "nadolol",
+    "generic_names": [
+      "NADOLOL"
+    ],
+    "title": "Nadolol",
+    "route": "oral",
+    "formulation": "oral-tablet",
+    "manufacturer": [
+      "BluePoint Laboratories"
+    ],
+    "rxcui": [
+      "198006",
+      "198007",
+      "198008"
+    ],
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=15822faf-6924-4a63-a4e1-6058b308708c",
+    "source": "openFDA",
+    "collected_on": "2026-11-18"
+  },
+  {
+    "id": "SPL:29433c5a-51c6-4fb9-9174-1b1c616c9e57",
+    "set_id": "29433c5a-51c6-4fb9-9174-1b1c616c9e57",
+    "spl_version": "7",
+    "record_id": "af4aa709-b3ff-49c4-91d5-353a99d46696",
+    "effective_time": "20241205",
+    "drug_id": "DDID:D00550",
+    "ingredient": "nadolol",
+    "generic_names": [
+      "NADOLOL"
+    ],
+    "title": "Nadolol",
+    "route": "oral",
+    "formulation": "oral-product-form-not-confirmed",
+    "manufacturer": [
+      "Zydus Lifesciences Limited"
+    ],
+    "rxcui": [
+      "198006",
+      "198007",
+      "198008"
+    ],
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=29433c5a-51c6-4fb9-9174-1b1c616c9e57",
+    "source": "openFDA",
+    "collected_on": "2026-11-18"
+  },
+  {
+    "id": "SPL:2d126308-c58d-4950-9dcb-eaadb1a2054f",
+    "set_id": "2d126308-c58d-4950-9dcb-eaadb1a2054f",
+    "spl_version": "103",
+    "record_id": "6f88375c-2876-4313-900f-b6ab8a582ca2",
+    "effective_time": "20260319",
+    "drug_id": "DDID:D00550",
+    "ingredient": "nadolol",
+    "generic_names": [
+      "NADOLOL"
+    ],
+    "title": "Nadolol",
+    "route": "oral",
+    "formulation": "oral-tablet",
+    "manufacturer": [
+      "Bryant Ranch Prepack"
+    ],
+    "rxcui": [
+      "198008"
+    ],
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2d126308-c58d-4950-9dcb-eaadb1a2054f",
+    "source": "openFDA",
+    "collected_on": "2026-11-18"
+  },
+  {
+    "id": "SPL:2fc1f850-9653-4082-929a-926b644810e7",
+    "set_id": "2fc1f850-9653-4082-929a-926b644810e7",
+    "spl_version": "100",
+    "record_id": "14d427a2-ac49-4805-95c2-79e3151ea616",
+    "effective_time": "20240126",
+    "drug_id": "DDID:D00550",
+    "ingredient": "nadolol",
+    "generic_names": [
+      "NADOLOL"
+    ],
+    "title": "Nadolol",
+    "route": "oral",
+    "formulation": "oral-tablet",
+    "manufacturer": [
+      "Bryant Ranch Prepack"
+    ],
+    "rxcui": [
+      "198006"
+    ],
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2fc1f850-9653-4082-929a-926b644810e7",
+    "source": "openFDA",
+    "collected_on": "2026-11-18"
+  },
+  {
+    "id": "SPL:33dcfdb9-1741-71e1-e063-6294a90afdff",
+    "set_id": "33dcfdb9-1741-71e1-e063-6294a90afdff",
+    "spl_version": "2",
+    "record_id": "4b31bd46-93da-ed99-e063-6394a90a827f",
+    "effective_time": "20260219",
+    "drug_id": "DDID:D00550",
+    "ingredient": "nadolol",
+    "generic_names": [
+      "NADOLOL"
+    ],
+    "title": "Nadolol",
+    "route": "oral",
+    "formulation": "oral-tablet",
+    "manufacturer": [
+      "Golden State Medical Supply, Inc."
+    ],
+    "rxcui": [
+      "198006",
+      "198007",
+      "198008"
+    ],
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=33dcfdb9-1741-71e1-e063-6294a90afdff",
+    "source": "openFDA",
+    "collected_on": "2026-11-18"
+  },
+  {
+    "id": "SPL:44c5352d-89f8-4bd3-9479-1069304562ca",
+    "set_id": "44c5352d-89f8-4bd3-9479-1069304562ca",
+    "spl_version": "5",
+    "record_id": "bfed393e-1baf-439a-8073-998c1a97b276",
+    "effective_time": "20240110",
+    "drug_id": "DDID:D00550",
+    "ingredient": "nadolol",
+    "generic_names": [
+      "NADOLOL"
+    ],
+    "title": "Nadolol",
+    "route": "oral",
+    "formulation": "oral-product-form-not-confirmed",
+    "manufacturer": [
+      "Aurobindo Pharma Limited"
+    ],
+    "rxcui": [
+      "198006",
+      "198007",
+      "198008"
+    ],
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=44c5352d-89f8-4bd3-9479-1069304562ca",
+    "source": "openFDA",
+    "collected_on": "2026-11-18"
+  },
+  {
+    "id": "SPL:4580b85b-437c-4c52-bf31-5976968ecd5c",
+    "set_id": "4580b85b-437c-4c52-bf31-5976968ecd5c",
+    "spl_version": "2",
+    "record_id": "b5fb5f65-567f-4bdb-94f3-c3520f59200b",
+    "effective_time": "20260619",
+    "drug_id": "DDID:D00550",
+    "ingredient": "nadolol",
+    "generic_names": [
+      "NADOLOL"
+    ],
+    "title": "Nadolol",
+    "route": "oral",
+    "formulation": "oral-tablet",
+    "manufacturer": [
+      "A-S Medication Solutions"
+    ],
+    "rxcui": [
+      "198006"
+    ],
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4580b85b-437c-4c52-bf31-5976968ecd5c",
+    "source": "openFDA",
+    "collected_on": "2026-11-18"
+  },
+  {
+    "id": "SPL:00896fff-081d-4553-be8c-1999a8a73dda",
+    "set_id": "00896fff-081d-4553-be8c-1999a8a73dda",
+    "spl_version": "23",
+    "record_id": "4bbbb5c9-6c29-bc3b-e063-6294a90a6cce",
+    "effective_time": "20260226",
+    "drug_id": "DDID:D00572",
+    "ingredient": "simvastatin",
+    "generic_names": [
+      "SIMVASTATIN"
+    ],
+    "title": "SIMVASTATIN",
+    "route": "oral",
+    "formulation": "oral-tablet",
+    "manufacturer": [
+      "PD-Rx Pharmaceuticals, Inc."
+    ],
+    "rxcui": [
+      "198211"
+    ],
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00896fff-081d-4553-be8c-1999a8a73dda",
+    "source": "openFDA",
+    "collected_on": "2026-11-18"
+  },
+  {
+    "id": "SPL:02245025-218d-4297-aeb6-91fefa178291",
+    "set_id": "02245025-218d-4297-aeb6-91fefa178291",
+    "spl_version": "1",
+    "record_id": "feeb1a34-4f38-4a9a-a620-6c3192d223b1",
+    "effective_time": "20251125",
+    "drug_id": "DDID:D00572",
+    "ingredient": "simvastatin",
+    "generic_names": [
+      "SIMVASTATIN"
+    ],
+    "title": "Simvastatin",
+    "route": "oral",
+    "formulation": "oral-tablet",
+    "manufacturer": [
+      "A-S Medication Solutions"
+    ],
+    "rxcui": [
+      "200345"
+    ],
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=02245025-218d-4297-aeb6-91fefa178291",
+    "source": "openFDA",
+    "collected_on": "2026-11-18"
+  },
+  {
+    "id": "SPL:0376351b-f1a0-43e5-a0b4-533072c49f39",
+    "set_id": "0376351b-f1a0-43e5-a0b4-533072c49f39",
+    "spl_version": "24",
+    "record_id": "6c353eba-27f3-43cc-b954-ec659881872f",
+    "effective_time": "20240415",
+    "drug_id": "DDID:D00572",
+    "ingredient": "simvastatin",
+    "generic_names": [
+      "SIMVASTATIN"
+    ],
+    "title": "Simvastatin",
+    "route": "oral",
+    "formulation": "oral-tablet",
+    "manufacturer": [
+      "NorthStar Rx LLC"
+    ],
+    "rxcui": [
+      "198211",
+      "200345",
+      "312961",
+      "312962",
+      "314231"
+    ],
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0376351b-f1a0-43e5-a0b4-533072c49f39",
+    "source": "openFDA",
+    "collected_on": "2026-11-18"
+  },
+  {
+    "id": "SPL:06703194-b41a-2bbe-e063-6394a90ac41f",
+    "set_id": "06703194-b41a-2bbe-e063-6394a90ac41f",
+    "spl_version": "2",
+    "record_id": "2d58716c-236f-b0e1-e063-6294a90a408e",
+    "effective_time": "20250204",
+    "drug_id": "DDID:D00572",
+    "ingredient": "simvastatin",
+    "generic_names": [
+      "SIMVASTATIN"
+    ],
+    "title": "SIMVASTATIN",
+    "route": "oral",
+    "formulation": "oral-tablet",
+    "manufacturer": [
+      "NuCare Pharmaceuticals,Inc."
+    ],
+    "rxcui": [
+      "198211"
+    ],
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=06703194-b41a-2bbe-e063-6394a90ac41f",
+    "source": "openFDA",
+    "collected_on": "2026-11-18"
+  },
+  {
+    "id": "SPL:09fa512b-f6c1-437d-be46-a8ddd36743b4",
+    "set_id": "09fa512b-f6c1-437d-be46-a8ddd36743b4",
+    "spl_version": "3",
+    "record_id": "4cd7b09e-0400-4dbe-83a9-f2f5554a7ee9",
+    "effective_time": "20251219",
+    "drug_id": "DDID:D00572",
+    "ingredient": "simvastatin",
+    "generic_names": [
+      "SIMVASTATIN"
+    ],
+    "title": "SIMVASTATIN",
+    "route": "oral",
+    "formulation": "oral-tablet",
+    "manufacturer": [
+      "A-S Medication Solutions"
+    ],
+    "rxcui": [
+      "312961"
+    ],
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=09fa512b-f6c1-437d-be46-a8ddd36743b4",
+    "source": "openFDA",
+    "collected_on": "2026-11-18"
+  },
+  {
+    "id": "SPL:0a1fe17b-75d4-d361-e063-6394a90ae188",
+    "set_id": "0a1fe17b-75d4-d361-e063-6394a90ae188",
+    "spl_version": "2",
+    "record_id": "2d3f9083-458e-6f8d-e063-6394a90a032b",
+    "effective_time": "20250203",
+    "drug_id": "DDID:D00572",
+    "ingredient": "simvastatin",
+    "generic_names": [
+      "SIMVASTATIN"
+    ],
+    "title": "Simvastatin",
+    "route": "oral",
+    "formulation": "oral-tablet",
+    "manufacturer": [
+      "NuCare Pharmaceuticals,Inc."
+    ],
+    "rxcui": [
+      "312961"
+    ],
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0a1fe17b-75d4-d361-e063-6394a90ae188",
+    "source": "openFDA",
+    "collected_on": "2026-11-18"
+  },
+  {
+    "id": "SPL:0ccb324f-877d-4f32-a769-7cd1637b7fad",
+    "set_id": "0ccb324f-877d-4f32-a769-7cd1637b7fad",
+    "spl_version": "4",
+    "record_id": "d2b4413a-ee73-49a5-b1a5-9a53a348ffc4",
+    "effective_time": "20260323",
+    "drug_id": "DDID:D00572",
+    "ingredient": "simvastatin",
+    "generic_names": [
+      "SIMVASTATIN"
+    ],
+    "title": "SIMVASTATIN",
+    "route": "oral",
+    "formulation": "oral-tablet",
+    "manufacturer": [
+      "A-S Medication Solutions"
+    ],
+    "rxcui": [
+      "314231"
+    ],
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0ccb324f-877d-4f32-a769-7cd1637b7fad",
+    "source": "openFDA",
+    "collected_on": "2026-11-18"
+  },
+  {
+    "id": "SPL:121b0e00-abb7-4e07-a7b2-311be89fabb7",
+    "set_id": "121b0e00-abb7-4e07-a7b2-311be89fabb7",
+    "spl_version": "1",
+    "record_id": "e41229de-e579-41f7-bfc0-a9fcef4abe0d",
+    "effective_time": "20190325",
+    "drug_id": "DDID:D00572",
+    "ingredient": "simvastatin",
+    "generic_names": [
+      "SIMVASTATIN"
+    ],
+    "title": "simvastatin",
+    "route": "oral",
+    "formulation": "oral-tablet",
+    "manufacturer": [
+      "Aphena Pharma Solutions - Tennessee, LLC"
+    ],
+    "rxcui": [
+      "314231"
+    ],
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=121b0e00-abb7-4e07-a7b2-311be89fabb7",
+    "source": "openFDA",
+    "collected_on": "2026-11-18"
+  },
+  {
+    "id": "SPL:143bf1d6-11c5-4a1f-b106-844e0435ee13",
+    "set_id": "143bf1d6-11c5-4a1f-b106-844e0435ee13",
+    "spl_version": "20",
+    "record_id": "4bbc599b-b925-6949-e063-6394a90ad9fc",
+    "effective_time": "20260226",
+    "drug_id": "DDID:D00572",
+    "ingredient": "simvastatin",
+    "generic_names": [
+      "SIMVASTATIN"
+    ],
+    "title": "SIMVASTATIN",
+    "route": "oral",
+    "formulation": "oral-tablet",
+    "manufacturer": [
+      "PD-Rx Pharmaceuticals, Inc."
+    ],
+    "rxcui": [
+      "312961"
+    ],
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=143bf1d6-11c5-4a1f-b106-844e0435ee13",
+    "source": "openFDA",
+    "collected_on": "2026-11-18"
+  },
+  {
+    "id": "SPL:14bd8444-1556-4636-9e56-28da21a852fc",
+    "set_id": "14bd8444-1556-4636-9e56-28da21a852fc",
+    "spl_version": "102",
+    "record_id": "b410c937-f9a1-4089-8ede-265c2dbc32d4",
+    "effective_time": "20231030",
+    "drug_id": "DDID:D00572",
+    "ingredient": "simvastatin",
+    "generic_names": [
+      "SIMVASTATIN"
+    ],
+    "title": "Simvastatin",
+    "route": "oral",
+    "formulation": "oral-tablet",
+    "manufacturer": [
+      "Bryant Ranch Prepack"
+    ],
+    "rxcui": [
+      "312961"
+    ],
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=14bd8444-1556-4636-9e56-28da21a852fc",
+    "source": "openFDA",
+    "collected_on": "2026-11-18"
+  },
+  {
+    "id": "SPL:0cbce382-9c88-4f58-ae0f-532a841e8f95",
+    "set_id": "0cbce382-9c88-4f58-ae0f-532a841e8f95",
+    "spl_version": "20",
+    "record_id": "b8c33971-54b3-4971-bf7f-1bec66999a29",
+    "effective_time": "20250617",
+    "drug_id": "DDID:D01217",
+    "ingredient": "warfarin",
+    "generic_names": [
+      "WARFARIN SODIUM"
+    ],
+    "title": "Warfarin Sodium",
+    "route": "oral",
+    "formulation": "oral-tablet",
+    "manufacturer": [
+      "Teva Pharmaceuticals USA, Inc."
+    ],
+    "rxcui": [
+      "855288",
+      "855296",
+      "855302",
+      "855312",
+      "855318",
+      "855324",
+      "855332",
+      "855338",
+      "855344"
+    ],
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0cbce382-9c88-4f58-ae0f-532a841e8f95",
+    "source": "openFDA",
+    "collected_on": "2026-11-18"
+  },
+  {
+    "id": "SPL:1244c338-9140-425a-bf2a-9da6b4ac0287",
+    "set_id": "1244c338-9140-425a-bf2a-9da6b4ac0287",
+    "spl_version": "22",
+    "record_id": "55027266-c106-cf08-e063-6394a90ab4bf",
+    "effective_time": "20260624",
+    "drug_id": "DDID:D01217",
+    "ingredient": "warfarin",
+    "generic_names": [
+      "WARFARIN SODIUM"
+    ],
+    "title": "Warfarin Sodium",
+    "route": "oral",
+    "formulation": "oral-tablet",
+    "manufacturer": [
+      "REMEDYREPACK INC."
+    ],
+    "rxcui": [
+      "855302"
+    ],
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1244c338-9140-425a-bf2a-9da6b4ac0287",
+    "source": "openFDA",
+    "collected_on": "2026-11-18"
+  },
+  {
+    "id": "SPL:19a69a72-ac5d-45d5-a94d-a5aaecbe4730",
+    "set_id": "19a69a72-ac5d-45d5-a94d-a5aaecbe4730",
+    "spl_version": "14",
+    "record_id": "5eeb320c-69ef-1989-e063-6294a90a0bf6",
+    "effective_time": "20261028",
+    "drug_id": "DDID:D01217",
+    "ingredient": "warfarin",
+    "generic_names": [
+      "WARFARIN SODIUM"
+    ],
+    "title": "Jantoven",
+    "route": "oral",
+    "formulation": "oral-tablet",
+    "manufacturer": [
+      "Upsher-Smith Laboratories, LLC"
+    ],
+    "rxcui": [
+      "855288",
+      "855292",
+      "855296",
+      "855300",
+      "855302",
+      "855306",
+      "855312",
+      "855316",
+      "855318",
+      "855322",
+      "855324",
+      "855328",
+      "855332",
+      "855336",
+      "855338",
+      "855342",
+      "855344",
+      "855348"
+    ],
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=19a69a72-ac5d-45d5-a94d-a5aaecbe4730",
+    "source": "openFDA",
+    "collected_on": "2026-11-18"
+  },
+  {
+    "id": "SPL:21255cd5-3c2e-4574-9620-9347d14256b3",
+    "set_id": "21255cd5-3c2e-4574-9620-9347d14256b3",
+    "spl_version": "15",
+    "record_id": "5f8d2d6c-4402-6c79-e063-6294a90a1a75",
+    "effective_time": "20261105",
+    "drug_id": "DDID:D01217",
+    "ingredient": "warfarin",
+    "generic_names": [
+      "WARFARIN SODIUM"
+    ],
+    "title": "Warfarin Sodium",
+    "route": "oral",
+    "formulation": "oral-tablet",
+    "manufacturer": [
+      "PD-Rx Pharmaceuticals, Inc."
+    ],
+    "rxcui": [
+      "855332"
+    ],
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=21255cd5-3c2e-4574-9620-9347d14256b3",
+    "source": "openFDA",
+    "collected_on": "2026-11-18"
+  },
+  {
+    "id": "SPL:2c8f47c6-a180-4ad8-b962-04069d2270cb",
+    "set_id": "2c8f47c6-a180-4ad8-b962-04069d2270cb",
+    "spl_version": "1",
+    "record_id": "1997af85-ab19-433b-9467-e360932e3edf",
+    "effective_time": "20210729",
+    "drug_id": "DDID:D01217",
+    "ingredient": "warfarin",
+    "generic_names": [
+      "WARFARIN SODIUM"
+    ],
+    "title": "Warfarin Sodium",
+    "route": "oral",
+    "formulation": "oral-tablet",
+    "manufacturer": [
+      "Aphena Pharma Solutions - Tennessee, LLC"
+    ],
+    "rxcui": [
+      "855302",
+      "855332"
+    ],
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2c8f47c6-a180-4ad8-b962-04069d2270cb",
+    "source": "openFDA",
+    "collected_on": "2026-11-18"
+  },
+  {
+    "id": "SPL:35bf53df-994b-4c32-8bdb-9227e8e195c6",
+    "set_id": "35bf53df-994b-4c32-8bdb-9227e8e195c6",
+    "spl_version": "4",
+    "record_id": "2f23e738-86d1-4c87-8dc4-325073723e92",
+    "effective_time": "20230830",
+    "drug_id": "DDID:D01217",
+    "ingredient": "warfarin",
+    "generic_names": [
+      "WARFARIN SODIUM"
+    ],
+    "title": "Warfarin Sodium",
+    "route": "oral",
+    "formulation": "oral-tablet",
+    "manufacturer": [
+      "A-S Medication Solutions"
+    ],
+    "rxcui": [
+      "855332"
+    ],
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=35bf53df-994b-4c32-8bdb-9227e8e195c6",
+    "source": "openFDA",
+    "collected_on": "2026-11-18"
+  },
+  {
+    "id": "SPL:388bfa49-f4f7-412a-80ff-d09442489e2b",
+    "set_id": "388bfa49-f4f7-412a-80ff-d09442489e2b",
+    "spl_version": "6",
+    "record_id": "55160086-9335-4d4b-bfc9-bb77270e0bb5",
+    "effective_time": "20220401",
+    "drug_id": "DDID:D01217",
+    "ingredient": "warfarin",
+    "generic_names": [
+      "WARFARIN SODIUM"
+    ],
+    "title": "Warfarin Sodium",
+    "route": "oral",
+    "formulation": "oral-tablet",
+    "manufacturer": [
+      "Proficient Rx LP"
+    ],
+    "rxcui": [
+      "855332"
+    ],
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=388bfa49-f4f7-412a-80ff-d09442489e2b",
+    "source": "openFDA",
+    "collected_on": "2026-11-18"
+  },
+  {
+    "id": "SPL:3aeb6bb1-bc43-4fe7-83f2-36cd0bf46102",
+    "set_id": "3aeb6bb1-bc43-4fe7-83f2-36cd0bf46102",
+    "spl_version": "101",
+    "record_id": "22b29f88-9bc1-4425-b81d-86aea4d81745",
+    "effective_time": "20250825",
+    "drug_id": "DDID:D01217",
+    "ingredient": "warfarin",
+    "generic_names": [
+      "WARFARIN SODIUM"
+    ],
+    "title": "Warfarin Sodium",
+    "route": "oral",
+    "formulation": "oral-tablet",
+    "manufacturer": [
+      "Bryant Ranch Prepack"
+    ],
+    "rxcui": [
+      "855296"
+    ],
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3aeb6bb1-bc43-4fe7-83f2-36cd0bf46102",
+    "source": "openFDA",
+    "collected_on": "2026-11-18"
+  },
+  {
+    "id": "SPL:3f1c3083-91d1-488c-ad07-b198fda21da6",
+    "set_id": "3f1c3083-91d1-488c-ad07-b198fda21da6",
+    "spl_version": "17",
+    "record_id": "4cd5cd7e-84c7-c8d8-e063-6294a90aa736",
+    "effective_time": "20260312",
+    "drug_id": "DDID:D01217",
+    "ingredient": "warfarin",
+    "generic_names": [
+      "WARFARIN SODIUM"
+    ],
+    "title": "Warfarin Sodium",
+    "route": "oral",
+    "formulation": "oral-tablet",
+    "manufacturer": [
+      "REMEDYREPACK INC."
+    ],
+    "rxcui": [
+      "855338"
+    ],
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3f1c3083-91d1-488c-ad07-b198fda21da6",
+    "source": "openFDA",
+    "collected_on": "2026-11-18"
+  },
+  {
+    "id": "SPL:44077bb7-6007-4c15-bbcd-a7a02ac081ce",
+    "set_id": "44077bb7-6007-4c15-bbcd-a7a02ac081ce",
+    "spl_version": "22",
+    "record_id": "578c0776-7e59-4edb-9929-0975fb01a8d4",
+    "effective_time": "20250714",
+    "drug_id": "DDID:D01217",
+    "ingredient": "warfarin",
+    "generic_names": [
+      "WARFARIN SODIUM"
+    ],
+    "title": "Warfarin Sodium",
+    "route": "oral",
+    "formulation": "oral-tablet",
+    "manufacturer": [
+      "Bryant Ranch Prepack"
+    ],
+    "rxcui": [
+      "855332"
+    ],
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=44077bb7-6007-4c15-bbcd-a7a02ac081ce",
+    "source": "openFDA",
+    "collected_on": "2026-11-18"
+  }
+]

@@ -1,0 +1,74 @@
+{
+  "created_on": "2026-11-18",
+  "knowledge_layers": [
+    "DDID study evidence",
+    "openFDA product labels",
+    "FoodOn food identity plus HumanTwin allergen mappings"
+  ],
+  "imported_external_graphs": [
+    "FoodOn"
+  ],
+  "not_imported": [
+    "NP-KG",
+    "PrimeKG",
+    "DDInter",
+    "OptimusKG"
+  ],
+  "allergen_mapping_note": "FDA guidance supports manually authored mappings; these are additional facts inside the food layer, not a fourth imported KG. FoodOn alone does not supply a complete clinical allergen checker.",
+  "sources": [
+    {
+      "id": "DDID",
+      "url": "https://bddg.hznu.edu.cn/ddid/download/",
+      "input_sha256": "a385413838a867c5decc3277863e6b133ecb193e1273e0f74b3e81eba3834be9",
+      "source_rows": 23950,
+      "deduplicated_rows": 23531,
+      "human_rows": 3630,
+      "licence_status": "Data reuse terms not established; user-provided research snapshot, confirm rights before deployment."
+    },
+    {
+      "id": "openFDA",
+      "url": "https://open.fda.gov/apis/drug/label/",
+      "products": 73,
+      "max_products_per_drug": 10,
+      "sampling": "API sample, not exhaustive; exact generic and oral route filters",
+      "drugs": [
+        "atorvastatin",
+        "ciprofloxacin",
+        "flurbiprofen",
+        "levothyroxine",
+        "metformin",
+        "nadolol",
+        "simvastatin",
+        "warfarin"
+      ],
+      "excluded": [],
+      "licence_status": "Government label data; preserve source caveats and product identity."
+    },
+    {
+      "id": "FoodOn",
+      "url": "https://github.com/FoodOntology/foodon",
+      "commit": "cd73540243a84bcd511a500d9a497d12d7dc02f6",
+      "version": "2026-09-20",
+      "owl_sha256": "4767b0d86082075bd0ed4c28d6ebd660dc5c8eb525e1139fbd7bb761b6dfce00",
+      "active_terms": 28684,
+      "projection": "named FoodOn classes, labels, exact synonyms and named subclass edges; not the full OWL reasoning closure",
+      "licence_status": "CC BY 4.0 as declared in the ontology header; attribute FoodOn Consortium and contributors."
+    }
+  ],
+  "counts": {
+    "allergen_groups": 9,
+    "explicit_allergen_mappings": 14,
+    "label_statements": 454,
+    "timing_rules": 67
+  },
+  "clinical_validation": "NOT_CLINICALLY_VALIDATED",
+  "kuzu_version": "0.11.3",
+  "quality_audit": {
+    "quarantined_rows": 4,
+    "citation_audit_scope": "Two targeted food/drug-reference checks only; all other records not independently validated.",
+    "reviewed_references": [
+      "https://pubmed.ncbi.nlm.nih.gov/10460065/",
+      "https://pubmed.ncbi.nlm.nih.gov/15206993/"
+    ]
+  }
+}

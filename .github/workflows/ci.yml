@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Backend (ruff, mypy, pytest with services)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: services/api
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true # services/kg/humantwin.lbug
+
+      - name: Start PostgreSQL, Redis and MinIO (same compose file as development)
+        working-directory: .
+        run: |
+          python3 scripts/make_env.py
+          docker compose up -d --wait postgres redis minio
+          docker compose up minio-init --exit-code-from minio-init
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+
+      - run: uv sync --frozen
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run mypy app
+
+      - name: pytest (unit, KG, integration)
+        run: |
+          set -a; . ../../.env; set +a
+          uv run pytest -q -rs
+
+  app:
+    name: Mobile app (tsc, eslint, jest)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: API client is up to date with the backend schema
+        run: git diff --exit-code packages/api-client/src/schema.d.ts
+      - run: npm --workspace mobile run typecheck
+      - run: npm --workspace mobile run lint
+      - run: npx --workspace mobile prettier --check src
+      - run: npm --workspace mobile test -- --ci

@@ -1,0 +1,12 @@
+{
+  "name": "humantwin",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "generate:api": "bash scripts/generate_api_client.sh",
+    "mobile": "npm --workspace mobile run start"
+  }
+}

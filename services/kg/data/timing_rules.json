@@ -1,0 +1,867 @@
+[
+  {
+    "id": "RULE:68b7b1c59e18ad0f2ce2c7aa",
+    "product_id": "SPL:00afce9b-48c9-487a-a738-e359c005c707",
+    "statement_id": "SPLST:febe9fe34b524ef08e07c800",
+    "drug_id": "DDID:D00597",
+    "kind": "MEAL_INDEPENDENT",
+    "parameters": {
+      "does_not_clear_specific_food_interactions": true
+    },
+    "review_status": "SOURCE_PATTERN_CHECKED_CLINICIAN_REVIEW_PENDING",
+    "production_approved": false
+  },
+  {
+    "id": "RULE:ac26cf72d0df88719f18cd47",
+    "product_id": "SPL:01eadde8-37f3-4474-995f-22c1a65adf12",
+    "statement_id": "SPLST:28eb9b65633d2e589f8c19f5",
+    "drug_id": "DDID:D00597",
+    "kind": "MEAL_INDEPENDENT",
+    "parameters": {
+      "does_not_clear_specific_food_interactions": true
+    },
+    "review_status": "SOURCE_PATTERN_CHECKED_CLINICIAN_REVIEW_PENDING",
+    "production_approved": false
+  },
+  {
+    "id": "RULE:6f45d885f5465491b96ce903",
+    "product_id": "SPL:06abf2dc-5ebd-4d42-b43c-7deeb93925dd",
+    "statement_id": "SPLST:01839d757d1907da0650ac66",
+    "drug_id": "DDID:D00597",
+    "kind": "MEAL_INDEPENDENT",
+    "parameters": {
+      "does_not_clear_specific_food_interactions": true
+    },
+    "review_status": "SOURCE_PATTERN_CHECKED_CLINICIAN_REVIEW_PENDING",
+    "production_approved": false
+  },
+  {
+    "id": "RULE:e0fcee81b870635b211ff29d",
+    "product_id": "SPL:09c6c750-ae05-459f-83e8-4a9e4fd85212",
+    "statement_id": "SPLST:f12f1a37adfb3d31a7275a84",
+    "drug_id": "DDID:D00597",
+    "kind": "MEAL_INDEPENDENT",
+    "parameters": {
+      "does_not_clear_specific_food_interactions": true
+    },
+    "review_status": "SOURCE_PATTERN_CHECKED_CLINICIAN_REVIEW_PENDING",
+    "production_approved": false
+  },
+  {
+    "id": "RULE:d0edc5fabe09914d7d0a8000",
+    "product_id": "SPL:09cb8375-075c-47e8-a4eb-8ac667ed849e",
+    "statement_id": "SPLST:091826def787c12192603b29",
+    "drug_id": "DDID:D00597",
+    "kind": "MEAL_INDEPENDENT",
+    "parameters": {
+      "does_not_clear_specific_food_interactions": true
+    },
+    "review_status": "SOURCE_PATTERN_CHECKED_CLINICIAN_REVIEW_PENDING",
+    "production_approved": false
+  },
+  {
+    "id": "RULE:20511969912358bb639348e8",
+    "product_id": "SPL:0ab0bcac-10a3-4178-9674-3730683a4183",
+    "statement_id": "SPLST:33bd70f66a26c554122216a1",
+    "drug_id": "DDID:D00597",
+    "kind": "MEAL_INDEPENDENT",
+    "parameters": {
+      "does_not_clear_specific_food_interactions": true
+    },
+    "review_status": "SOURCE_PATTERN_CHECKED_CLINICIAN_REVIEW_PENDING",
+    "production_approved": false
+  },
+  {
+    "id": "RULE:f198ed9ac0a7c9e7e610abdc",
+    "product_id": "SPL:0c5823ce-ed5c-356c-e063-6394a90aa15d",
+    "statement_id": "SPLST:633f1dc7b60eea5cb1a08219",
+    "drug_id": "DDID:D00597",
+    "kind": "MEAL_INDEPENDENT",
+    "parameters": {
+      "does_not_clear_specific_food_interactions": true
+    },
+    "review_status": "SOURCE_PATTERN_CHECKED_CLINICIAN_REVIEW_PENDING",
+    "production_approved": false
+  },
+  {
+    "id": "RULE:932d50dad663f86001ecdb70",
+    "product_id": "SPL:0e10adb3-8d3a-412f-ae56-d9b9bed4641f",
+    "statement_id": "SPLST:347f3495c93491ee49e688ae",
+    "drug_id": "DDID:D00597",
+    "kind": "MEAL_INDEPENDENT",
+    "parameters": {
+      "does_not_clear_specific_food_interactions": true
+    },
+    "review_status": "SOURCE_PATTERN_CHECKED_CLINICIAN_REVIEW_PENDING",
+    "production_approved": false
+  },
+  {
+    "id": "RULE:e9e7ab0a084a2c91431cfd48",
+    "product_id": "SPL:0e24e7cb-1949-6686-e063-6394a90a4760",
+    "statement_id": "SPLST:150bfbf582082a79240b419d",
+    "drug_id": "DDID:D00597",
+    "kind": "MEAL_INDEPENDENT",
+    "parameters": {
+      "does_not_clear_specific_food_interactions": true
+    },
+    "review_status": "SOURCE_PATTERN_CHECKED_CLINICIAN_REVIEW_PENDING",
+    "production_approved": false
+  },
+  {
+    "id": "RULE:0f231ea51adf1332e67fb711",
+    "product_id": "SPL:0fac4466-fbe5-49d2-96e3-e3ac2739bd5b",
+    "statement_id": "SPLST:034bc02905efef2af931d63b",
+    "drug_id": "DDID:D00093",
+    "kind": "CATION_SEPARATION",
+    "parameters": {
+      "drug_before_product_min_minutes": 120,
+      "drug_after_product_min_minutes": 360,
+      "applies_to": "listed interacting products, not all foods"
+    },
+    "review_status": "SOURCE_PATTERN_CHECKED_CLINICIAN_REVIEW_PENDING",
+    "production_approved": false
+  },
+  {
+    "id": "RULE:7a9d93d877b7a7523b90ca4e",
+    "product_id": "SPL:0fac4466-fbe5-49d2-96e3-e3ac2739bd5b",
+    "statement_id": "SPLST:c846af5afc55e3824d3b5a16",
+    "drug_id": "DDID:D00093",
+    "kind": "DAIRY_ALONE_CONTEXT",
+    "parameters": {
+      "avoid_dairy_alone": true,
+      "meal_containing_dairy_exception": true,
+      "numeric_window": null
+    },
+    "review_status": "SOURCE_PATTERN_CHECKED_CLINICIAN_REVIEW_PENDING",
+    "production_approved": false
+  },
+  {
+    "id": "RULE:a059f5e03473c1cd090e300a",
+    "product_id": "SPL:0fe3becb-f90e-4187-a8e8-bd0de5a79ad2",
+    "statement_id": "SPLST:9180d413b663786c3484803c",
+    "drug_id": "DDID:D00093",
+    "kind": "CATION_SEPARATION",
+    "parameters": {
+      "drug_before_product_min_minutes": 120,
+      "drug_after_product_min_minutes": 360,
+      "applies_to": "listed interacting products, not all foods"
+    },
+    "review_status": "SOURCE_PATTERN_CHECKED_CLINICIAN_REVIEW_PENDING",
+    "production_approved": false
+  },
+  {
+    "id": "RULE:1cd81875f1234b9513a160b8",
+    "product_id": "SPL:0fe3becb-f90e-4187-a8e8-bd0de5a79ad2",
+    "statement_id": "SPLST:0455649843735c03a2ae8be2",
+    "drug_id": "DDID:D00093",
+    "kind": "DAIRY_ALONE_CONTEXT",
+    "parameters": {
+      "avoid_dairy_alone": true,
+      "meal_containing_dairy_exception": true,
+      "numeric_window": null
+    },
+    "review_status": "SOURCE_PATTERN_CHECKED_CLINICIAN_REVIEW_PENDING",
+    "production_approved": false
+  },
+  {
+    "id": "RULE:b98a72e3965a359bff4e3d95",
+    "product_id": "SPL:1057be77-00bb-4839-be3d-c8e11ae531a2",
+    "statement_id": "SPLST:52f662350b2b6528493cc54f",
+    "drug_id": "DDID:D00093",
+    "kind": "CATION_SEPARATION",
+    "parameters": {
+      "drug_before_product_min_minutes": 120,
+      "drug_after_product_min_minutes": 360,
+      "applies_to": "listed interacting products, not all foods"
+    },
+    "review_status": "SOURCE_PATTERN_CHECKED_CLINICIAN_REVIEW_PENDING",
+    "production_approved": false
+  },
+  {
+    "id": "RULE:8f5015bec4ad1449e926f24e",
+    "product_id": "SPL:1057be77-00bb-4839-be3d-c8e11ae531a2",
+    "statement_id": "SPLST:93d449c3e9133f32fee1d60c",
+    "drug_id": "DDID:D00093",
+    "kind": "DAIRY_ALONE_CONTEXT",
+    "parameters": {
+      "avoid_dairy_alone": true,
+      "meal_containing_dairy_exception": true,
+      "numeric_window": null
+    },
+    "review_status": "SOURCE_PATTERN_CHECKED_CLINICIAN_REVIEW_PENDING",
+    "production_approved": false
+  },
+  {
+    "id": "RULE:b257428a31bdf191612f4bc8",
+    "product_id": "SPL:14c3bc33-201d-492e-9aee-a4d84c813a3d",
+    "statement_id": "SPLST:26acad8d35f2c3ca70ac9e8f",
+    "drug_id": "DDID:D00093",
+    "kind": "CATION_SEPARATION",
+    "parameters": {
+      "drug_before_product_min_minutes": 120,
+      "drug_after_product_min_minutes": 360,
+      "applies_to": "listed interacting products, not all foods"
+    },
+    "review_status": "SOURCE_PATTERN_CHECKED_CLINICIAN_REVIEW_PENDING",
+    "production_approved": false
+  },
+  {
+    "id": "RULE:aa9e0e9563f10ff17b11faab",
+    "product_id": "SPL:14c3bc33-201d-492e-9aee-a4d84c813a3d",
+    "statement_id": "SPLST:7c09e19e742227d3565785e7",
+    "drug_id": "DDID:D00093",
+    "kind": "DAIRY_ALONE_CONTEXT",
+    "parameters": {
+      "avoid_dairy_alone": true,
+      "meal_containing_dairy_exception": true,
+      "numeric_window": null
+    },
+    "review_status": "SOURCE_PATTERN_CHECKED_CLINICIAN_REVIEW_PENDING",
+    "production_approved": false
+  },
+  {
+    "id": "RULE:01d109df178bb6496c6cd91a",
+    "product_id": "SPL:1b54c195-71ba-2523-e063-6294a90ada73",
+    "statement_id": "SPLST:1d5d77c46a73e638c6dccfe4",
+    "drug_id": "DDID:D00093",
+    "kind": "CATION_SEPARATION",
+    "parameters": {
+      "drug_before_product_min_minutes": 120,
+      "drug_after_product_min_minutes": 360,
+      "applies_to": "listed interacting products, not all foods"
+    },
+    "review_status": "SOURCE_PATTERN_CHECKED_CLINICIAN_REVIEW_PENDING",
+    "production_approved": false
+  },
+  {
+    "id": "RULE:043158bea28e7f88f6befdc2",
+    "product_id": "SPL:1b54c195-71ba-2523-e063-6294a90ada73",
+    "statement_id": "SPLST:dd634845940d92fb6c38c36f",
+    "drug_id": "DDID:D00093",
+    "kind": "DAIRY_ALONE_CONTEXT",
+    "parameters": {
+      "avoid_dairy_alone": true,
+      "meal_containing_dairy_exception": true,
+      "numeric_window": null
+    },
+    "review_status": "SOURCE_PATTERN_CHECKED_CLINICIAN_REVIEW_PENDING",
+    "production_approved": false
+  },
+  {
+    "id": "RULE:920bb336622599d9ff20b117",
+    "product_id": "SPL:1cb05412-372e-4b49-92e1-532caa05f38f",
+    "statement_id": "SPLST:2196869fb32b34e83651a6f0",
+    "drug_id": "DDID:D00093",
+    "kind": "CATION_SEPARATION",
+    "parameters": {
+      "drug_before_product_min_minutes": 120,
+      "drug_after_product_min_minutes": 360,
+      "applies_to": "listed interacting products, not all foods"
+    },
+    "review_status": "SOURCE_PATTERN_CHECKED_CLINICIAN_REVIEW_PENDING",
+    "production_approved": false
+  },
+  {
+    "id": "RULE:9085b53ee85e02a7bd181185",
+    "product_id": "SPL:1cb05412-372e-4b49-92e1-532caa05f38f",
+    "statement_id": "SPLST:183dec253fbea00806f9f7e3",
+    "drug_id": "DDID:D00093",
+    "kind": "DAIRY_ALONE_CONTEXT",
+    "parameters": {
+      "avoid_dairy_alone": true,
+      "meal_containing_dairy_exception": true,
+      "numeric_window": null
+    },
+    "review_status": "SOURCE_PATTERN_CHECKED_CLINICIAN_REVIEW_PENDING",
+    "production_approved": false
+  },
+  {
+    "id": "RULE:92ef25329760e3eec5eade27",
+    "product_id": "SPL:1dca6149-00ca-480e-a887-6861e40803b9",
+    "statement_id": "SPLST:356d584b882a2ff3cb9178ff",
+    "drug_id": "DDID:D00093",
+    "kind": "CATION_SEPARATION",
+    "parameters": {
+      "drug_before_product_min_minutes": 120,
+      "drug_after_product_min_minutes": 360,
+      "applies_to": "listed interacting products, not all foods"
+    },
+    "review_status": "SOURCE_PATTERN_CHECKED_CLINICIAN_REVIEW_PENDING",
+    "production_approved": false
+  },
+  {
+    "id": "RULE:37165806e252c144f99c70ba",
+    "product_id": "SPL:1dca6149-00ca-480e-a887-6861e40803b9",
+    "statement_id": "SPLST:0f3db004a66e0412e0ae0f22",
+    "drug_id": "DDID:D00093",
+    "kind": "DAIRY_ALONE_CONTEXT",
+    "parameters": {
+      "avoid_dairy_alone": true,
+      "meal_containing_dairy_exception": true,
+      "numeric_window": null
+    },
+    "review_status": "SOURCE_PATTERN_CHECKED_CLINICIAN_REVIEW_PENDING",
+    "production_approved": false
+  },
+  {
+    "id": "RULE:9845886a95ab3cbdcbb6fd2b",
+    "product_id": "SPL:26e2d370-f59c-40ae-9c1e-7f8bf1f9fde4",
+    "statement_id": "SPLST:65072515ddc20383583a4af9",
+    "drug_id": "DDID:D00093",
+    "kind": "CATION_SEPARATION",
+    "parameters": {
+      "drug_before_product_min_minutes": 120,
+      "drug_after_product_min_minutes": 360,
+      "applies_to": "listed interacting products, not all foods"
+    },
+    "review_status": "SOURCE_PATTERN_CHECKED_CLINICIAN_REVIEW_PENDING",
+    "production_approved": false
+  },
+  {
+    "id": "RULE:25eadad01513d5bf33e60957",
+    "product_id": "SPL:26e2d370-f59c-40ae-9c1e-7f8bf1f9fde4",
+    "statement_id": "SPLST:a0a639cf60a6e01d93f2f13d",
+    "drug_id": "DDID:D00093",
+    "kind": "DAIRY_ALONE_CONTEXT",
+    "parameters": {
+      "avoid_dairy_alone": true,
+      "meal_containing_dairy_exception": true,
+      "numeric_window": null
+    },
+    "review_status": "SOURCE_PATTERN_CHECKED_CLINICIAN_REVIEW_PENDING",
+    "production_approved": false
+  },
+  {
+    "id": "RULE:1ab594c06e0bfdd352792b36",
+    "product_id": "SPL:275de35b-5c97-4ff8-a571-42e23c1cd83e",
+    "statement_id": "SPLST:2913db6bc7d8db2dd3fc0246",
+    "drug_id": "DDID:D00093",
+    "kind": "CATION_SEPARATION",
+    "parameters": {
+      "drug_before_product_min_minutes": 120,
+      "drug_after_product_min_minutes": 360,
+      "applies_to": "listed interacting products, not all foods"
+    },
+    "review_status": "SOURCE_PATTERN_CHECKED_CLINICIAN_REVIEW_PENDING",
+    "production_approved": false
+  },
+  {
+    "id": "RULE:98d20e2a0c85c70775ff5fee",
+    "product_id": "SPL:275de35b-5c97-4ff8-a571-42e23c1cd83e",
+    "statement_id": "SPLST:126fa796868636a3d8b13c6a",
+    "drug_id": "DDID:D00093",
+    "kind": "DAIRY_ALONE_CONTEXT",
+    "parameters": {
+      "avoid_dairy_alone": true,
+      "meal_containing_dairy_exception": true,
+      "numeric_window": null
+    },
+    "review_status": "SOURCE_PATTERN_CHECKED_CLINICIAN_REVIEW_PENDING",
+    "production_approved": false
+  },
+  {
+    "id": "RULE:d19d5e94c94a82663089041f",
+    "product_id": "SPL:2b3b6a9f-259c-4736-b88f-f49d1eb64286",
+    "statement_id": "SPLST:e68dd973fe718fdedae6d847",
+    "drug_id": "DDID:D00093",
+    "kind": "CATION_SEPARATION",
+    "parameters": {
+      "drug_before_product_min_minutes": 120,
+      "drug_after_product_min_minutes": 360,
+      "applies_to": "listed interacting products, not all foods"
+    },
+    "review_status": "SOURCE_PATTERN_CHECKED_CLINICIAN_REVIEW_PENDING",
+    "production_approved": false
+  },
+  {
+    "id": "RULE:5d48d856668c17dbdd1462bf",
+    "product_id": "SPL:2b3b6a9f-259c-4736-b88f-f49d1eb64286",
+    "statement_id": "SPLST:76f713ff668edaf166242ef4",
+    "drug_id": "DDID:D00093",
+    "kind": "DAIRY_ALONE_CONTEXT",
+    "parameters": {
+      "avoid_dairy_alone": true,
+      "meal_containing_dairy_exception": true,
+      "numeric_window": null
+    },
+    "review_status": "SOURCE_PATTERN_CHECKED_CLINICIAN_REVIEW_PENDING",
+    "production_approved": false
+  },
+  {
+    "id": "RULE:99ee87e4af50557c238c620b",
+    "product_id": "SPL:008de8fd-150f-4022-8ccb-c8bfa94875c7",
+    "statement_id": "SPLST:73fb00684dd4c4b0c5a108e7",
+    "drug_id": "DDID:D00403",
+    "kind": "BEFORE_BREAKFAST",
+    "parameters": {
+      "min_minutes_before": 30,
+      "max_minutes_before": 60,
+      "requires_empty_stomach": true
+    },
+    "review_status": "SOURCE_PATTERN_CHECKED_CLINICIAN_REVIEW_PENDING",
+    "production_approved": false
+  },
+  {
+    "id": "RULE:22b0124b9b9cd15056e34b0f",
+    "product_id": "SPL:00a4fc0b-7162-455e-8ed3-56efdbbe182e",
+    "statement_id": "SPLST:d46fa5417766fa2234821b19",
+    "drug_id": "DDID:D00403",
+    "kind": "BEFORE_BREAKFAST",
+    "parameters": {
+      "min_minutes_before": 30,
+      "max_minutes_before": 60,
+      "requires_empty_stomach": true
+    },
+    "review_status": "SOURCE_PATTERN_CHECKED_CLINICIAN_REVIEW_PENDING",
+    "production_approved": false
+  },
+  {
+    "id": "RULE:1bc4f7a582f07b311c38959c",
+    "product_id": "SPL:01d2c8c9-db54-4002-8f79-4ec396531024",
+    "statement_id": "SPLST:861296b0764fde98bd77025b",
+    "drug_id": "DDID:D00403",
+    "kind": "BEFORE_BREAKFAST",
+    "parameters": {
+      "min_minutes_before": 30,
+      "max_minutes_before": 60,
+      "requires_empty_stomach": true
+    },
+    "review_status": "SOURCE_PATTERN_CHECKED_CLINICIAN_REVIEW_PENDING",
+    "production_approved": false
+  },
+  {
+    "id": "RULE:881c22022d6696209ce455ea",
+    "product_id": "SPL:0210a600-747e-433a-8ba9-11692ecfb54a",
+    "statement_id": "SPLST:dd5d7d665f38c09734db359f",
+    "drug_id": "DDID:D00403",
+    "kind": "BEFORE_BREAKFAST",
+    "parameters": {
+      "min_minutes_before": 30,
+      "max_minutes_before": 60,
+      "requires_empty_stomach": true
+    },
+    "review_status": "SOURCE_PATTERN_CHECKED_CLINICIAN_REVIEW_PENDING",
+    "production_approved": false
+  },
+  {
+    "id": "RULE:5354d25db8a6edaecf1ec36c",
+    "product_id": "SPL:0235176b-ec39-44c4-a9e1-e0729a7989fa",
+    "statement_id": "SPLST:95699aa308b3a284cdd3cf1d",
+    "drug_id": "DDID:D00403",
+    "kind": "BEFORE_BREAKFAST",
+    "parameters": {
+      "min_minutes_before": 30,
+      "max_minutes_before": 60,
+      "requires_empty_stomach": true
+    },
+    "review_status": "SOURCE_PATTERN_CHECKED_CLINICIAN_REVIEW_PENDING",
+    "production_approved": false
+  },
+  {
+    "id": "RULE:53cd6fb025b0adb8ca7ee055",
+    "product_id": "SPL:0266d5d9-edb3-4d0d-ab24-5d1d65f7e501",
+    "statement_id": "SPLST:8264281e0a23bd7256f56c30",
+    "drug_id": "DDID:D00403",
+    "kind": "BEFORE_BREAKFAST",
+    "parameters": {
+      "min_minutes_before": 30,
+      "max_minutes_before": 60,
+      "requires_empty_stomach": true
+    },
+    "review_status": "SOURCE_PATTERN_CHECKED_CLINICIAN_REVIEW_PENDING",
+    "production_approved": false
+  },
+  {
+    "id": "RULE:674630d558f0cf3b9cc8403c",
+    "product_id": "SPL:07562e72-7eaa-4ce6-94f0-e08814787e50",
+    "statement_id": "SPLST:23347bc54d44f63e0bae6f05",
+    "drug_id": "DDID:D00403",
+    "kind": "BEFORE_BREAKFAST",
+    "parameters": {
+      "min_minutes_before": 30,
+      "max_minutes_before": 60,
+      "requires_empty_stomach": true
+    },
+    "review_status": "SOURCE_PATTERN_CHECKED_CLINICIAN_REVIEW_PENDING",
+    "production_approved": false
+  },
+  {
+    "id": "RULE:887be8195e49af5ce960188b",
+    "product_id": "SPL:0b9d21d8-9b49-4fd2-b516-b25bc6a6b671",
+    "statement_id": "SPLST:f2be323dd073fa9d54cbbef4",
+    "drug_id": "DDID:D00403",
+    "kind": "BEFORE_BREAKFAST",
+    "parameters": {
+      "min_minutes_before": 30,
+      "max_minutes_before": 60,
+      "requires_empty_stomach": true
+    },
+    "review_status": "SOURCE_PATTERN_CHECKED_CLINICIAN_REVIEW_PENDING",
+    "production_approved": false
+  },
+  {
+    "id": "RULE:0f23edb6f715560f943a95ea",
+    "product_id": "SPL:0c839877-50e4-455f-9b6c-462efb09cb96",
+    "statement_id": "SPLST:74804a3a146463ea9be5641b",
+    "drug_id": "DDID:D00403",
+    "kind": "BEFORE_BREAKFAST",
+    "parameters": {
+      "min_minutes_before": 30,
+      "max_minutes_before": 60,
+      "requires_empty_stomach": true
+    },
+    "review_status": "SOURCE_PATTERN_CHECKED_CLINICIAN_REVIEW_PENDING",
+    "production_approved": false
+  },
+  {
+    "id": "RULE:a2f783ce1d8cf8f56128766d",
+    "product_id": "SPL:011de1a5-1ac0-4831-9e8d-26ec79ba2205",
+    "statement_id": "SPLST:436a7626f9888f54712c414e",
+    "drug_id": "DDID:D00230",
+    "kind": "WITH_MEALS",
+    "parameters": {
+      "numeric_window": null
+    },
+    "review_status": "SOURCE_PATTERN_CHECKED_CLINICIAN_REVIEW_PENDING",
+    "production_approved": false
+  },
+  {
+    "id": "RULE:e4ccfc21a917dc52a3604a74",
+    "product_id": "SPL:014f2a32-8440-4d0c-8f5d-c4b3a49e0dec",
+    "statement_id": "SPLST:4c0eecb2654eb2adc9812ee4",
+    "drug_id": "DDID:D00230",
+    "kind": "WITH_EVENING_MEAL",
+    "parameters": {
+      "numeric_window": null,
+      "regimen": "only the regimen described in this label"
+    },
+    "review_status": "SOURCE_PATTERN_CHECKED_CLINICIAN_REVIEW_PENDING",
+    "production_approved": false
+  },
+  {
+    "id": "RULE:6dfc96ed97569ae131ee1bbc",
+    "product_id": "SPL:0178b9dd-bafa-9e81-e063-6294a90a88b0",
+    "statement_id": "SPLST:41208c346053e78a4e03accd",
+    "drug_id": "DDID:D00230",
+    "kind": "WITH_MEALS",
+    "parameters": {
+      "numeric_window": null
+    },
+    "review_status": "SOURCE_PATTERN_CHECKED_CLINICIAN_REVIEW_PENDING",
+    "production_approved": false
+  },
+  {
+    "id": "RULE:a767c57cbab5ae72850cff4b",
+    "product_id": "SPL:0230a3c3-34cf-478b-88c3-4d96e5300018",
+    "statement_id": "SPLST:b792df627a3a9520e60e8395",
+    "drug_id": "DDID:D00230",
+    "kind": "WITH_MEALS",
+    "parameters": {
+      "numeric_window": null
+    },
+    "review_status": "SOURCE_PATTERN_CHECKED_CLINICIAN_REVIEW_PENDING",
+    "production_approved": false
+  },
+  {
+    "id": "RULE:0c6cd72b301bdaf81814b7d2",
+    "product_id": "SPL:041632fa-9bf4-8d7c-e063-6294a90adefb",
+    "statement_id": "SPLST:70304e789018c5975f9b675f",
+    "drug_id": "DDID:D00230",
+    "kind": "WITH_MEALS",
+    "parameters": {
+      "numeric_window": null
+    },
+    "review_status": "SOURCE_PATTERN_CHECKED_CLINICIAN_REVIEW_PENDING",
+    "production_approved": false
+  },
+  {
+    "id": "RULE:cfb5f6944468310c77ba7012",
+    "product_id": "SPL:0448c618-2f0d-4ed3-866f-74b413cf902d",
+    "statement_id": "SPLST:609e90eafe0f3a48a07efac0",
+    "drug_id": "DDID:D00230",
+    "kind": "WITH_MEALS",
+    "parameters": {
+      "numeric_window": null
+    },
+    "review_status": "SOURCE_PATTERN_CHECKED_CLINICIAN_REVIEW_PENDING",
+    "production_approved": false
+  },
+  {
+    "id": "RULE:393ecb2572a1348ac6dac886",
+    "product_id": "SPL:056072d8-6228-4914-831d-ee7c0661b742",
+    "statement_id": "SPLST:214c1efab2b691fff3e67d2e",
+    "drug_id": "DDID:D00230",
+    "kind": "WITH_EVENING_MEAL",
+    "parameters": {
+      "numeric_window": null,
+      "regimen": "only the regimen described in this label"
+    },
+    "review_status": "SOURCE_PATTERN_CHECKED_CLINICIAN_REVIEW_PENDING",
+    "production_approved": false
+  },
+  {
+    "id": "RULE:19260dea140f5087ae3e072c",
+    "product_id": "SPL:0710e208-5b2c-3c72-e063-6394a90a4dac",
+    "statement_id": "SPLST:6841e993d03b814901b7eed3",
+    "drug_id": "DDID:D00230",
+    "kind": "WITH_MEALS",
+    "parameters": {
+      "numeric_window": null
+    },
+    "review_status": "SOURCE_PATTERN_CHECKED_CLINICIAN_REVIEW_PENDING",
+    "production_approved": false
+  },
+  {
+    "id": "RULE:bc783e0d78697443c35f4803",
+    "product_id": "SPL:073cf6d9-7142-4d8b-898e-174c62a1f76f",
+    "statement_id": "SPLST:33307d549771b9422a556e80",
+    "drug_id": "DDID:D00230",
+    "kind": "WITH_MEALS",
+    "parameters": {
+      "numeric_window": null
+    },
+    "review_status": "SOURCE_PATTERN_CHECKED_CLINICIAN_REVIEW_PENDING",
+    "production_approved": false
+  },
+  {
+    "id": "RULE:1c3ea81b05e576a75f132b5c",
+    "product_id": "SPL:07b4ee2a-8435-4d38-a6b0-b919e3424153",
+    "statement_id": "SPLST:7791a0c4f07e753e2a372c9b",
+    "drug_id": "DDID:D00230",
+    "kind": "WITH_EVENING_MEAL",
+    "parameters": {
+      "numeric_window": null,
+      "regimen": "only the regimen described in this label"
+    },
+    "review_status": "SOURCE_PATTERN_CHECKED_CLINICIAN_REVIEW_PENDING",
+    "production_approved": false
+  },
+  {
+    "id": "RULE:6e92990d7587dbd835b98672",
+    "product_id": "SPL:0a2acdc0-aab6-462e-a377-67a0f3d55ec6",
+    "statement_id": "SPLST:b021fe7559b33cf8a48a475b",
+    "drug_id": "DDID:D00550",
+    "kind": "MEAL_INDEPENDENT",
+    "parameters": {
+      "does_not_clear_specific_food_interactions": true
+    },
+    "review_status": "SOURCE_PATTERN_CHECKED_CLINICIAN_REVIEW_PENDING",
+    "production_approved": false
+  },
+  {
+    "id": "RULE:943769310b0180d5ae8c7a04",
+    "product_id": "SPL:0bd202e3-c673-4945-b828-1a5bc6a896ae",
+    "statement_id": "SPLST:51f596e4280598977c6d49db",
+    "drug_id": "DDID:D00550",
+    "kind": "MEAL_INDEPENDENT",
+    "parameters": {
+      "does_not_clear_specific_food_interactions": true
+    },
+    "review_status": "SOURCE_PATTERN_CHECKED_CLINICIAN_REVIEW_PENDING",
+    "production_approved": false
+  },
+  {
+    "id": "RULE:446b984b580e2681a7baa0de",
+    "product_id": "SPL:0d66548a-231e-4104-be0c-c6ce1586b46c",
+    "statement_id": "SPLST:b2def0088bdb7b16250269ea",
+    "drug_id": "DDID:D00550",
+    "kind": "MEAL_INDEPENDENT",
+    "parameters": {
+      "does_not_clear_specific_food_interactions": true
+    },
+    "review_status": "SOURCE_PATTERN_CHECKED_CLINICIAN_REVIEW_PENDING",
+    "production_approved": false
+  },
+  {
+    "id": "RULE:535761933f90e348bda70acf",
+    "product_id": "SPL:15822faf-6924-4a63-a4e1-6058b308708c",
+    "statement_id": "SPLST:d526e1d317df918590da0d8c",
+    "drug_id": "DDID:D00550",
+    "kind": "MEAL_INDEPENDENT",
+    "parameters": {
+      "does_not_clear_specific_food_interactions": true
+    },
+    "review_status": "SOURCE_PATTERN_CHECKED_CLINICIAN_REVIEW_PENDING",
+    "production_approved": false
+  },
+  {
+    "id": "RULE:372b1d8c6ba70a2c9f27fdf5",
+    "product_id": "SPL:2d126308-c58d-4950-9dcb-eaadb1a2054f",
+    "statement_id": "SPLST:198870a4881efd678ad5f31a",
+    "drug_id": "DDID:D00550",
+    "kind": "MEAL_INDEPENDENT",
+    "parameters": {
+      "does_not_clear_specific_food_interactions": true
+    },
+    "review_status": "SOURCE_PATTERN_CHECKED_CLINICIAN_REVIEW_PENDING",
+    "production_approved": false
+  },
+  {
+    "id": "RULE:743f4daf7ba61476346f9e61",
+    "product_id": "SPL:2fc1f850-9653-4082-929a-926b644810e7",
+    "statement_id": "SPLST:2d86feb34be7abaf61ad8543",
+    "drug_id": "DDID:D00550",
+    "kind": "MEAL_INDEPENDENT",
+    "parameters": {
+      "does_not_clear_specific_food_interactions": true
+    },
+    "review_status": "SOURCE_PATTERN_CHECKED_CLINICIAN_REVIEW_PENDING",
+    "production_approved": false
+  },
+  {
+    "id": "RULE:630c3c97abd33e5cf1d2fe78",
+    "product_id": "SPL:33dcfdb9-1741-71e1-e063-6294a90afdff",
+    "statement_id": "SPLST:2e9afe5905815fb5e92d7930",
+    "drug_id": "DDID:D00550",
+    "kind": "MEAL_INDEPENDENT",
+    "parameters": {
+      "does_not_clear_specific_food_interactions": true
+    },
+    "review_status": "SOURCE_PATTERN_CHECKED_CLINICIAN_REVIEW_PENDING",
+    "production_approved": false
+  },
+  {
+    "id": "RULE:fbd6746c4ecee57166ccc83d",
+    "product_id": "SPL:44c5352d-89f8-4bd3-9479-1069304562ca",
+    "statement_id": "SPLST:76b596a742ef12b2d9e796ca",
+    "drug_id": "DDID:D00550",
+    "kind": "MEAL_INDEPENDENT",
+    "parameters": {
+      "does_not_clear_specific_food_interactions": true
+    },
+    "review_status": "SOURCE_PATTERN_CHECKED_CLINICIAN_REVIEW_PENDING",
+    "production_approved": false
+  },
+  {
+    "id": "RULE:86d700a1e0ead71da2f48125",
+    "product_id": "SPL:4580b85b-437c-4c52-bf31-5976968ecd5c",
+    "statement_id": "SPLST:74b7294541bfe93ca4b84fc1",
+    "drug_id": "DDID:D00550",
+    "kind": "MEAL_INDEPENDENT",
+    "parameters": {
+      "does_not_clear_specific_food_interactions": true
+    },
+    "review_status": "SOURCE_PATTERN_CHECKED_CLINICIAN_REVIEW_PENDING",
+    "production_approved": false
+  },
+  {
+    "id": "RULE:bc5ee7aca5cb80bb13941f7e",
+    "product_id": "SPL:00896fff-081d-4553-be8c-1999a8a73dda",
+    "statement_id": "SPLST:d114dffc6513f58d5a2c5b47",
+    "drug_id": "DDID:D00572",
+    "kind": "IN_EVENING",
+    "parameters": {
+      "clock_time": null
+    },
+    "review_status": "SOURCE_PATTERN_CHECKED_CLINICIAN_REVIEW_PENDING",
+    "production_approved": false
+  },
+  {
+    "id": "RULE:32c7ca2fe1f5444f45c919b6",
+    "product_id": "SPL:02245025-218d-4297-aeb6-91fefa178291",
+    "statement_id": "SPLST:7ba5be58d483cf6958a00085",
+    "drug_id": "DDID:D00572",
+    "kind": "IN_EVENING",
+    "parameters": {
+      "clock_time": null
+    },
+    "review_status": "SOURCE_PATTERN_CHECKED_CLINICIAN_REVIEW_PENDING",
+    "production_approved": false
+  },
+  {
+    "id": "RULE:3c6d48285cbdcc9fc82301cf",
+    "product_id": "SPL:0376351b-f1a0-43e5-a0b4-533072c49f39",
+    "statement_id": "SPLST:c4ce02c4eb34f4608fe86d8e",
+    "drug_id": "DDID:D00572",
+    "kind": "IN_EVENING",
+    "parameters": {
+      "clock_time": null
+    },
+    "review_status": "SOURCE_PATTERN_CHECKED_CLINICIAN_REVIEW_PENDING",
+    "production_approved": false
+  },
+  {
+    "id": "RULE:0f4358e61c6800d8e0b99a41",
+    "product_id": "SPL:06703194-b41a-2bbe-e063-6394a90ac41f",
+    "statement_id": "SPLST:b62256d67434e7c9c54fa3e6",
+    "drug_id": "DDID:D00572",
+    "kind": "IN_EVENING",
+    "parameters": {
+      "clock_time": null
+    },
+    "review_status": "SOURCE_PATTERN_CHECKED_CLINICIAN_REVIEW_PENDING",
+    "production_approved": false
+  },
+  {
+    "id": "RULE:43e05740028f1d5f475fcd0e",
+    "product_id": "SPL:09fa512b-f6c1-437d-be46-a8ddd36743b4",
+    "statement_id": "SPLST:2e2f2eda7e49b131ff324293",
+    "drug_id": "DDID:D00572",
+    "kind": "IN_EVENING",
+    "parameters": {
+      "clock_time": null
+    },
+    "review_status": "SOURCE_PATTERN_CHECKED_CLINICIAN_REVIEW_PENDING",
+    "production_approved": false
+  },
+  {
+    "id": "RULE:2a0aa2a81e56c58e057605bb",
+    "product_id": "SPL:0a1fe17b-75d4-d361-e063-6394a90ae188",
+    "statement_id": "SPLST:8823a1a36516b37454aab37c",
+    "drug_id": "DDID:D00572",
+    "kind": "IN_EVENING",
+    "parameters": {
+      "clock_time": null
+    },
+    "review_status": "SOURCE_PATTERN_CHECKED_CLINICIAN_REVIEW_PENDING",
+    "production_approved": false
+  },
+  {
+    "id": "RULE:6801f400ccff98b52c583984",
+    "product_id": "SPL:0ccb324f-877d-4f32-a769-7cd1637b7fad",
+    "statement_id": "SPLST:d9ea339671557557faa8dc55",
+    "drug_id": "DDID:D00572",
+    "kind": "IN_EVENING",
+    "parameters": {
+      "clock_time": null
+    },
+    "review_status": "SOURCE_PATTERN_CHECKED_CLINICIAN_REVIEW_PENDING",
+    "production_approved": false
+  },
+  {
+    "id": "RULE:0571c02d0d54cb92e6caa2fd",
+    "product_id": "SPL:121b0e00-abb7-4e07-a7b2-311be89fabb7",
+    "statement_id": "SPLST:a3e5732598825eee7442bd57",
+    "drug_id": "DDID:D00572",
+    "kind": "IN_EVENING",
+    "parameters": {
+      "clock_time": null
+    },
+    "review_status": "SOURCE_PATTERN_CHECKED_CLINICIAN_REVIEW_PENDING",
+    "production_approved": false
+  },
+  {
+    "id": "RULE:1acbd4d86c248be83868aecf",
+    "product_id": "SPL:143bf1d6-11c5-4a1f-b106-844e0435ee13",
+    "statement_id": "SPLST:c5281ef7a323f720397bf514",
+    "drug_id": "DDID:D00572",
+    "kind": "IN_EVENING",
+    "parameters": {
+      "clock_time": null
+    },
+    "review_status": "SOURCE_PATTERN_CHECKED_CLINICIAN_REVIEW_PENDING",
+    "production_approved": false
+  },
+  {
+    "id": "RULE:5bd277ed8dd9a021a3734762",
+    "product_id": "SPL:14bd8444-1556-4636-9e56-28da21a852fc",
+    "statement_id": "SPLST:2e5060e67926d8c31990ffcc",
+    "drug_id": "DDID:D00572",
+    "kind": "IN_EVENING",
+    "parameters": {
+      "clock_time": null
+    },
+    "review_status": "SOURCE_PATTERN_CHECKED_CLINICIAN_REVIEW_PENDING",
+    "production_approved": false
+  }
+]

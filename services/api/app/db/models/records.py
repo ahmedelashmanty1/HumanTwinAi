@@ -1,0 +1,94 @@
+"""ERD-1 meals, daily records and medication groups, with the MVP history/idempotency extensions."""
+
+import uuid
+from datetime import date, datetime
+from decimal import Decimal
+
+from sqlalchemy import Boolean, Date, DateTime, ForeignKey, Numeric, String, Text, UniqueConstraint, func
+from sqlalchemy.orm import Mapped, mapped_column
+
+from app.db.base import Base, Timestamps, uuid_pk
+from app.db.models.enums import CONFIRMATION_STATUSES, MEAL_SOURCES, one_of
+
+
+class Meal(Timestamps, Base):
+    __tablename__ = "meal"
+    __table_args__ = (
+        one_of("source", MEAL_SOURCES),
+        one_of("confirmation_status", CONFIRMATION_STATUSES),
+        UniqueConstraint("user_id", "client_request_id", name="uq_meal_user_client_request"),
+    )
+
+    meal_id: Mapped[uuid_pk]
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("user.user_id", ondelete="CASCADE"), index=True)
+    meal_time: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    entry_time: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    source: Mapped[str] = mapped_column(String(20))
+    confirmation_status: Mapped[str] = mapped_column(String(20), default="draft")
+    # MVP extensions
+    photo_key: Mapped[str | None] = mapped_column(String(300))  # object-storage key; photo never in PostgreSQL
+    client_request_id: Mapped[str | None] = mapped_column(String(128))
+    replaced_by: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("meal.meal_id"))
+
+
+class FoodItem(Timestamps, Base):
+    __tablename__ = "food_item"
+    __table_args__ = (one_of("confirmation_status", CONFIRMATION_STATUSES),)
+
+    food_item_id: Mapped[uuid_pk]
+    meal_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("meal.meal_id", ondelete="CASCADE"), index=True)
+    food_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("food.food_id"))  # NULL until matched
+    quantity: Mapped[Decimal | None] = mapped_column(Numeric(10, 2))
+    unit: Mapped[str | None] = mapped_column(String(40))
+    estimated_grams: Mapped[Decimal | None] = mapped_column(Numeric(10, 2))
+    confirmed_grams: Mapped[Decimal | None] = mapped_column(Numeric(10, 2))
+    confidence_score: Mapped[Decimal | None] = mapped_column(Numeric(5, 4))
+    confirmation_status: Mapped[str] = mapped_column(String(20), default="predicted")
+
+
+class DailyRecord(Timestamps, Base):
+    __tablename__ = "daily_record"
+    __table_args__ = (one_of("confirmation_status", CONFIRMATION_STATUSES),)
+
+    record_id: Mapped[uuid_pk]
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("user.user_id", ondelete="CASCADE"), index=True)
+    record_type: Mapped[str] = mapped_column(String(40))  # activity, exercise, steps, sleep, weight, ...
+    value: Mapped[Decimal | None] = mapped_column(Numeric(14, 4))
+    unit: Mapped[str | None] = mapped_column(String(40))
+    event_time: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    entry_time: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    source: Mapped[str] = mapped_column(String(40), default="manual")
+    confirmation_status: Mapped[str] = mapped_column(String(20), default="confirmed")
+    is_estimated: Mapped[bool] = mapped_column(Boolean, default=False)
+    estimation_method: Mapped[str | None] = mapped_column(Text)
+    replaced_by: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("daily_record.record_id"))  # MVP ext.
+
+
+class Drug(Base):
+    __tablename__ = "drug"
+
+    # RxNorm id in the ERD; the MVP stores the KG drug id until RxNorm is loaded.
+    drug_id: Mapped[str] = mapped_column(String(80), primary_key=True)
+    standard_name: Mapped[str] = mapped_column(String(200))
+
+
+class Medication(Timestamps, Base):
+    __tablename__ = "medication"
+
+    medication_id: Mapped[uuid_pk]
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("user.user_id", ondelete="CASCADE"), index=True)
+    drug_id: Mapped[str | None] = mapped_column(ForeignKey("drug.drug_id"))  # NULL until matched
+    drug_name: Mapped[str] = mapped_column(String(200))
+    formulation: Mapped[str | None] = mapped_column(String(200))
+    strength: Mapped[str | None] = mapped_column(String(100))
+    schedule: Mapped[str | None] = mapped_column(Text)
+    food_instructions: Mapped[str | None] = mapped_column(Text)
+    start_date: Mapped[date | None] = mapped_column(Date)
+    end_date: Mapped[date | None] = mapped_column(Date)
+    matching_status: Mapped[str] = mapped_column(String(40), default="UNRESOLVED")
+    entry_time: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    source: Mapped[str] = mapped_column(String(40), default="manual")
+    # MVP extensions: exact product (KG rule R6) and history (FR17)
+    product_set_id: Mapped[str | None] = mapped_column(String(100))
+    product_title: Mapped[str | None] = mapped_column(Text)
+    replaced_by: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("medication.medication_id"))

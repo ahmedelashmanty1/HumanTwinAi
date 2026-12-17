@@ -1,0 +1,146 @@
+[
+  {
+    "food_id": "FOODON_00004327",
+    "aliases": [
+      "rice",
+      "أرز",
+      "ارز",
+      "رز"
+    ],
+    "mapping_scope": "generic food",
+    "source": "HumanTwin curation"
+  },
+  {
+    "food_id": "FOODON_00004320",
+    "aliases": [
+      "cooked rice",
+      "boiled rice",
+      "أرز مطبوخ"
+    ],
+    "mapping_scope": "cooked food",
+    "source": "HumanTwin curation"
+  },
+  {
+    "food_id": "FOODON_03411457",
+    "aliases": [
+      "chicken",
+      "grilled chicken",
+      "فراخ",
+      "دجاج"
+    ],
+    "mapping_scope": "broad food family; recipe not established",
+    "source": "HumanTwin curation"
+  },
+  {
+    "food_id": "FOODON_00003855",
+    "aliases": [
+      "tahini",
+      "tahina",
+      "طحينة",
+      "طحينه"
+    ],
+    "mapping_scope": "sesame paste ingredient; a mixed tahini sauce still needs its ingredients confirmed",
+    "source": "HumanTwin curation"
+  },
+  {
+    "food_id": "FOODON_03310306",
+    "aliases": [
+      "sesame",
+      "sesame seeds",
+      "سمسم"
+    ],
+    "mapping_scope": "source ingredient",
+    "source": "HumanTwin curation"
+  },
+  {
+    "food_id": "FOODON_03302116",
+    "aliases": [
+      "milk",
+      "cow milk",
+      "لبن",
+      "حليب"
+    ],
+    "mapping_scope": "cow milk only",
+    "source": "HumanTwin curation"
+  },
+  {
+    "food_id": "FOODON_00001275",
+    "aliases": [
+      "egg",
+      "eggs",
+      "بيض"
+    ],
+    "mapping_scope": "chicken egg",
+    "source": "HumanTwin curation"
+  },
+  {
+    "food_id": "FOODON_00001248",
+    "aliases": [
+      "fish",
+      "سمك"
+    ],
+    "mapping_scope": "fish source",
+    "source": "HumanTwin curation"
+  },
+  {
+    "food_id": "FOODON_00002239",
+    "aliases": [
+      "shrimp",
+      "prawn",
+      "جمبري"
+    ],
+    "mapping_scope": "crustacean source",
+    "source": "HumanTwin curation"
+  },
+  {
+    "food_id": "FOODON_00003523",
+    "aliases": [
+      "almond",
+      "almonds",
+      "لوز"
+    ],
+    "mapping_scope": "almond source",
+    "source": "HumanTwin curation"
+  },
+  {
+    "food_id": "FOODON_03301364",
+    "aliases": [
+      "walnut",
+      "walnuts",
+      "عين جمل"
+    ],
+    "mapping_scope": "walnut source",
+    "source": "HumanTwin curation"
+  },
+  {
+    "food_id": "FOODON_00003206",
+    "aliases": [
+      "peanut",
+      "peanuts",
+      "فول سوداني"
+    ],
+    "mapping_scope": "peanut source",
+    "source": "HumanTwin curation"
+  },
+  {
+    "food_id": "FOODON_00001141",
+    "aliases": [
+      "wheat",
+      "قمح"
+    ],
+    "mapping_scope": "wheat source",
+    "source": "HumanTwin curation"
+  },
+  {
+    "food_id": "FOODON_03301415",
+    "aliases": [
+      "soy",
+      "soybean",
+      "soybeans",
+      "soya",
+      "صويا"
+    ],
+    "mapping_scope": "soybean source",
+    "source": "HumanTwin curation"
+  }
+]

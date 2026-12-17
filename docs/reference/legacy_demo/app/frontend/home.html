@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/assets/icon-192.png">
+<title>HumanTwin AI · Demo</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#F2F7FB;background:radial-gradient(ellipse at 50% -10%,#1A4E7A 0%,#0B2340 65%);display:flex;flex-direction:column;align-items:center;padding:5vh 4vw}
+.logo{background:#fff;border-radius:22px;padding:14px 26px}
+.logo img{height:84px;display:block}
+h1{font-size:clamp(28px,4vw,46px);margin:26px 0 6px;text-align:center}
+.sub{color:#A9C0D6;font-size:clamp(15px,1.5vw,19px);text-align:center}
+.st{margin-top:14px;border-radius:99px;padding:6px 16px;font-weight:700;font-size:14px;background:#ffffff14}
+.st.ok{color:#1FC28F}.st.no{color:#FFB020}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px;width:min(1100px,100%);margin-top:34px}
+a.card{display:flex;flex-direction:column;gap:10px;text-decoration:none;color:inherit;background:#12335A;border:1px solid #24507F;border-top:8px solid var(--c);border-radius:22px;padding:26px;transition:transform .15s,box-shadow .15s}
+a.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px #0006}
+.n{font-size:13px;font-weight:800;letter-spacing:.08em;color:var(--c)}
+.card h2{font-size:26px}.card p{color:#C9D8E6;font-size:16px;line-height:1.45}
+.card img{width:150px;background:#fff;border-radius:12px;padding:8px;align-self:center;margin-top:6px}
+.card small{color:#A9C0D6;text-align:center;word-break:break-all}
+.foot{margin-top:auto;padding-top:30px;color:#A9C0D6;font-size:14px;text-align:center}
+.foot a{color:#A9C0D6}
+</style>
+</head>
+<body>
+<div class="logo"><img src="/assets/logo-lockup.png" alt="HumanTwin AI. Your life. Your health. Your twin."></div>
+<h1>Same plate. Different person.</h1>
+<p class="sub">One plate, three people, three different answers, checked by the knowledge graph and five safety checks.</p>
+<span class="st" id="st">Checking Qwen2.5-VL…</span>
+<div class="grid">
+ <a class="card" id="stage" style="--c:#1FC28F"><span class="n">1 · ON THE PROJECTOR</span><h2>Stage</h2><p>The big screen. Guests scan a seat, photograph the plate, and see the three results side by side.</p></a>
+ <a class="card" id="phone" style="--c:#4EA1FF"><span class="n">2 · ON A PHONE</span><h2>Phone app</h2><p>Scan to open the full HumanTwin app: scan a meal, lunch, assistant, profile.</p><img id="pq" alt="QR code for the phone app"><small id="pl"></small></a>
+ <a class="card" id="cards" style="--c:#FFB020"><span class="n">3 · BEFORE THE DEMO</span><h2>Print the cards</h2><p>Three cards: Nour, Karim and Hoda. Each has its own QR code.</p></a>
+</div>
+<p class="foot">Fictional people, synthetic data. A graduation-project demo, not medical advice. · <a href="/full">Full web demo</a></p>
+<script>
+const base=(new URLSearchParams(location.search).get('base')||location.origin).replace(/\/$/,'');
+const q='?base='+encodeURIComponent(base);
+document.getElementById('stage').href='/stage'+q;
+document.getElementById('cards').href='/cards'+q;
+document.getElementById('phone').href='/m';
+document.getElementById('pq').src='/api/stage/qr?u='+encodeURIComponent(base+'/m');
+document.getElementById('pl').textContent=base+'/m';
+fetch('/api/health').then(r=>r.json()).then(h=>{const v=h.vlm||{},e=document.getElementById('st');
+ if(v.state==='ready'){e.className='st ok';e.textContent='● '+(v.model||'Qwen2.5-VL')+' ready'}
+ else{e.className='st no';e.textContent='Qwen2.5-VL not connected: photos can still be entered by hand'}}).catch(()=>{});
+</script>
+</body>
+</html>

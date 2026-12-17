@@ -1,0 +1,49 @@
+"""HumanTwin AI API: FastAPI modular monolith (docs/plan/04_ARCHITECTURE_AND_REPO.md)."""
+
+import asyncio
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
+from app import __version__
+from app.common.errors import install_error_handlers
+from app.common.logging import configure_logging, install_request_middleware
+from app.core.config import get_settings
+from app.db.session import dispose_engine
+from app.health.router import router as health_router
+from app.jobs.router import router as jobs_router
+from app.kg.bridge import get_kg
+
+
+@asynccontextmanager
+async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+    await asyncio.to_thread(get_kg)  # open the graph once, read-only
+    yield
+    await dispose_engine()
+
+
+def create_app() -> FastAPI:
+    configure_logging()
+    app = FastAPI(
+        title="HumanTwin AI API",
+        version=__version__,
+        description="Versioned digital twin, safety-gated meal recommendations and body simulation.",
+        lifespan=lifespan,
+    )
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=get_settings().cors_origins,
+        allow_methods=["*"],
+        allow_headers=["*"],
+        expose_headers=["X-Request-ID"],
+    )
+    install_request_middleware(app)
+    install_error_handlers(app)
+    app.include_router(health_router)
+    app.include_router(jobs_router)
+    return app
+
+
+app = create_app()
