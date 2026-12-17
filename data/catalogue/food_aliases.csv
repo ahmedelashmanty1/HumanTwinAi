@@ -1,0 +1,92 @@
+alias,language,fdc_id,curator,source
+scrambled eggs,en,172187,HumanTwin team (legacy demo),legacy demo catalogue.py
+whole-wheat bread,en,172688,HumanTwin team (legacy demo),legacy demo catalogue.py
+feta cheese,en,173420,HumanTwin team (legacy demo),legacy demo catalogue.py
+hash brown,en,170036,HumanTwin team (legacy demo),legacy demo catalogue.py
+grilled chicken,en,171477,HumanTwin team (legacy demo),legacy demo catalogue.py (nearest record: roasted breast)
+white rice,en,169757,HumanTwin team (legacy demo),legacy demo catalogue.py
+cooked vegetables,en,170472,HumanTwin team (legacy demo),legacy demo catalogue.py
+green salad,en,169249,HumanTwin team (legacy demo),legacy demo catalogue.py (nearest record: green leaf lettuce)
+peanut dressing,en,172470,HumanTwin team (legacy demo),legacy demo catalogue.py (peanut butter base)
+lentils,en,172421,HumanTwin team (legacy demo),legacy demo catalogue.py
+رز,ar,169757,Claude Code (draft for team review),common Egyptian name
+أرز,ar,169757,Claude Code (draft for team review),common name
+ruz,arz,169757,Claude Code (draft for team review),transliteration
+عيش بلدي,ar,174916,Claude Code (draft for team review),nearest record: whole-wheat pita
+eish baladi,arz,174916,Claude Code (draft for team review),nearest record: whole-wheat pita
+عيش شامي,ar,174915,Claude Code (draft for team review),nearest record: white pita
+عيش,ar,174916,Claude Code (draft for team review),nearest record: whole-wheat pita
+عيش,ar,174915,Claude Code (draft for team review),nearest record: white pita
+فول,ar,173753,Claude Code (draft for team review),fava beans cooked
+فول مدمس,ar,173753,Claude Code (draft for team review),fava beans cooked
+ful medames,arz,173753,Claude Code (draft for team review),fava beans cooked
+foul,arz,173753,Claude Code (draft for team review),fava beans cooked
+طعمية,ar,172455,Claude Code (draft for team review),nearest record: falafel (FDC falafel is chickpea-based)
+tameya,arz,172455,Claude Code (draft for team review),nearest record: falafel (FDC falafel is chickpea-based)
+taameya,arz,172455,Claude Code (draft for team review),nearest record: falafel (FDC falafel is chickpea-based)
+فلافل,ar,172455,Claude Code (draft for team review),falafel
+ملوخية,ar,168420,Claude Code (draft for team review),jute leaves cooked
+molokhia,arz,168420,Claude Code (draft for team review),jute leaves cooked
+mulukhiyah,en,168420,Claude Code (draft for team review),jute leaves cooked
+عدس,ar,172421,Claude Code (draft for team review),lentils cooked
+ads,arz,172421,Claude Code (draft for team review),lentils cooked
+حمص,ar,173757,Claude Code (draft for team review),chickpeas cooked
+حمص,ar,172454,Claude Code (draft for team review),hummus (the dip)
+حمص بطحينة,ar,172454,Claude Code (draft for team review),hummus home prepared
+طحينة,ar,170189,Claude Code (draft for team review),tahini
+tahina,arz,170189,Claude Code (draft for team review),tahini
+جبنة بيضاء,ar,173420,Claude Code (draft for team review),nearest record: feta
+جبنة بيضا,arz,173420,Claude Code (draft for team review),nearest record: feta
+gebna beda,arz,173420,Claude Code (draft for team review),nearest record: feta
+white cheese,en,173420,Claude Code (draft for team review),nearest record: feta
+جبنة فيتا,ar,173420,Claude Code (draft for team review),feta
+بيض,ar,173424,Claude Code (draft for team review),hard-boiled egg
+بيض,ar,173423,Claude Code (draft for team review),fried egg
+بيض,ar,172187,Claude Code (draft for team review),scrambled egg
+بيض مسلوق,ar,173424,Claude Code (draft for team review),hard-boiled egg
+بيض مقلي,ar,173423,Claude Code (draft for team review),fried egg
+فراخ,ar,171477,Claude Code (draft for team review),chicken breast roasted
+دجاج,ar,171477,Claude Code (draft for team review),chicken breast roasted
+لحمة مفرومة,ar,174033,Claude Code (draft for team review),ground beef 85% lean cooked
+كفتة,ar,174033,Claude Code (draft for team review),nearest record: ground beef 85% lean cooked
+كبدة,ar,168627,Claude Code (draft for team review),beef liver pan-fried
+kebda,arz,168627,Claude Code (draft for team review),beef liver pan-fried
+بامية,ar,169261,Claude Code (draft for team review),okra cooked
+bamya,arz,169261,Claude Code (draft for team review),okra cooked
+باذنجان,ar,169229,Claude Code (draft for team review),eggplant cooked
+بتنجان,arz,169229,Claude Code (draft for team review),eggplant cooked
+كوسة,ar,169292,Claude Code (draft for team review),zucchini cooked
+kousa,arz,169292,Claude Code (draft for team review),zucchini cooked
+طماطم,ar,170457,Claude Code (draft for team review),tomato raw
+قوطة,arz,170457,Claude Code (draft for team review),tomato raw
+خيار,ar,168409,Claude Code (draft for team review),cucumber with peel raw
+بصل,ar,170000,Claude Code (draft for team review),onion raw
+ثوم,ar,169230,Claude Code (draft for team review),garlic raw
+بقدونس,ar,170416,Claude Code (draft for team review),parsley fresh
+مكرونة,ar,169737,Claude Code (draft for team review),pasta cooked
+makarona,arz,169737,Claude Code (draft for team review),pasta cooked
+لبن,arz,171265,Claude Code (draft for team review),whole milk (Egyptian usage)
+حليب,ar,171265,Claude Code (draft for team review),whole milk
+زبادي,ar,171284,Claude Code (draft for team review),plain yogurt whole milk
+zabadi,arz,171284,Claude Code (draft for team review),plain yogurt whole milk
+عسل,ar,169640,Claude Code (draft for team review),honey
+سكر,ar,169655,Claude Code (draft for team review),granulated sugar
+موز,ar,173944,Claude Code (draft for team review),banana
+تفاح,ar,171688,Claude Code (draft for team review),apple with skin
+برتقال,ar,169097,Claude Code (draft for team review),orange
+تونة,ar,171986,Claude Code (draft for team review),tuna canned in water
+جمبري,ar,175180,Claude Code (draft for team review),shrimp cooked
+سمك بلطي,ar,175177,Claude Code (draft for team review),tilapia cooked
+بلطي,arz,175177,Claude Code (draft for team review),tilapia cooked
+سمن بلدي,ar,171314,Claude Code (draft for team review),ghee
+سمنة,arz,171314,Claude Code (draft for team review),ghee
+زيت زيتون,ar,171413,Claude Code (draft for team review),olive oil
+زيت عباد الشمس,ar,171025,Claude Code (draft for team review),sunflower oil
+شوفان,ar,173904,Claude Code (draft for team review),oats dry
+لوز,ar,170567,Claude Code (draft for team review),almonds
+زبدة فول سوداني,ar,172470,Claude Code (draft for team review),peanut butter
+كمون,ar,170923,Claude Code (draft for team review),cumin seed
+ليمون,ar,167747,Claude Code (draft for team review),lemon juice raw
+خل,ar,172237,Claude Code (draft for team review),distilled vinegar
+جزر,ar,170393,Claude Code (draft for team review),carrot raw
+بطاطس,ar,170093,Claude Code (draft for team review),baked potato with skin

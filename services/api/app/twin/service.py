@@ -30,8 +30,9 @@ from app.db.models import (
     User,
 )
 from app.db.models.enums import PREFERENCE_TYPES
+from app.nutrition.intake import recent_intake
 
-SNAPSHOT_SCHEMA = 1
+SNAPSHOT_SCHEMA = 2  # 2: adds "intake" (INC-02)
 
 
 def _s(value: Any) -> Any:
@@ -148,6 +149,7 @@ async def build_snapshot(db: AsyncSession, user_id: uuid.UUID) -> dict[str, Any]
             ),
             key=lambda x: (str(x["name"]).casefold(), str(x["product_set_id"])),
         ),
+        "intake": await recent_intake(db, user_id),
     }
 
 
@@ -174,13 +176,19 @@ async def latest_state(db: AsyncSession, twin_id: uuid.UUID) -> TwinState | None
     return state
 
 
-async def record_change(db: AsyncSession, user_id: uuid.UUID, reason: str, sources: list[Source]) -> TwinState | None:
-    """Create the next twin version if the user's records changed what the twin holds; else return None."""
+async def record_change(
+    db: AsyncSession, user_id: uuid.UUID, reason: str, sources: list[Source], *, force: bool = False
+) -> TwinState | None:
+    """Create the next twin version if the user's records changed what the twin holds; else return None.
+
+    `force` is for confirmed records that are a change by themselves even when the summary looks the same (a meal
+    edited on a day older than the intake window). Replays never reach here: run_once returns the stored response.
+    """
     twin = await get_twin(db, user_id, lock=True)
     await db.flush()  # make the records added in this transaction visible to the snapshot queries
     snapshot = await build_snapshot(db, user_id)
     previous = await latest_state(db, twin.twin_id)
-    if previous is not None and previous.snapshot == snapshot:
+    if previous is not None and previous.snapshot == snapshot and not force:
         return None
     state = TwinState(
         state_id=uuid.uuid4(),
@@ -246,7 +254,9 @@ def diff(old: dict[str, Any] | None, new: dict[str, Any]) -> list[dict[str, Any]
                 out.append(_change(section, "changed", LABELS[field], before.get(field), after.get(field)))
     for section in ("allergies", "conditions"):
         before, after = old.get(section, {}), new.get(section, {})
-        if before.get("declared") != after.get("declared"):
+        # a section not yet in the twin counts as "unknown", so a first version made by a meal lists no
+        # "unknown -> unknown" allergy or condition change
+        if before.get("declared", "unknown") != after.get("declared", "unknown"):
             out.append(_change(section, "changed", "Declared", before.get("declared"), after.get("declared")))
         if section == "allergies":
             out += _keyed(section, before.get("items", []), after.get("items", []), ("allergen",), "allergen")
@@ -262,4 +272,26 @@ def diff(old: dict[str, Any] | None, new: dict[str, Any]) -> list[dict[str, Any]
     out += _keyed("goals", old.get("goals", []), new.get("goals", []), ("goal_type", "effective_date"), "goal_type")
     out += _keyed("labs", old.get("labs", []), new.get("labs", []), ("test_name", "test_date"), "test_name")
     out += _keyed("medications", old.get("medications", []), new.get("medications", []), ("name", "start_date"), "name")
+    out += _intake_diff(old.get("intake", {}), new.get("intake", {}))
+    return out
+
+
+def _intake_diff(old: dict[str, Any], new: dict[str, Any]) -> list[dict[str, Any]]:
+    def brief(day: dict[str, Any] | None) -> dict[str, Any] | None:
+        if day is None:
+            return None
+        return {"meals": day["meals"], "energy_kcal": day["nutrients"].get("energy_kcal"), "complete": day["complete"]}
+
+    before, after = old.get("days", {}), new.get("days", {})
+    out = []
+    for d in sorted(set(before) | set(after), reverse=True):
+        b, a = before.get(d), after.get(d)
+        if b == a:
+            continue
+        if b is None and a is not None and d < min(before, default=d):
+            continue  # an older day re-entering the window is not a change
+        if a is None and b is not None and d < min(after, default=d):
+            continue  # a day leaving the window is not a change
+        kind = "added" if b is None else "removed" if a is None else "changed"
+        out.append(_change("intake", kind, d, brief(b), brief(a)))
     return out

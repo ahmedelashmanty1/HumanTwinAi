@@ -1,0 +1,35 @@
+{
+  "source": "USDA FoodData Central",
+  "licence": "CC0 1.0 (public domain)",
+  "releases": {
+    "foundation": {
+      "file": "FoodData_Central_foundation_food_csv_2026-10-29.zip",
+      "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_csv_2026-10-29.zip",
+      "bytes": 4209875,
+      "sha256": "c3158a5d1b758f56ef20ec76d93603d2bf872e739d51f5f3079e3ef46181351a",
+      "downloaded": "2026-12-17"
+    },
+    "sr_legacy": {
+      "file": "FoodData_Central_sr_legacy_food_csv_2018-04.zip",
+      "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip",
+      "bytes": 6074592,
+      "sha256": "b80817294b8850530aaedf2e515c02593b1824f763a0ff356e5c2081643e6fd0",
+      "downloaded": "2026-12-17"
+    }
+  },
+  "last_load": {
+    "at": "2026-12-17T16:59:23+00:00",
+    "counts": {
+      "FoodData_Central_foundation_food_csv_2026-10-29": {
+        "foods": 498,
+        "nutrients": 7388,
+        "portions": 187
+      },
+      "FoodData_Central_sr_legacy_food_csv_2018-04": {
+        "foods": 7793,
+        "nutrients": 187420,
+        "portions": 14449
+      }
+    }
+  }
+}

@@ -55,3 +55,30 @@ def register(client: TestClient, name: str = "Test User") -> dict[str, Any]:
 
 def key() -> dict[str, str]:
     return {"Idempotency-Key": uuid.uuid4().hex}
+
+
+def load_reference_data() -> Any:
+    """Load the committed FDC subset and the catalogue into the test database (idempotent upserts).
+
+    Runs on its own engine and event loop, so it does not interfere with the app's engine inside TestClient.
+    Returns the catalogue load report.
+    """
+    import asyncio
+
+    from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
+
+    from app.catalogue.loader import load_all
+    from app.core.config import get_settings
+    from app.kg.bridge import get_kg
+    from app.nutrition.fdc_load import load_subset
+
+    async def run() -> Any:
+        engine = create_async_engine(get_settings().database_url)
+        try:
+            async with async_sessionmaker(engine)() as db, db.begin():
+                await load_subset(db)
+                return await load_all(db, get_kg())
+        finally:
+            await engine.dispose()
+
+    return asyncio.run(run())

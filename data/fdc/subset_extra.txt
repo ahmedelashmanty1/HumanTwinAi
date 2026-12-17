@@ -1,0 +1,5 @@
+# FDC ids the tests and examples use in addition to the catalogue and the aliases (kept in data/fdc/subset for CI).
+# 748278: Foundation "Oil, canola" has no energy value in FDC: the test for "unknown stays unknown".
+748278
+# 2346406: Foundation "Cucumber, with peel, raw": a Foundation food with portions.
+2346406

@@ -98,6 +98,67 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/catalogue": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Catalogue
+         * @description Every catalogue meal with its ingredients (FDC record and KG entity), curator, source and nutrients.
+         */
+        get: operations["list_catalogue_api_v1_catalogue_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/foods/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Search Foods
+         * @description Find FoodData Central foods by name, curated alias (Arabic/Egyptian) or FDC id. Nothing is chosen for you:
+         *     with no match the answer says "not found" instead of guessing.
+         */
+        get: operations["search_foods_api_v1_foods_search_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/foods/{food_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Food
+         * @description One food: FDC values per 100 g (unknown ones listed), household portions and the FDC source link.
+         */
+        get: operations["get_food_api_v1_foods__food_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/health": {
         parameters: {
             query?: never;
@@ -153,6 +214,80 @@ export interface paths {
         put?: never;
         post?: never;
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/meals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Meals
+         * @description Current meals between two local dates (default: the last 7 days), newest first.
+         */
+        get: operations["list_meals_api_v1_meals_get"];
+        put?: never;
+        /**
+         * Add Meal
+         * @description Confirm a meal entered by hand. The twin gets a new version. A retry with the same key creates nothing.
+         */
+        post: operations["add_meal_api_v1_meals_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/meals/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Preview Meal
+         * @description Nutrients for foods and grams before confirming. Saves nothing and changes no twin version.
+         */
+        post: operations["preview_meal_api_v1_meals_preview_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/meals/{meal_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Meal
+         * @description One meal record with its history: the records it replaced and the one that replaced it.
+         */
+        get: operations["get_meal_api_v1_meals__meal_id__get"];
+        /**
+         * Correct Meal
+         * @description Correct a meal (foods, grams, time). A new record replaces the old one, which is kept; totals are
+         *     recalculated once and the twin gets a new version. A retry with the same key changes nothing.
+         */
+        put: operations["correct_meal_api_v1_meals__meal_id__put"];
+        post?: never;
+        /**
+         * Delete Meal
+         * @description Delete a meal. The record is kept (marked deleted) and the twin gets a new version. Deleting again changes
+         *     nothing.
+         */
+        delete: operations["delete_meal_api_v1_meals__meal_id__delete"];
         options?: never;
         head?: never;
         patch?: never;
@@ -220,6 +355,26 @@ export interface paths {
          *     and points to the new one; the twin gets a new version.
          */
         put: operations["correct_medication_api_v1_medications__medication_id__put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/nutrition/days": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Nutrition Days
+         * @description Totals per day (the phone's local date) and for the whole period. Incomplete totals are marked.
+         */
+        get: operations["nutrition_days_api_v1_nutrition_days_get"];
+        put?: never;
         post?: never;
         delete?: never;
         options?: never;
@@ -451,6 +606,56 @@ export interface components {
              */
             match_status: "MATCHED" | "UNSUPPORTED";
         };
+        /** CatalogueItemOut */
+        CatalogueItemOut: {
+            /** Contains */
+            contains: string[];
+            /** Fdc Id */
+            fdc_id: string;
+            /** Food Name */
+            food_name: string;
+            /** Grams */
+            grams: number;
+            /** Ingredient */
+            ingredient: string;
+            /** Kg Id */
+            kg_id: string | null;
+            /** Kg Name */
+            kg_name: string | null;
+        };
+        /** CatalogueMealOut */
+        CatalogueMealOut: {
+            /**
+             * Catalogue Meal Id
+             * Format: uuid
+             */
+            catalogue_meal_id: string;
+            /** Cost Level */
+            cost_level: string | null;
+            /** Cuisine */
+            cuisine: string | null;
+            /** Curator */
+            curator: string | null;
+            /** Fixture */
+            fixture: boolean;
+            /** Items */
+            items: components["schemas"]["CatalogueItemOut"][];
+            /** Meal Types */
+            meal_types: string[];
+            /** Name */
+            name: string;
+            /** Name Ar */
+            name_ar: string | null;
+            /** Reviewed */
+            reviewed: boolean;
+            /** Slug */
+            slug: string | null;
+            /** Source */
+            source: string | null;
+            /** Tags */
+            tags: string[];
+            totals: components["schemas"]["TotalsOut"];
+        };
         /** ChangeOut */
         ChangeOut: {
             /** After */
@@ -476,6 +681,17 @@ export interface components {
             condition_id: string;
             /** Name */
             name: string;
+        };
+        /** DayOut */
+        DayOut: {
+            /**
+             * Date
+             * Format: date
+             */
+            date: string;
+            /** Meals */
+            meals: number;
+            totals: components["schemas"]["TotalsOut"];
         };
         /**
          * DeclaredList
@@ -507,6 +723,71 @@ export interface components {
             message: string;
             /** Request Id */
             request_id?: string | null;
+        };
+        /** FoodHit */
+        FoodHit: {
+            /** Category */
+            category: string | null;
+            /** Data Type */
+            data_type: string | null;
+            /** Energy Kcal Per 100G */
+            energy_kcal_per_100g: number | null;
+            /** Fdc Id */
+            fdc_id: string;
+            /**
+             * Food Id
+             * Format: uuid
+             */
+            food_id: string;
+            /**
+             * Match
+             * @enum {string}
+             */
+            match: "fdc_id" | "alias" | "name" | "similar";
+            /** Matched Alias */
+            matched_alias: string | null;
+            /** Name */
+            name: string;
+        };
+        /** FoodOut */
+        FoodOut: {
+            /** Aliases */
+            aliases: string[];
+            /** Category */
+            category: string | null;
+            /** Data Type */
+            data_type: string | null;
+            /** Fdc Id */
+            fdc_id: string;
+            /**
+             * Food Id
+             * Format: uuid
+             */
+            food_id: string;
+            /** Name */
+            name: string;
+            /** Per 100G */
+            per_100g: components["schemas"]["Per100gOut"][];
+            /** Portions */
+            portions: components["schemas"]["PortionOut"][];
+            /** Release */
+            release: string | null;
+            /** Source Url */
+            source_url: string;
+            /**
+             * Unknown
+             * @description Main nutrients FDC does not report for this food (unknown, not zero)
+             */
+            unknown: string[];
+        };
+        /** FoodSearchOut */
+        FoodSearchOut: {
+            /** Message */
+            message: string | null;
+            /** Query */
+            query: string;
+            /** Results */
+            results: components["schemas"]["FoodHit"][];
         };
         /** GoalIn */
         GoalIn: {
@@ -723,6 +1004,189 @@ export interface components {
              */
             route: "oral" | "unknown" | "ophthalmic" | "otic" | "topical" | "injection";
         };
+        /** MealDeletedOut */
+        MealDeletedOut: {
+            /**
+             * Meal Id
+             * Format: uuid
+             */
+            meal_id: string;
+            /** Twin Version */
+            twin_version: number | null;
+        };
+        /** MealDetailOut */
+        MealDetailOut: {
+            /**
+             * Entry Time
+             * Format: date-time
+             */
+            entry_time: string;
+            /**
+             * History
+             * @description This meal's records, newest first (corrections keep history)
+             */
+            history: components["schemas"]["MealVersionOut"][];
+            /** Items */
+            items: components["schemas"]["MealItemOut"][];
+            /** Local Date */
+            local_date: string | null;
+            /**
+             * Meal Id
+             * Format: uuid
+             */
+            meal_id: string;
+            /**
+             * Meal Time
+             * Format: date-time
+             */
+            meal_time: string;
+            /** Meal Type */
+            meal_type: ("breakfast" | "lunch" | "dinner" | "snack") | null;
+            /** Replaced By */
+            replaced_by: string | null;
+            /** Source */
+            source: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "current" | "replaced" | "deleted";
+            totals: components["schemas"]["TotalsOut"];
+        };
+        /** MealIn */
+        MealIn: {
+            /** Items */
+            items: components["schemas"]["MealItemIn"][];
+            /**
+             * Meal Time
+             * Format: date-time
+             * @description When it was eaten, with the time-zone offset of the phone
+             */
+            meal_time: string;
+            /** Meal Type */
+            meal_type?: ("breakfast" | "lunch" | "dinner" | "snack") | null;
+        };
+        /** MealItemIn */
+        MealItemIn: {
+            /**
+             * Food Id
+             * Format: uuid
+             */
+            food_id: string;
+            /**
+             * Grams
+             * @description Grams eaten
+             */
+            grams?: number | string | null;
+            /**
+             * Portion Id
+             * @description An FDC household portion of this food
+             */
+            portion_id?: string | null;
+            /**
+             * Quantity
+             * @description How many of the portion
+             */
+            quantity?: number | string | null;
+        };
+        /** MealItemOut */
+        MealItemOut: {
+            /** Fdc Id */
+            fdc_id: string;
+            /**
+             * Food Id
+             * Format: uuid
+             */
+            food_id: string;
+            /** Food Item Id */
+            food_item_id: string | null;
+            /** Grams */
+            grams: number;
+            /** Name */
+            name: string;
+            nutrients: components["schemas"]["TotalsOut"];
+            /** Quantity */
+            quantity: number | null;
+            /** Source Url */
+            source_url: string;
+            /**
+             * Unit
+             * @description 'g' or the household portion used
+             */
+            unit: string | null;
+        };
+        /** MealItemsIn */
+        MealItemsIn: {
+            /** Items */
+            items: components["schemas"]["MealItemIn"][];
+        };
+        /** MealOut */
+        MealOut: {
+            /**
+             * Entry Time
+             * Format: date-time
+             */
+            entry_time: string;
+            /** Items */
+            items: components["schemas"]["MealItemOut"][];
+            /** Local Date */
+            local_date: string | null;
+            /**
+             * Meal Id
+             * Format: uuid
+             */
+            meal_id: string;
+            /**
+             * Meal Time
+             * Format: date-time
+             */
+            meal_time: string;
+            /** Meal Type */
+            meal_type: ("breakfast" | "lunch" | "dinner" | "snack") | null;
+            /** Replaced By */
+            replaced_by: string | null;
+            /** Source */
+            source: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "current" | "replaced" | "deleted";
+            totals: components["schemas"]["TotalsOut"];
+        };
+        /** MealSavedOut */
+        MealSavedOut: {
+            meal: components["schemas"]["MealOut"];
+            /**
+             * Twin Version
+             * @description New twin version, or null when nothing changed
+             */
+            twin_version: number | null;
+        };
+        /** MealVersionOut */
+        MealVersionOut: {
+            /** Energy Complete */
+            energy_complete: boolean;
+            /** Energy Kcal */
+            energy_kcal: number | null;
+            /**
+             * Entry Time
+             * Format: date-time
+             */
+            entry_time: string;
+            /** Foods */
+            foods: string[];
+            /**
+             * Meal Id
+             * Format: uuid
+             */
+            meal_id: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "current" | "replaced" | "deleted";
+        };
         /** MedicationIn */
         MedicationIn: {
             /** End Date */
@@ -818,6 +1282,73 @@ export interface components {
             /** Twin Version */
             twin_version: number | null;
         };
+        /** NutrientOut */
+        NutrientOut: {
+            /**
+             * Complete
+             * @description False when at least one food has no value for this nutrient
+             */
+            complete: boolean;
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
+            /**
+             * Missing From
+             * @description Foods without a value for this nutrient (unknown, not zero)
+             */
+            missing_from: string[];
+            /** Unit */
+            unit: string;
+            /**
+             * Value
+             * @description Sum of the known part; null when no food has a value (unknown)
+             */
+            value: number | null;
+        };
+        /** Per100gOut */
+        Per100gOut: {
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
+            /** Unit */
+            unit: string;
+            /** Value */
+            value: number | null;
+        };
+        /** PeriodOut */
+        PeriodOut: {
+            /**
+             * Days
+             * @description Days that have meals, newest first
+             */
+            days: components["schemas"]["DayOut"][];
+            /**
+             * End
+             * Format: date
+             */
+            end: string;
+            /**
+             * Start
+             * Format: date
+             */
+            start: string;
+            /** @description All meals in the period */
+            totals: components["schemas"]["TotalsOut"];
+        };
+        /** PortionOut */
+        PortionOut: {
+            /** Gram Weight */
+            gram_weight: number;
+            /** Label */
+            label: string;
+            /**
+             * Portion Id
+             * Format: uuid
+             */
+            portion_id: string;
+        };
         /** PreferenceOut */
         PreferenceOut: {
             /** Is Mandatory */
@@ -852,6 +1383,12 @@ export interface components {
             dislike?: string[] | null;
             /** Like */
             like?: string[] | null;
+        };
+        /** PreviewOut */
+        PreviewOut: {
+            /** Items */
+            items: components["schemas"]["MealItemOut"][];
+            totals: components["schemas"]["TotalsOut"];
         };
         /** ProductOption */
         ProductOption: {
@@ -1033,6 +1570,16 @@ export interface components {
              */
             token_type: "bearer";
             user: components["schemas"]["UserOut"];
+        };
+        /** TotalsOut */
+        TotalsOut: {
+            /**
+             * Complete
+             * @description False if any nutrient is incomplete: show the totals as 'at least'
+             */
+            complete: boolean;
+            /** Nutrients */
+            nutrients: components["schemas"]["NutrientOut"][];
         };
         /** TwinOut */
         TwinOut: {
@@ -1417,6 +1964,134 @@ export interface operations {
             };
         };
     };
+    list_catalogue_api_v1_catalogue_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CatalogueMealOut"][];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    search_foods_api_v1_foods_search_get: {
+        parameters: {
+            query: {
+                q: string;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FoodSearchOut"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_food_api_v1_foods__food_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                food_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FoodOut"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     health_api_v1_health_get: {
         parameters: {
             query?: never;
@@ -1540,6 +2215,421 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_meals_api_v1_meals_get: {
+        parameters: {
+            query?: {
+                start?: string | null;
+                end?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MealOut"][];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    add_meal_api_v1_meals_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Idempotency-Key"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MealIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MealSavedOut"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    preview_meal_api_v1_meals_preview_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MealItemsIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PreviewOut"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    get_meal_api_v1_meals__meal_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                meal_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MealDetailOut"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    correct_meal_api_v1_meals__meal_id__put: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Idempotency-Key"?: string | null;
+            };
+            path: {
+                meal_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MealIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MealSavedOut"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    delete_meal_api_v1_meals__meal_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                meal_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MealDeletedOut"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
                 };
             };
         };
@@ -1922,6 +3012,74 @@ export interface operations {
             };
             /** @description Service Unavailable */
             503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    nutrition_days_api_v1_nutrition_days_get: {
+        parameters: {
+            query?: {
+                start?: string | null;
+                end?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PeriodOut"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };

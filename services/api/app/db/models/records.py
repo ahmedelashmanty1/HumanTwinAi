@@ -4,11 +4,18 @@ import uuid
 from datetime import date, datetime
 from decimal import Decimal
 
-from sqlalchemy import Boolean, Date, DateTime, ForeignKey, Numeric, String, Text, UniqueConstraint, func
+from sqlalchemy import Boolean, Date, DateTime, ForeignKey, Integer, Numeric, String, Text, UniqueConstraint, func
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db.base import Base, Timestamps, uuid_pk
-from app.db.models.enums import CONFIRMATION_STATUSES, MEAL_SOURCES, MEDICATION_MATCH, MEDICATION_ROUTES, one_of
+from app.db.models.enums import (
+    CONFIRMATION_STATUSES,
+    MEAL_SOURCES,
+    MEAL_TYPES,
+    MEDICATION_MATCH,
+    MEDICATION_ROUTES,
+    one_of,
+)
 
 
 class Meal(Timestamps, Base):
@@ -16,6 +23,7 @@ class Meal(Timestamps, Base):
     __table_args__ = (
         one_of("source", MEAL_SOURCES),
         one_of("confirmation_status", CONFIRMATION_STATUSES),
+        one_of("meal_type", MEAL_TYPES),
         UniqueConstraint("user_id", "client_request_id", name="uq_meal_user_client_request"),
     )
 
@@ -29,6 +37,10 @@ class Meal(Timestamps, Base):
     photo_key: Mapped[str | None] = mapped_column(String(300))  # object-storage key; photo never in PostgreSQL
     client_request_id: Mapped[str | None] = mapped_column(String(128))
     replaced_by: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("meal.meal_id"))
+    # INC-02
+    meal_type: Mapped[str | None] = mapped_column(String(20))
+    local_date: Mapped[date | None] = mapped_column(Date, index=True)  # the day in the user's own time zone
+    deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))  # deletion keeps the record
 
 
 class FoodItem(Timestamps, Base):
@@ -44,6 +56,7 @@ class FoodItem(Timestamps, Base):
     confirmed_grams: Mapped[Decimal | None] = mapped_column(Numeric(10, 2))
     confidence_score: Mapped[Decimal | None] = mapped_column(Numeric(5, 4))
     confirmation_status: Mapped[str] = mapped_column(String(20), default="predicted")
+    seq: Mapped[int] = mapped_column(Integer, default=0, server_default="0")  # INC-02: order within the meal
 
 
 class DailyRecord(Timestamps, Base):

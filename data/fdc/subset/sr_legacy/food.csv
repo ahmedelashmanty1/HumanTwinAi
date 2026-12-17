@@ -1,0 +1,60 @@
+fdc_id,data_type,description,food_category_id,publication_date
+167747,sr_legacy_food,"Lemon juice, raw",9,2019-04-01
+168409,sr_legacy_food,"Cucumber, with peel, raw",11,2019-04-01
+168420,sr_legacy_food,"Jute, potherb, cooked, boiled, drained, without salt",11,2019-04-01
+168627,sr_legacy_food,"Beef, variety meats and by-products, liver, cooked, pan-fried",13,2019-04-01
+169074,sr_legacy_food,"Tomato sauce, canned, no salt added",11,2019-04-01
+169097,sr_legacy_food,"Oranges, raw, all commercial varieties",9,2019-04-01
+169229,sr_legacy_food,"Eggplant, cooked, boiled, drained, without salt",11,2019-04-01
+169230,sr_legacy_food,"Garlic, raw",11,2019-04-01
+169249,sr_legacy_food,"Lettuce, green leaf, raw",11,2019-04-01
+169261,sr_legacy_food,"Okra, cooked, boiled, drained, without salt",11,2019-04-01
+169292,sr_legacy_food,"Squash, summer, zucchini, includes skin, cooked, boiled, drained, without salt",11,2019-04-01
+169640,sr_legacy_food,Honey,19,2019-04-01
+169655,sr_legacy_food,"Sugars, granulated",19,2019-04-01
+169737,sr_legacy_food,"Pasta, cooked, enriched, without added salt",20,2019-04-01
+169757,sr_legacy_food,"Rice, white, long-grain, regular, unenriched, cooked without salt",20,2019-04-01
+170000,sr_legacy_food,"Onions, raw",11,2019-04-01
+170036,sr_legacy_food,"Potatoes, hash brown, home-prepared",11,2019-04-01
+170093,sr_legacy_food,"Potatoes, baked, flesh and skin, without salt",11,2019-04-01
+170108,sr_legacy_food,"Peppers, sweet, red, raw",11,2019-04-01
+170189,sr_legacy_food,"Seeds, sesame butter, tahini, from roasted and toasted kernels (most common type)",12,2019-04-01
+170393,sr_legacy_food,"Carrots, raw",11,2019-04-01
+170416,sr_legacy_food,"Parsley, fresh",11,2019-04-01
+170427,sr_legacy_food,"Peppers, sweet, green, raw",11,2019-04-01
+170457,sr_legacy_food,"Tomatoes, red, ripe, raw, year round average",11,2019-04-01
+170472,sr_legacy_food,"Vegetables, mixed, frozen, cooked, boiled, drained, without salt",11,2019-04-01
+170567,sr_legacy_food,"Nuts, almonds",12,2019-04-01
+170923,sr_legacy_food,"Spices, cumin seed",2,2019-04-01
+171025,sr_legacy_food,"Oil, sunflower, linoleic, (approx. 65%)",4,2019-04-01
+171204,sr_legacy_food,"Beef, chuck for stew, separable lean and fat, select, cooked, braised",13,2019-04-01
+171247,sr_legacy_food,"Cheese, parmesan, grated",1,2019-04-01
+171265,sr_legacy_food,"Milk, whole, 3.25% milkfat, with added vitamin D",1,2019-04-01
+171284,sr_legacy_food,"Yogurt, plain, whole milk",1,2019-04-01
+171314,sr_legacy_food,"Butter, Clarified butter (ghee)",1,2019-04-01
+171413,sr_legacy_food,"Oil, olive, salad or cooking",4,2019-04-01
+171477,sr_legacy_food,"Chicken, broilers or fryers, breast, meat only, cooked, roasted",5,2019-04-01
+171688,sr_legacy_food,"Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)",9,2019-04-01
+171986,sr_legacy_food,"Fish, tuna, light, canned in water, without salt, drained solids",15,2019-04-01
+172185,sr_legacy_food,"Egg, whole, cooked, omelet",1,2019-04-01
+172187,sr_legacy_food,"Egg, whole, cooked, scrambled",1,2019-04-01
+172237,sr_legacy_food,"Vinegar, distilled",2,2019-04-01
+172421,sr_legacy_food,"Lentils, mature seeds, cooked, boiled, without salt",16,2019-04-01
+172454,sr_legacy_food,"Hummus, home prepared",16,2019-04-01
+172455,sr_legacy_food,"Falafel, home-prepared",16,2019-04-01
+172470,sr_legacy_food,"Peanut butter, smooth style, without salt",16,2019-04-01
+172688,sr_legacy_food,"Bread, whole-wheat, commercially prepared",18,2019-04-01
+173420,sr_legacy_food,"Cheese, feta",1,2019-04-01
+173423,sr_legacy_food,"Egg, whole, cooked, fried",1,2019-04-01
+173424,sr_legacy_food,"Egg, whole, cooked, hard-boiled",1,2019-04-01
+173430,sr_legacy_food,"Butter, without salt",1,2019-04-01
+173753,sr_legacy_food,"Broadbeans (fava beans), mature seeds, cooked, boiled, without salt",16,2019-04-01
+173757,sr_legacy_food,"Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt",16,2019-04-01
+173904,sr_legacy_food,"Cereals, oats, regular and quick, not fortified, dry",8,2019-04-01
+173944,sr_legacy_food,"Bananas, raw",9,2019-04-01
+174033,sr_legacy_food,"Beef, ground, 85% lean meat / 15% fat, patty, cooked, pan-broiled",13,2019-04-01
+174915,sr_legacy_food,"Bread, pita, white, enriched",18,2019-04-01
+174916,sr_legacy_food,"Bread, pita, whole-wheat",18,2019-04-01
+175168,sr_legacy_food,"Fish, salmon, Atlantic, farmed, cooked, dry heat",15,2019-04-01
+175177,sr_legacy_food,"Fish, tilapia, cooked, dry heat",15,2019-04-01
+175180,sr_legacy_food,"Crustaceans, shrimp, cooked",15,2019-04-01

@@ -1,5 +1,13 @@
 /** Data hooks for the profile, medications and twin. Every change refreshes the profile and the twin. */
-import { newIdempotencyKey, type GoalIn, type LabIn, type MedicationIn, type ProfileIn } from '@humantwin/api-client';
+import {
+  newIdempotencyKey,
+  type GoalIn,
+  type LabIn,
+  type MealIn,
+  type MealItemIn,
+  type MedicationIn,
+  type ProfileIn,
+} from '@humantwin/api-client';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 
@@ -12,6 +20,13 @@ export const keys = {
   medications: ['medications'] as const,
   medication: (id: string) => ['medications', id] as const,
   allergens: ['allergens'] as const,
+  meals: ['meals'] as const,
+  mealList: (start: string, end: string) => ['meals', 'list', start, end] as const,
+  meal: (id: string) => ['meals', 'one', id] as const,
+  days: (start: string, end: string) => ['nutrition', start, end] as const,
+  nutrition: ['nutrition'] as const,
+  food: (id: string) => ['foods', id] as const,
+  preview: (items: MealItemIn[]) => ['preview', JSON.stringify(items)] as const,
 };
 
 export function useProfile() {
@@ -60,7 +75,93 @@ function useRefreshAfterChange() {
       qc.invalidateQueries({ queryKey: keys.profile }),
       qc.invalidateQueries({ queryKey: keys.twin }),
       qc.invalidateQueries({ queryKey: keys.medications }),
+      qc.invalidateQueries({ queryKey: keys.meals }),
+      qc.invalidateQueries({ queryKey: keys.nutrition }),
     ]);
+}
+
+// ---- Foods and meals (INC-02) ----
+
+/** Food search; runs for two or more characters. Results are kept a few minutes (reference data). */
+export function useFoodSearch(q: string) {
+  return useQuery({
+    queryKey: ['foods', 'search', q] as const,
+    enabled: q.length >= 2,
+    staleTime: 5 * 60 * 1000,
+    queryFn: async () => unwrap(await api.GET('/api/v1/foods/search', { params: { query: { q, limit: 15 } } })),
+  });
+}
+
+export function useFood(id: string | undefined) {
+  return useQuery({
+    queryKey: keys.food(id ?? ''),
+    enabled: !!id,
+    staleTime: Infinity, // reference data
+    queryFn: async () => unwrap(await api.GET('/api/v1/foods/{food_id}', { params: { path: { food_id: id! } } })),
+  });
+}
+
+/** Live nutrient preview of the foods being entered (saves nothing). */
+export function usePreview(items: MealItemIn[], enabled: boolean) {
+  return useQuery({
+    queryKey: keys.preview(items),
+    enabled: enabled && items.length > 0,
+    placeholderData: (previous) => previous,
+    queryFn: async () => unwrap(await api.POST('/api/v1/meals/preview', { body: { items } })),
+  });
+}
+
+export function useMeals(start: string, end: string) {
+  return useQuery({
+    queryKey: keys.mealList(start, end),
+    queryFn: async () => unwrap(await api.GET('/api/v1/meals', { params: { query: { start, end } } })),
+  });
+}
+
+export function useMeal(id: string) {
+  return useQuery({
+    queryKey: keys.meal(id),
+    queryFn: async () => unwrap(await api.GET('/api/v1/meals/{meal_id}', { params: { path: { meal_id: id } } })),
+  });
+}
+
+export function useNutritionDays(start: string, end: string) {
+  return useQuery({
+    queryKey: keys.days(start, end),
+    queryFn: async () => unwrap(await api.GET('/api/v1/nutrition/days', { params: { query: { start, end } } })),
+  });
+}
+
+export function useAddMeal() {
+  const refresh = useRefreshAfterChange();
+  return useMutation({
+    mutationFn: async ({ body, key }: { body: MealIn; key: string }) =>
+      unwrap(await api.POST('/api/v1/meals', { body, params: { header: { 'Idempotency-Key': key } } })),
+    onSuccess: refresh,
+  });
+}
+
+export function useCorrectMeal() {
+  const refresh = useRefreshAfterChange();
+  return useMutation({
+    mutationFn: async ({ id, body, key }: { id: string; body: MealIn; key: string }) =>
+      unwrap(
+        await api.PUT('/api/v1/meals/{meal_id}', {
+          body,
+          params: { path: { meal_id: id }, header: { 'Idempotency-Key': key } },
+        }),
+      ),
+    onSuccess: refresh,
+  });
+}
+
+export function useDeleteMeal() {
+  const refresh = useRefreshAfterChange();
+  return useMutation({
+    mutationFn: async (id: string) =>
+      unwrap(await api.DELETE('/api/v1/meals/{meal_id}', { params: { path: { meal_id: id } } })),
+    onSuccess: refresh,
+  });
 }
 
 /**

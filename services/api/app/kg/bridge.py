@@ -88,6 +88,10 @@ class KnowledgeGraph:
         """Full KG pipeline: graph query -> facts -> rule decisions -> RAG evidence pack (with Cypher trace)."""
         return dict(self.run(self.pipeline.run, payload, question))
 
+    def resolve_food(self, name: str) -> dict[str, Any]:
+        """Exact KG resolution of a food name or id: RESOLVED, AMBIGUOUS_ENTITY or UNKNOWN_ENTITY (never a guess)."""
+        return dict(self.run(self.graph.resolve, name, "food"))
+
     def timing(self, medication: dict[str, Any]) -> dict[str, Any]:
         """KG medication lookup: drug, exact product options, selected label source text (R6-R8, R11, R12)."""
         return dict(self.run(self.graph.timing, medication))

@@ -3,10 +3,12 @@ import { Pressable } from 'react-native';
 
 import { ApiStatusCard } from '@/components/ApiStatusCard';
 import { Button, Pill } from '@/components/form';
-import { Card, ComingSoon, Screen, Txt } from '@/components/ui';
+import { TotalsSummary } from '@/components/meal';
+import { Card, Screen, Txt } from '@/components/ui';
 import { useHealth } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
-import { useProfile } from '@/lib/queries';
+import { localDate } from '@/lib/meals';
+import { useNutritionDays, useProfile } from '@/lib/queries';
 import { colors, minTouch } from '@/theme/tokens';
 
 function TwinCard() {
@@ -49,6 +51,29 @@ function TwinCard() {
   );
 }
 
+function TodayTotals() {
+  const router = useRouter();
+  const today = localDate(new Date());
+  const days = useNutritionDays(today, today);
+  const day = days.data?.days[0];
+  return (
+    <Card testID="today-totals">
+      <Txt variant="heading">Eaten today</Txt>
+      {days.isLoading ? <Txt variant="bodySmall">Loading…</Txt> : null}
+      {days.data && !day ? <Txt variant="bodySmall">No meals entered today.</Txt> : null}
+      {day ? (
+        <>
+          <Txt variant="caption">
+            {day.meals} {day.meals === 1 ? 'meal' : 'meals'}
+          </Txt>
+          <TotalsSummary totals={day.totals} testID="today" />
+        </>
+      ) : null}
+      <Button title="Add a meal" kind="secondary" onPress={() => router.push('/meals/add')} />
+    </Card>
+  );
+}
+
 export default function TodayScreen() {
   const health = useHealth();
   const { user } = useAuth();
@@ -57,7 +82,7 @@ export default function TodayScreen() {
       title={user ? `Hello, ${user.name.split(' ')[0]}` : 'Today'}
       subtitle="Your twin, today's totals and your next meal.">
       <TwinCard />
-      <ComingSoon what="Today's meals and totals" increment="Increment 2" />
+      <TodayTotals />
       <ApiStatusCard
         health={health.data}
         isLoading={health.isLoading}

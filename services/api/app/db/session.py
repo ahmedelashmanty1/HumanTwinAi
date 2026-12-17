@@ -23,6 +23,13 @@ async def get_session() -> AsyncIterator[AsyncSession]:
         yield session
 
 
+def session_factory() -> async_sessionmaker[AsyncSession]:
+    """For scripts and loaders that run outside a request."""
+    get_engine()
+    assert _sessionmaker is not None
+    return _sessionmaker
+
+
 async def dispose_engine() -> None:
     global _engine, _sessionmaker
     if _engine is not None:

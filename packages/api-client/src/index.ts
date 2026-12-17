@@ -33,6 +33,23 @@ export type Twin = S['TwinOut'];
 export type TwinVersion = S['VersionOut'];
 export type TwinVersionDetail = S['VersionDetailOut'];
 export type TwinChange = S['ChangeOut'];
+export type Nutrient = S['NutrientOut'];
+export type Totals = S['TotalsOut'];
+export type FoodHit = S['FoodHit'];
+export type FoodSearch = S['FoodSearchOut'];
+export type Food = S['FoodOut'];
+export type Portion = S['PortionOut'];
+export type MealItemIn = S['MealItemIn'];
+export type MealIn = S['MealIn'];
+export type MealItem = S['MealItemOut'];
+export type Meal = S['MealOut'];
+export type MealDetail = S['MealDetailOut'];
+export type MealVersion = S['MealVersionOut'];
+export type MealSaved = S['MealSavedOut'];
+export type MealPreview = S['PreviewOut'];
+export type NutritionDay = S['DayOut'];
+export type NutritionPeriod = S['PeriodOut'];
+export type CatalogueMeal = S['CatalogueMealOut'];
 
 export function createApiClient(baseUrl: string, fetchImpl?: typeof fetch) {
   return createClient<paths>({ baseUrl, ...(fetchImpl ? { fetch: fetchImpl } : {}) });

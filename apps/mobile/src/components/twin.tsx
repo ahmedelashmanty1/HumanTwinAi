@@ -16,6 +16,7 @@ const SECTION: Record<string, string> = {
   goals: 'Goals',
   labs: 'Lab results',
   medications: 'Medicines',
+  intake: 'Meals',
 };
 
 const SOURCE: Record<string, { label: string; href: (id: string) => Href }> = {
@@ -28,6 +29,7 @@ const SOURCE: Record<string, { label: string; href: (id: string) => Href }> = {
   goal: { label: 'Goal', href: () => '/profile/goals' },
   lab_result: { label: 'Lab result', href: () => '/profile/labs' },
   medication: { label: 'Medicine', href: (id) => ({ pathname: '/medications/[id]', params: { id } }) },
+  meal: { label: 'Meal', href: (id) => ({ pathname: '/meals/[id]', params: { id } }) },
 };
 
 function show(value: unknown): string {
@@ -39,7 +41,23 @@ function show(value: unknown): string {
   return String(value);
 }
 
+/** One day of intake in the twin: "3 meals, 1,450 kcal" (energy "at least" when some foods had no value). */
+function intakeDay(v: unknown): string {
+  const d = (v ?? {}) as { meals?: number; energy_kcal?: string | null; complete?: boolean };
+  const meals = `${d.meals ?? 0} ${d.meals === 1 ? 'meal' : 'meals'}`;
+  if (d.energy_kcal === null || d.energy_kcal === undefined) return `${meals}, energy unknown`;
+  const kcal = `${Math.round(Number(d.energy_kcal)).toLocaleString('en-US')} kcal`;
+  return `${meals}, ${d.complete ? '' : 'at least '}${kcal}`;
+}
+
 export function describeChange(c: TwinChange): string {
+  if (c.section === 'intake') {
+    const day = new Date(`${c.label}T12:00:00`).toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
+    if (c.change === 'removed') return `${day}: no meals`;
+    return c.change === 'added'
+      ? `${day}: ${intakeDay(c.after)}`
+      : `${day}: ${intakeDay(c.before)} → ${intakeDay(c.after)}`;
+  }
   const label = c.section === 'goals' ? goalLabel(c.label) : c.label;
   if (c.change === 'added') return `+ ${label}`;
   if (c.change === 'removed') return `− ${label}`;
@@ -55,7 +73,7 @@ export function VersionCard({ version, current }: { version: TwinVersion; curren
   for (const s of version.sources) {
     const src = SOURCE[s.record_type];
     if (src)
-      links.set(s.record_type === 'medication' ? `med:${s.record_id}` : src.label, {
+      links.set(['medication', 'meal'].includes(s.record_type) ? `${s.record_type}:${s.record_id}` : src.label, {
         label: src.label,
         href: src.href(s.record_id),
       });

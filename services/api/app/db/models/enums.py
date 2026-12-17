@@ -49,3 +49,10 @@ MEDICATION_MATCH = (
 def one_of(column: str, values: tuple[str, ...], name: str | None = None) -> CheckConstraint:
     quoted = ", ".join(f"'{v}'" for v in values)
     return CheckConstraint(f"{column} IN ({quoted})", name=name or f"{column}_allowed")
+
+
+# INC-02
+FOOD_DATA_TYPES = ("foundation_food", "sr_legacy_food")  # FDC data types we load
+MEAL_TYPES = ("breakfast", "lunch", "dinner", "snack")
+ALIAS_LANGUAGES = ("en", "ar", "arz")  # English, Arabic, Egyptian Arabic (Latin or Arabic script)
+COST_LEVELS = ("low", "medium", "high")
