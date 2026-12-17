@@ -2,9 +2,8 @@
 
 - **Date:** 2026-12-17
 - **Author:** Claude Code session for Rawan
-- **Branch / remote:** local `main` in `~/Projects/humantwin`, tag `inc-01-done` (local). **Not pushed yet**: waiting
-  for Rawan's review. CI will run on the first push.
-- **Status:** Done locally. Every criterion met on this machine; the "CI green" part is confirmed only after the push.
+- **Branch / remote:** `main` of https://github.com/gradproject183-svg/HumanTwinAi, commit `336ed8d`, tag `inc-01-done`
+- **Status:** Done. Every criterion met; CI green on GitHub (run 50103943222: backend 87 passed, app 23 passed).
 
 ## 1. Summary
 People can create an account, sign in and out, and set up their twin in a five-step onboarding: about you, allergies,
@@ -21,7 +20,7 @@ confirmed, and the label's timing text is shown only as quoted source text with 
 | "metformin" without a product is UNRESOLVED (needs product); with a product it is confirmed and label timing text is shown with its DailyMed source | Met | `test_metformin_without_product_is_unresolved`, `test_metformin_with_product_is_confirmed_with_label_source`, `test_choose_product_later_keeps_history`, `test_medication_edge_cases` (wrong product 422, non-oral route NOT_APPLICABLE, unknown name UNRESOLVED); walkthrough: product list, "Exact product confirmed", quoted label text, "Source: DailyMed label (8/21/2024)" |
 | Each confirmed change creates exactly one new twin version; replaying the same request creates none (FR17) | Met | `test_one_save_one_version_and_replay_makes_none`, `test_goal_idempotency_revision_and_end`, `test_concurrent_saves_get_distinct_versions` (parallel saves get versions 1..n, no gaps or duplicates); walkthrough: saving unchanged allergies says "Nothing changed, so no new twin version" |
 | The app shows twin history with what changed and links to the records | Met | `twin/history.tsx`; app test `screens.test.tsx` (`describeChange`, version card links); walkthrough: versions 3/2/1 with "+ metformin → Medicine", "+ Lose weight → Goal", "Weight (kg): unknown → 61.5" |
-| Tests for all endpoints (happy, validation, auth, ownership, idempotency) and app screens; CI green | Met locally, CI pending push | Backend 87 passed (26 new); app 23 passed (15 new); ruff, ruff format, mypy strict, tsc, ESLint, Prettier all clean |
+| Tests for all endpoints (happy, validation, auth, ownership, idempotency) and app screens; CI green | Met | GitHub Actions run 50103943222 green. Backend 87 passed (26 new); app 23 passed (15 new); ruff, ruff format, mypy strict, tsc, ESLint, Prettier all clean |
 
 ## 3. What was built
 **Backend endpoints (all under `/api/v1`; every one except register, login, refresh, health and allergens needs a bearer token)**
@@ -125,10 +124,9 @@ None.
 ## 9. Known issues and limitations
 | Issue | Impact | Suggested fix | Severity |
 |---|---|---|---|
-| CI has not run on this increment | Unknown until push | Push, then check the Actions run | Medium |
 | Web preview keeps tokens in memory, so a page reload signs you out | Browser preview only; the phone keeps the session | Fine for development; the web portal (INC-07) will use its own cookies | Low |
 | Starlette warns that `TestClient` with `httpx` is deprecated | Warning only | Revisit when FastAPI ships the replacement | Low |
-| No password reset or email verification | Not in INC-01 scope | Team decision whether the MVP needs it | Low |
+| No password reset or email verification | A user who forgets the password cannot get back in | Emailed 6-digit code (local mail catcher in development, a real email service at deployment); Rawan wants it, timing to be decided | Medium |
 | Free-text conditions are stored as typed, not coded | Clinical-limit checks (INC-04) cannot use them yet | Map to a code list in INC-04 | Medium |
 
 ## 10. Metrics
