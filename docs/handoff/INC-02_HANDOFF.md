@@ -2,9 +2,9 @@
 
 - **Date:** 2026-12-17
 - **Author:** Claude Code session for Rawan
-- **Branch / remote:** `main`, committed and tagged `inc-02-done` **locally only**. Not pushed yet: Rawan reviews first
-  and decides when to push (the plan allows this increment on `main`).
-- **Status:** Done locally. Every criterion met on this machine; GitHub CI has not run yet (it runs on push).
+- **Branch / remote:** `main` of https://github.com/gradproject183-svg/HumanTwinAi, commit `7de9b53`, tag `inc-02-done`
+  (pushed after Rawan's review)
+- **Status:** Done. Every criterion met; CI green on GitHub (run 50111142829: backend 113 passed, app 34 passed).
 
 > **Reminder: from Increment 3 onward we never push to `main`.** Work goes to the `RAWAN` fork and reaches `main`
 > through a pull request the team merges (`docs/plan/09_GIT_WORKFLOW.md`).
@@ -25,7 +25,7 @@ FDC record and one knowledge-graph entity; the loader rejects anything that does
 | Editing a portion changes totals once and keeps the previous version; a retried save creates no duplicate | Met | `test_edit_changes_totals_once_and_keeps_previous_version` (490.5 → 555.5 kcal, day total counted once, old version kept as "replaced", retried PUT returns the same result with no new twin version, a second correction of the old one is 409); `test_confirmed_meal_makes_one_twin_version_and_retry_makes_none`; `test_delete_keeps_the_record`; walkthrough: correction 170 g → 250 g, history shows both versions, twin v1 → v2 |
 | Catalogue loader rejects a meal with an unresolved ingredient and lists why; ≥ 30 meals load cleanly | Met | `test_catalogue_rejects_unresolved_ingredients_and_says_why` (unknown FDC id, unknown KG name, ambiguous "onion" with its candidate ids, bad meal type); `test_catalogue_loads_cleanly` (39 loaded, 0 rejected, 91 aliases); `test_catalogue_file_is_valid_and_large_enough` |
 | Unknown food names are never guessed (search shows "not found, add by FDC search or ask the team") | Met | `test_food_search` ("qwertyuiop", "dragon fruit pie" → no results and "Not found. Try another name or the FDC id, or ask the team to add this food."); names that only look similar are labelled "similar name" with their own message; app test "says not found" |
-| CI green; tests for calculator (hypothesis), endpoints and screens | Met locally (CI runs on push) | Backend 113 passed (26 new: 18 API, 8 unit including 3 hypothesis properties: unknown never zero, totals add up in any order, grams scale linearly). App 34 passed (11 new). ruff, ruff format, mypy strict, tsc, ESLint, Prettier: all clean. CI needs no change: the tests load the committed FDC subset and the catalogue themselves |
+| CI green; tests for calculator (hypothesis), endpoints and screens | Met | GitHub Actions run 50111142829 green. Backend 113 passed (26 new: 18 API, 8 unit including 3 hypothesis properties: unknown never zero, totals add up in any order, grams scale linearly). App 34 passed (11 new). ruff, ruff format, mypy strict, tsc, ESLint, Prettier: all clean. CI needs no change: the tests load the committed FDC subset and the catalogue themselves |
 
 ## 3. What was built
 **Backend endpoints (all under `/api/v1`, all need sign-in)**
