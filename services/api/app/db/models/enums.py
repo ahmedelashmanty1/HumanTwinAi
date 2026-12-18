@@ -56,3 +56,6 @@ FOOD_DATA_TYPES = ("foundation_food", "sr_legacy_food")  # FDC data types we loa
 MEAL_TYPES = ("breakfast", "lunch", "dinner", "snack")
 ALIAS_LANGUAGES = ("en", "ar", "arz")  # English, Arabic, Egyptian Arabic (Latin or Arabic script)
 COST_LEVELS = ("low", "medium", "high")
+
+# INC-03
+ANALYSIS_STATUSES = ("queued", "running", "done", "unresolved")  # a failure always ends UNRESOLVED, never a result

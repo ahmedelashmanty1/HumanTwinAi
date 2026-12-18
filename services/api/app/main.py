@@ -17,6 +17,7 @@ from app.db.session import dispose_engine
 from app.health.router import router as health_router
 from app.jobs.router import router as jobs_router
 from app.kg.bridge import get_kg
+from app.meals.photo import router as photo_router
 from app.meals.router import router as meals_router
 from app.nutrition.router import router as foods_router
 from app.profile.router import router as profile_router
@@ -54,6 +55,7 @@ def create_app() -> FastAPI:
     app.include_router(medications_router)
     app.include_router(foods_router)
     app.include_router(meals_router)
+    app.include_router(photo_router)
     app.include_router(catalogue_router)
     app.include_router(twin_router)
     app.include_router(jobs_router)

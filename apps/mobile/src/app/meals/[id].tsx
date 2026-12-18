@@ -4,6 +4,7 @@ import { View } from 'react-native';
 
 import { Button, FormError, Notice, SavedNote } from '@/components/form';
 import { MealForm, NutrientTable, SourceLink, StatusPill, TotalsSummary } from '@/components/meal';
+import { PhotoPreview } from '@/components/photo';
 import { Card, Page, Txt } from '@/components/ui';
 import { draftFromMeal, mealClock, mealTypeLabel, describeNutrient } from '@/lib/meals';
 import { useCorrectMeal, useDeleteMeal, useIdempotencyKey, useMeal } from '@/lib/queries';
@@ -50,12 +51,14 @@ export default function MealScreen() {
   return (
     <Page>
       <SavedNote version={version} />
+      <PhotoPreview uri={m.photo_url} />
       <Card testID="meal-detail">
         <Txt variant="title">
           {mealTypeLabel(m.meal_type)} · {mealClock(m)}
         </Txt>
         <Txt variant="caption">{m.local_date}</Txt>
         <StatusPill status={m.status} />
+        {m.source === 'photo' ? <Txt variant="caption">From a photo; foods and grams confirmed by you.</Txt> : null}
         <TotalsSummary totals={m.totals} testID="meal-totals" />
       </Card>
       <Card>

@@ -5,6 +5,7 @@ import {
   type LabIn,
   type MealIn,
   type MealItemIn,
+  type PhotoConfirmIn,
   type MedicationIn,
   type ProfileIn,
 } from '@humantwin/api-client';
@@ -27,6 +28,8 @@ export const keys = {
   nutrition: ['nutrition'] as const,
   food: (id: string) => ['foods', id] as const,
   preview: (items: MealItemIn[]) => ['preview', JSON.stringify(items)] as const,
+  photo: (id: string) => ['photo', id] as const,
+  analyzer: ['photo', 'analyzer'] as const,
 };
 
 export function useProfile() {
@@ -240,6 +243,57 @@ export function useCorrectMedication() {
   return useMutation({
     mutationFn: async ({ id, body }: { id: string; body: MedicationIn }) =>
       unwrap(await api.PUT('/api/v1/medications/{medication_id}', { body, params: { path: { medication_id: id } } })),
+    onSuccess: refresh,
+  });
+}
+
+// ---- Meals by photo (INC-03) ----
+
+export function useAnalyzerInfo() {
+  return useQuery({
+    queryKey: keys.analyzer,
+    staleTime: 60_000,
+    queryFn: async () => unwrap(await api.GET('/api/v1/photo-meals/analyzer')),
+  });
+}
+
+export async function createPhotoDraft(key: string) {
+  return unwrap(await api.POST('/api/v1/photo-meals', { params: { header: { 'Idempotency-Key': key } } }));
+}
+
+export async function analyzePhoto(draftId: string, key: string) {
+  return unwrap(
+    await api.POST('/api/v1/photo-meals/{draft_id}/analyze', {
+      params: { path: { draft_id: draftId }, header: { 'Idempotency-Key': key } },
+    }),
+  );
+}
+
+export async function abandonPhotoDraft(draftId: string) {
+  return unwrap(await api.DELETE('/api/v1/photo-meals/{draft_id}', { params: { path: { draft_id: draftId } } }));
+}
+
+/** The draft; polls every 1.5 s while the model is working (the server ends it within its 30 s budget). */
+export function usePhotoDraft(draftId: string | null) {
+  return useQuery({
+    queryKey: keys.photo(draftId ?? ''),
+    enabled: !!draftId,
+    queryFn: async () =>
+      unwrap(await api.GET('/api/v1/photo-meals/{draft_id}', { params: { path: { draft_id: draftId! } } })),
+    refetchInterval: (q) => (q.state.data?.status === 'analysing' ? 1500 : false),
+  });
+}
+
+export function useConfirmPhotoMeal() {
+  const refresh = useRefreshAfterChange();
+  return useMutation({
+    mutationFn: async ({ id, body, key }: { id: string; body: PhotoConfirmIn; key: string }) =>
+      unwrap(
+        await api.POST('/api/v1/photo-meals/{draft_id}/confirm', {
+          body,
+          params: { path: { draft_id: id }, header: { 'Idempotency-Key': key } },
+        }),
+      ),
     onSuccess: refresh,
   });
 }

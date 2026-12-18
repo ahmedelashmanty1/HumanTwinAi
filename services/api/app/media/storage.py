@@ -54,6 +54,18 @@ class StorageService:
     def put_bytes(self, key: str, data: bytes, content_type: str = "image/jpeg") -> None:
         self._client().put_object(Bucket=self.s.s3_bucket, Key=key, Body=data, ContentType=content_type)
 
+    def size(self, key: str) -> int | None:
+        """The object's size in bytes, or None if it has not been uploaded."""
+        try:
+            head = self._client().head_object(Bucket=self.s.s3_bucket, Key=key)
+        except ClientError:
+            return None
+        return int(head.get("ContentLength", 0))
+
+    def get_bytes(self, key: str) -> bytes:
+        data: bytes = self._client().get_object(Bucket=self.s.s3_bucket, Key=key)["Body"].read()
+        return data
+
     def delete(self, key: str) -> None:
         self._client().delete_object(Bucket=self.s.s3_bucket, Key=key)
 

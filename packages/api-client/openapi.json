@@ -1,6 +1,30 @@
 {
   "components": {
     "schemas": {
+      "AllergenFlag": {
+        "properties": {
+          "allergen": {
+            "title": "Allergen",
+            "type": "string"
+          },
+          "allergen_id": {
+            "title": "Allergen Id",
+            "type": "string"
+          },
+          "via": {
+            "description": "The predicted food or its source ingredient that maps to the allergen",
+            "title": "Via",
+            "type": "string"
+          }
+        },
+        "required": [
+          "allergen_id",
+          "allergen",
+          "via"
+        ],
+        "title": "AllergenFlag",
+        "type": "object"
+      },
       "AllergenGroupOut": {
         "properties": {
           "aliases": {
@@ -26,6 +50,31 @@
           "aliases"
         ],
         "title": "AllergenGroupOut",
+        "type": "object"
+      },
+      "AllergyNote": {
+        "properties": {
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "please_confirm",
+              "no_predicted_match",
+              "allergies_unknown",
+              "no_allergies",
+              "kg_unavailable"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "message"
+        ],
+        "title": "AllergyNote",
         "type": "object"
       },
       "AllergyOut": {
@@ -85,6 +134,315 @@
           "checkable"
         ],
         "title": "AllergyOut",
+        "type": "object"
+      },
+      "AnalysisOut": {
+        "properties": {
+          "allergy": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AllergyNote"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "analysis_id": {
+            "format": "uuid",
+            "title": "Analysis Id",
+            "type": "string"
+          },
+          "analyzer": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Analyzer"
+          },
+          "candidates": {
+            "items": {
+              "$ref": "#/components/schemas/CandidateOut"
+            },
+            "title": "Candidates",
+            "type": "array"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "finished_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finished At"
+          },
+          "latency_ms": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latency Ms"
+          },
+          "message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Message"
+          },
+          "model_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Id"
+          },
+          "model_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Version"
+          },
+          "prompt_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prompt Version"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "status": {
+            "enum": [
+              "queued",
+              "running",
+              "done",
+              "unresolved"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "uncertainty_note": {
+            "default": "The model names what it can see, in its own words. It gives no confidence score, cannot see hidden ingredients, oil or sauces, and cannot weigh food: any grams are rough estimates. Check each food and its amount.",
+            "title": "Uncertainty Note",
+            "type": "string"
+          }
+        },
+        "required": [
+          "analysis_id",
+          "status",
+          "reason",
+          "message",
+          "analyzer",
+          "model_id",
+          "model_version",
+          "prompt_version",
+          "latency_ms",
+          "created_at",
+          "finished_at",
+          "candidates",
+          "allergy"
+        ],
+        "title": "AnalysisOut",
+        "type": "object"
+      },
+      "AnalyzerInfo": {
+        "properties": {
+          "analyzer": {
+            "title": "Analyzer",
+            "type": "string"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "model_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Id"
+          },
+          "ready": {
+            "title": "Ready",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "analyzer",
+          "model_id",
+          "ready",
+          "message"
+        ],
+        "title": "AnalyzerInfo",
+        "type": "object"
+      },
+      "CandidateDecision": {
+        "properties": {
+          "decision": {
+            "enum": [
+              "accepted",
+              "rejected"
+            ],
+            "title": "Decision",
+            "type": "string"
+          },
+          "index": {
+            "minimum": 0.0,
+            "title": "Index",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "index",
+          "decision"
+        ],
+        "title": "CandidateDecision",
+        "type": "object"
+      },
+      "CandidateOut": {
+        "properties": {
+          "allergy_flags": {
+            "description": "Possible matches with the user's allergies: ask to confirm",
+            "items": {
+              "$ref": "#/components/schemas/AllergenFlag"
+            },
+            "title": "Allergy Flags",
+            "type": "array"
+          },
+          "contains": {
+            "description": "Source ingredients the catalogue declares for the selected food",
+            "items": {
+              "type": "string"
+            },
+            "title": "Contains",
+            "type": "array"
+          },
+          "estimate_grams": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The model's rough estimate, or null. Never a measurement",
+            "title": "Estimate Grams"
+          },
+          "food": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FoodOption"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Pre-selected FDC record (alias or name match only), or null"
+          },
+          "index": {
+            "title": "Index",
+            "type": "integer"
+          },
+          "kg": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/KgEntity"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "match": {
+            "enum": [
+              "fdc_id",
+              "alias",
+              "name",
+              "similar",
+              "none"
+            ],
+            "title": "Match",
+            "type": "string"
+          },
+          "options": {
+            "items": {
+              "$ref": "#/components/schemas/FoodOption"
+            },
+            "title": "Options",
+            "type": "array"
+          },
+          "predicted_name": {
+            "description": "The model's words. A prediction until the user confirms it",
+            "title": "Predicted Name",
+            "type": "string"
+          },
+          "status": {
+            "const": "predicted",
+            "default": "predicted",
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "index",
+          "predicted_name",
+          "estimate_grams",
+          "food",
+          "match",
+          "options",
+          "kg",
+          "contains",
+          "allergy_flags"
+        ],
+        "title": "CandidateOut",
         "type": "object"
       },
       "CatalogueItemOut": {
@@ -517,6 +875,53 @@
         "title": "FoodHit",
         "type": "object"
       },
+      "FoodOption": {
+        "properties": {
+          "energy_kcal_per_100g": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Energy Kcal Per 100G"
+          },
+          "fdc_id": {
+            "title": "Fdc Id",
+            "type": "string"
+          },
+          "food_id": {
+            "format": "uuid",
+            "title": "Food Id",
+            "type": "string"
+          },
+          "match": {
+            "enum": [
+              "fdc_id",
+              "alias",
+              "name",
+              "similar"
+            ],
+            "title": "Match",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "food_id",
+          "fdc_id",
+          "name",
+          "match",
+          "energy_kcal_per_100g"
+        ],
+        "title": "FoodOption",
+        "type": "object"
+      },
       "FoodOut": {
         "properties": {
           "aliases": {
@@ -937,6 +1342,50 @@
         "title": "JobOut",
         "type": "object"
       },
+      "KgEntity": {
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Id"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status"
+          }
+        },
+        "required": [
+          "status",
+          "id",
+          "name"
+        ],
+        "title": "KgEntity",
+        "type": "object"
+      },
       "LabIn": {
         "properties": {
           "test_date": {
@@ -1302,6 +1751,18 @@
             ],
             "title": "Meal Type"
           },
+          "photo_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Short-lived signed link to the meal photo (photo meals only)",
+            "title": "Photo Url"
+          },
           "replaced_by": {
             "anyOf": [
               {
@@ -1596,6 +2057,18 @@
               }
             ],
             "title": "Meal Type"
+          },
+          "photo_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Short-lived signed link to the meal photo (photo meals only)",
+            "title": "Photo Url"
           },
           "replaced_by": {
             "anyOf": [
@@ -2163,6 +2636,229 @@
           "totals"
         ],
         "title": "PeriodOut",
+        "type": "object"
+      },
+      "PhotoConfirmIn": {
+        "properties": {
+          "allergy_confirmed": {
+            "default": false,
+            "description": "The user has seen the allergy prompt for these foods and confirms them anyway",
+            "title": "Allergy Confirmed",
+            "type": "boolean"
+          },
+          "decisions": {
+            "items": {
+              "$ref": "#/components/schemas/CandidateDecision"
+            },
+            "title": "Decisions",
+            "type": "array"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/PhotoItemIn"
+            },
+            "maxItems": 30,
+            "minItems": 1,
+            "title": "Items",
+            "type": "array"
+          },
+          "meal_time": {
+            "description": "When it was eaten, with the time-zone offset of the phone",
+            "format": "date-time",
+            "title": "Meal Time",
+            "type": "string"
+          },
+          "meal_type": {
+            "anyOf": [
+              {
+                "enum": [
+                  "breakfast",
+                  "lunch",
+                  "dinner",
+                  "snack"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Meal Type"
+          }
+        },
+        "required": [
+          "items",
+          "meal_time"
+        ],
+        "title": "PhotoConfirmIn",
+        "type": "object"
+      },
+      "PhotoDraftOut": {
+        "properties": {
+          "analysis": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AnalysisOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "draft_id": {
+            "format": "uuid",
+            "title": "Draft Id",
+            "type": "string"
+          },
+          "manual_entry_note": {
+            "default": "You can always add the foods yourself: search each food and set the grams.",
+            "title": "Manual Entry Note",
+            "type": "string"
+          },
+          "meal_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Set once confirmed: the saved meal",
+            "title": "Meal Id"
+          },
+          "photo_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Short-lived signed GET link to the photo",
+            "title": "Photo Url"
+          },
+          "status": {
+            "enum": [
+              "awaiting_upload",
+              "analysing",
+              "ready",
+              "unresolved",
+              "confirmed",
+              "abandoned"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "upload_expires_in": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Upload Expires In"
+          },
+          "upload_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Signed PUT link (Content-Type image/jpeg) while no analysis has run",
+            "title": "Upload Url"
+          }
+        },
+        "required": [
+          "draft_id",
+          "status",
+          "upload_url",
+          "upload_expires_in",
+          "photo_url",
+          "analysis"
+        ],
+        "title": "PhotoDraftOut",
+        "type": "object"
+      },
+      "PhotoItemIn": {
+        "properties": {
+          "candidate_index": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The candidate this item confirms, if any",
+            "title": "Candidate Index"
+          },
+          "food_id": {
+            "format": "uuid",
+            "title": "Food Id",
+            "type": "string"
+          },
+          "grams": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "maximum": 5000.0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Grams eaten",
+            "title": "Grams"
+          },
+          "portion_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "An FDC household portion of this food",
+            "title": "Portion Id"
+          },
+          "quantity": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "maximum": 100.0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "How many of the portion",
+            "title": "Quantity"
+          }
+        },
+        "required": [
+          "food_id"
+        ],
+        "title": "PhotoItemIn",
         "type": "object"
       },
       "PortionOut": {
@@ -5108,6 +5804,574 @@
         "summary": "Nutrition Days",
         "tags": [
           "meals"
+        ]
+      }
+    },
+    "/api/v1/photo-meals": {
+      "post": {
+        "description": "Start a photo meal: a draft and a signed upload link (5 minutes). Upload the JPEG with PUT, then analyze.",
+        "operationId": "create_draft_api_v1_photo_meals_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PhotoDraftOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Create Draft",
+        "tags": [
+          "photo meals"
+        ]
+      }
+    },
+    "/api/v1/photo-meals/analyzer": {
+      "get": {
+        "description": "Which photo model is configured and whether it can be reached (no photo is sent).",
+        "operationId": "analyzer_info_api_v1_photo_meals_analyzer_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalyzerInfo"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Analyzer Info",
+        "tags": [
+          "photo meals"
+        ]
+      }
+    },
+    "/api/v1/photo-meals/{draft_id}": {
+      "delete": {
+        "description": "Abandon a draft: its photo is deleted now. A confirmed meal is deleted from the meal screen instead.",
+        "operationId": "abandon_api_v1_photo_meals__draft_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "draft_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Draft Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PhotoDraftOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Abandon",
+        "tags": [
+          "photo meals"
+        ]
+      },
+      "get": {
+        "description": "Poll this while the status is \"analysing\". Candidates are predictions until confirmed.",
+        "operationId": "get_draft_api_v1_photo_meals__draft_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "draft_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Draft Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PhotoDraftOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Draft",
+        "tags": [
+          "photo meals"
+        ]
+      }
+    },
+    "/api/v1/photo-meals/{draft_id}/analyze": {
+      "post": {
+        "description": "Check the uploaded photo (no model) and, if usable, queue the analysis. An unusable photo or a switched-off\nmodel ends UNRESOLVED with a clear reason, and manual entry is always offered.",
+        "operationId": "analyze_api_v1_photo_meals__draft_id__analyze_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "draft_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Draft Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PhotoDraftOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Analyze",
+        "tags": [
+          "photo meals"
+        ]
+      }
+    },
+    "/api/v1/photo-meals/{draft_id}/confirm": {
+      "post": {
+        "description": "Save the foods and grams the user confirmed. Only now does the meal count and the twin get a new version.\nRejected candidates are excluded. If an accepted candidate may contain an allergen of the user, the request must\ncarry `allergy_confirmed: true` (the app asks first); otherwise it is refused (409 allergy_confirmation_needed).",
+        "operationId": "confirm_api_v1_photo_meals__draft_id__confirm_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "draft_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Draft Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PhotoConfirmIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MealSavedOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Confirm",
+        "tags": [
+          "photo meals"
         ]
       }
     },

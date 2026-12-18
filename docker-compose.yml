@@ -14,6 +14,7 @@ x-api-env: &api-env
   KG_PATH: /kg
   FDC_DATA_DIR: /data/fdc
   MEAL_ANALYZER: ${MEAL_ANALYZER:-none}
+  ANALYSIS_TIMEOUT_S: ${ANALYSIS_TIMEOUT_S:-30}
   GROQ_API_KEY: ${GROQ_API_KEY:-}
   OLLAMA_URL: ${OLLAMA_URL:-http://ollama:11434}
   VLM_REMOTE_URL: ${VLM_REMOTE_URL:-}
@@ -112,7 +113,8 @@ services:
     image: ollama/ollama
     profiles: ["local-vlm"]
     ports: ["127.0.0.1:11434:11434"]
-    volumes: [ollamadata:/root/.ollama]
+    # OLLAMA_MODELS_DIR (in .env) keeps the model files in a folder you can see; empty = a Docker volume
+    volumes: ["${OLLAMA_MODELS_DIR:-ollamadata}:/root/.ollama"]
 
 volumes:
   pgdata:

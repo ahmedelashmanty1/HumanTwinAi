@@ -21,6 +21,7 @@ from app.auth.deps import DB, Me
 from app.common.errors import ApiError, ErrorBody
 from app.common.idempotency import require_idempotency_key, run_once
 from app.db.models import Food, FoodItem, FoodPortion, Meal
+from app.media.storage import StorageService
 from app.nutrition.calculator import Item, summary
 from app.nutrition.intake import calc_items, current_meals, day_totals, items_by_meal
 from app.nutrition.nutrients import CORE
@@ -101,6 +102,7 @@ class MealOut(BaseModel):
     entry_time: datetime
     items: list[MealItemOut]
     totals: TotalsOut
+    photo_url: str | None = Field(None, description="Short-lived signed link to the meal photo (photo meals only)")
 
 
 class MealVersionOut(BaseModel):
@@ -237,6 +239,7 @@ async def _meal_out(db: AsyncSession, meal: Meal, food_items: list[FoodItem] | N
         entry_time=meal.entry_time,
         items=items,
         totals=_totals(calc),
+        photo_url=StorageService().download_url(meal.photo_key) if meal.photo_key else None,
     )
 
 
@@ -271,7 +274,11 @@ def _food_items(meal: Meal, resolved: list[tuple[MealItemIn, Food, Decimal, str]
 
 
 async def _mine(db: AsyncSession, user_id: uuid.UUID, meal_id: uuid.UUID) -> Meal:
-    meal = await db.scalar(select(Meal).where(Meal.meal_id == meal_id, Meal.user_id == user_id))
+    meal = await db.scalar(
+        select(Meal).where(
+            Meal.meal_id == meal_id, Meal.user_id == user_id, Meal.confirmation_status == "confirmed"
+        )  # a photo draft is not a meal until confirmed (FR08)
+    )
     if meal is None:
         raise ApiError(404, "not_found", "No meal with this ID.")
     return meal
@@ -389,6 +396,7 @@ async def correct_meal(
             raise ApiError(409, "already_replaced", "This meal was already corrected. Edit the newest one.")
         resolved = await _resolve_items(db, body)
         new = _new_meal(me.user_id, body, key)
+        new.source, new.photo_key = old.source, old.photo_key  # a corrected photo meal keeps its photo
         db.add(new)
         await db.flush()
         food_items = _food_items(new, resolved)
