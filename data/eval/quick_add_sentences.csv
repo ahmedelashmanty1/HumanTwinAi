@@ -1,0 +1,176 @@
+id,language,split,text,expected
+1,en,dev,walked 5 km,exercise walking km=5
+2,en,heldout,I walked for 5 kilometers today,exercise walking km=5
+3,en,dev,went for a 3 km run this morning,exercise running/jogging km=3
+4,en,heldout,took the dog out for about 40 minutes,exercise walking/walking_slow/other min=40
+5,en,dev,went to bed at 11 and woke up at 7,sleep 23:00-07:00
+6,en,heldout,I was asleep by midnight and got up at 8,sleep 00:00-08:00
+7,en,dev,did half an hour on the treadmill,exercise gym/other/walking/running/jogging min=30
+8,en,heldout,I'm 69 kilos now,weight 69
+9,en,dev,the scale said 71.4 this morning,weight 71.4
+10,en,heldout,"weighed myself, 68 kg",weight 68
+11,en,dev,hit the gym for an hour and a half,exercise gym/weights min=90
+12,en,heldout,45 min of yoga,exercise yoga min=45
+13,en,dev,played footy with the boys for 2 hours,exercise football min=120
+14,en,heldout,swam for 40 mins yesterday,exercise swimming min=40 day=-1
+15,en,dev,biked 12 km to work,exercise cycling/cycling_easy km=12
+16,en,heldout,jogged 4k in 25 minutes,exercise jogging/running km=4 min=25
+17,en,dev,only got 5 hours of sleep last night,sleep min=300
+18,en,heldout,"barely slept, maybe 4 hours",sleep min=240
+19,en,dev,slept like a baby for nine hours,sleep min=540
+20,en,heldout,napped 1 hour,sleep min=60
+21,en,dev,I slept at 1 am and woke at 9:30 am,sleep 01:00-09:30
+22,en,heldout,i hit 9500 steps today,steps 9500
+23,en,dev,"my watch says 12,300 steps",steps 12300
+24,en,heldout,did ten thousand steps,steps 10000
+25,en,dev,stress is about a 7 today,stress 7
+26,en,heldout,I'd rate my stress 8/10,stress 8
+27,en,dev,"feeling energetic, like 8 out of 10",energy 8
+28,en,heldout,my energy is 3 out of 10,energy 3
+29,en,dev,I have a headache,symptom
+30,en,heldout,my stomach hurts,symptom
+31,en,dev,walked 5 km and slept 7 hours,exercise walking km=5 + sleep min=420
+32,en,heldout,I weigh 70 now and I did 6000 steps,weight 70 + steps 6000
+33,en,dev,wlaked 30 mintues,exercise walking min=30
+34,en,heldout,sleept 7 huors,sleep min=420
+35,en,dev,walked 2 miles,exercise walking km=3.2
+36,en,heldout,I'm down to 150 pounds,weight 68
+37,en,dev,ran for twenty five minutes,exercise running/jogging min=25
+38,en,heldout,spent an hour lifting,exercise weights/gym min=60
+39,en,dev,played tennis from 5 to 6:30,exercise tennis min=90
+40,en,heldout,two days ago I walked 30 minutes,exercise walking min=30 day=-2
+41,en,dev,was in bed from 10:30 pm til 6 am,sleep 22:30-06:00
+42,en,heldout,just finished a 20 minute home workout,exercise home_exercise/gym min=20
+43,en,dev,walked,none
+44,en,heldout,I went for a run,none
+45,en,dev,I want to lose 5 kilos,none
+46,en,heldout,I'm planning to walk 5 km tomorrow,none
+47,en,dev,I didn't sleep 8 hours,none
+48,en,heldout,my target weight is 60 kg,none
+49,en,dev,how many steps should I walk?,none
+50,en,heldout,my brother weighs 80 kg,none
+51,en,dev,I slept badly,none
+52,en,heldout,I'm really stressed,none
+53,en,dev,I should sleep 8 hours,none
+54,en,heldout,hello how are you,none
+55,en,dev,I wish I weighed 60 kilos,none
+56,en,heldout,almost walked 5 km but gave up,none
+57,en,dev,I ate koshari,none hint=meal
+58,en,heldout,had two eggs for breakfast,none hint=meal
+59,en,dev,I took my metformin,none hint=medicine
+60,en,heldout,I'm allergic to peanuts,none hint=allergy
+61,ar,dev,اتمشيت نص ساعة,exercise walking min=30
+62,ar,heldout,مشيت ٥ كيلو,exercise walking km=5
+63,ar,dev,جريت ٥ كيلو,exercise running/jogging km=5
+64,ar,heldout,جريت ٣ كيلو في ٢٠ دقيقة,exercise running/jogging km=3 min=20
+65,ar,dev,نمت الساعة ١٢ وصحيت ٨,sleep 00:00-08:00
+66,ar,heldout,نمت ١١ بليل وقمت ٦ الصبح,sleep 23:00-06:00
+67,ar,dev,دخلت السرير ١١ وصحيت ٧ ونص,sleep 23:00-07:30
+68,ar,heldout,نمت حوالي ٥ ساعات بس,sleep min=300
+69,ar,dev,نمت سبع ساعات,sleep min=420
+70,ar,heldout,مانمتش غير ٤ ساعات,sleep min=240
+71,ar,dev,وزني دلوقتي ٧٢ كيلو,weight 72
+72,ar,heldout,انا ٦٩ كيلو,weight 69
+73,ar,dev,الميزان قال ٧١ ونص,weight 71.5
+74,ar,heldout,بقيت ٨٠ كيلو,weight 80
+75,ar,dev,لعبت كورة ساعة ونص مع صحابي,exercise football min=90
+76,ar,heldout,رحت الجيم ساعة,exercise gym/weights min=60
+77,ar,dev,لعبت حديد ٤٥ دقيقة,exercise weights/gym min=45
+78,ar,heldout,عمت نص ساعة,exercise swimming min=30
+79,ar,dev,ركبت عجلة ١٠ كيلو,exercise cycling/cycling_easy km=10
+80,ar,heldout,مشيت عشرتلاف خطوة,steps 10000
+81,ar,dev,عملت ٨٠٠٠ خطوة النهاردة,steps 8000
+82,ar,heldout,امبارح مشيت ساعة,exercise walking min=60 day=-1
+83,ar,dev,اول امبارح جريت نص ساعة,exercise running/jogging min=30 day=-2
+84,ar,heldout,التوتر عندي ٧ من ١٠,stress 7
+85,ar,dev,مضغوط النهاردة بنسبة ٨ من ١٠,stress 8
+86,ar,heldout,طاقتي ٤ من ١٠,energy 4
+87,ar,dev,عندي صداع,symptom
+88,ar,heldout,بطني بتوجعني,symptom
+89,ar,dev,مشيت ٥ كيلو ونمت ٧ ساعات,exercise walking km=5 + sleep min=420
+90,ar,heldout,وزني ٧٠ ومشيت نص ساعة,weight 70 + exercise walking min=30
+91,ar,dev,تمشية ٢٠ دقيقة,exercise walking/walking_slow min=20
+92,ar,heldout,عملت يوجا تلت ساعة,exercise yoga min=20
+93,ar,dev,اتمرنت في البيت ٢٥ دقيقة,exercise home_exercise/gym min=25
+94,ar,heldout,سبحت ساعة الا ربع,exercise swimming min=45
+95,ar,dev,نمت ٦ ساعات ونص امبارح,sleep min=390
+96,ar,heldout,ana mshet 5 kilo,exercise walking km=5
+97,ar,dev,nemt 7 sa3at,sleep min=420
+98,ar,heldout,wazni 70 kilo,weight 70
+99,ar,dev,I walked نص ساعة,exercise walking min=30
+100,ar,heldout,مشيت ٣٠ min,exercise walking min=30
+101,ar,dev,مشيت,none
+102,ar,heldout,عايز اخس ٥ كيلو,none
+103,ar,dev,همشي بكرة ٥ كيلو,none
+104,ar,heldout,مانمتش كويس,none
+105,ar,dev,نفسي ابقى ٦٠ كيلو,none
+106,ar,heldout,المفروض انام ٨ ساعات,none
+107,ar,dev,امشي كام خطوة في اليوم؟,none
+108,ar,heldout,اخويا وزنه ٨٠,none
+109,ar,dev,انا متوتر اوي,none
+110,ar,heldout,كنت همشي ٥ كيلو بس تعبت,none
+111,ar,dev,ازيك عامل ايه,none
+112,ar,heldout,اكلت كشري,none hint=meal
+113,ar,dev,فطرت فول وطعمية,none hint=meal
+114,ar,heldout,خدت حباية الضغط,none hint=medicine
+115,ar,dev,عندي حساسية من اللبن,none hint=allergy
+116,en,final,walked about five kilometres with my sister,exercise walking km=5
+117,en,final,strolled around the park for 25 mins,exercise walking_slow/walking min=25
+118,en,final,did a 10k run in 58 minutes,exercise running/jogging km=10 min=58
+119,en,final,I crashed at 2am and got up at 10,sleep 02:00-10:00
+120,en,final,"fell asleep around 11:45 pm, up at 6:15",sleep 23:45-06:15
+121,en,final,managed 6 and a half hours of sleep,sleep min=390
+122,en,final,got in a quarter of an hour of yoga,exercise yoga min=15
+123,en,final,shot hoops for 45 minutes,exercise basketball min=45
+124,en,final,"cycled to uni and back, 14 km total",exercise cycling/cycling_easy km=14
+125,en,final,did laps in the pool for an hour,exercise swimming min=60
+126,en,final,currently 83.6 kg,weight 83.6
+127,en,final,"weight this morning 64,2",weight 64.2
+128,en,final,step count today 7430,steps 7430
+129,en,final,I've done 11k steps so far,steps 11000
+130,en,final,stress level 4 today,stress 4
+131,en,final,my energy today is maybe a 6,energy 6
+132,en,final,my back is killing me,symptom
+133,en,final,feeling nauseous,symptom
+134,en,final,3 days ago I ran 20 minutes,exercise running/jogging min=20 day=-3
+135,en,final,slep 8 hrs,sleep min=480
+136,en,final,went hiking for 3 hours,exercise other/walking/walking_brisk min=180
+137,en,final,walked 800 meters,exercise walking km=0.8
+138,en,final,weighed 70 kg and slept 6 hours,weight 70 + sleep min=360
+139,en,final,ran 3 miles yesterday,exercise running/jogging km=4.828 day=-1
+140,en,final,I nearly ran 10 km but stopped,none
+141,en,final,my mom slept 5 hours,none
+142,en,final,I was going to walk 3 km,none
+143,en,final,could you remind me to walk 30 minutes,none
+144,en,final,I need to weigh 65 kg,none
+145,en,final,I had a long walk,none
+146,en,final,so tired today,none
+147,en,final,just had pizza,none hint=meal
+148,en,final,"hardly any sleep, 3 hours tops",sleep min=180
+149,ar,final,لفيت بالعجلة ساعة الا ربع,exercise cycling/cycling_easy min=45
+150,ar,final,مشيت من البيت للجامعة ٣ كيلو,exercise walking km=3
+151,ar,final,جريت عشر دقايق,exercise running/jogging min=10
+152,ar,final,نمت متأخر ٢ الفجر وصحيت ١٠,sleep 02:00-10:00
+153,ar,final,نمت من ١٢ ونص ل ٧,sleep 00:30-07:00
+154,ar,final,منمتش غير ٣ ساعات,sleep min=180
+155,ar,final,نمت ٨ ساعات الا ربع,sleep min=465
+156,ar,final,وزنت نفسي طلعت ٨٢ كيلو,weight 82
+157,ar,final,وزني وصل ٦٥ ونص,weight 65.5
+158,ar,final,النهاردة مشيت ٦٥٠٠ خطوة,steps 6500
+159,ar,final,عندي مغص,symptom
+160,ar,final,ضهري واجعني,symptom
+161,ar,final,قلقان ومتوتر ٩ من ١٠,stress 9
+162,ar,final,نشيط النهاردة ٨ من ١٠,energy 8
+163,ar,final,لعبت تنس ساعة امبارح,exercise tennis min=60 day=-1
+164,ar,final,من يومين مشيت ساعة,exercise walking min=60 day=-2
+165,ar,final,اتمرنت رجل في الجيم ساعة وربع,exercise gym/weights min=75
+166,ar,final,مشيت نص كيلو,exercise walking km=0.5
+167,ar,final,gereet 3 kilo,exercise running/jogging km=3
+168,ar,final,مراتي مشيت ٥ كيلو,none
+169,ar,final,كان نفسي امشي ساعة,none
+170,ar,final,لازم امشي ٣٠ دقيقة كل يوم,none
+171,ar,final,ماما وزنها ٧٠,none
+172,ar,final,كنت هنام ٨ ساعات,none
+173,ar,final,انا تعبان من التمرين,none
+174,ar,final,شربت عصير مانجا,none hint=meal
+175,ar,final,اخدت بنادول,none hint=medicine

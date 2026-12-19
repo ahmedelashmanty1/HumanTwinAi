@@ -4,6 +4,28 @@
  */
 
 export interface paths {
+    "/api/v1/assistant/quick-add": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Quick Add
+         * @description Understand a sentence: fixed rules, then the language model if one is set up. Saves nothing.
+         *
+         *     The model gets only the sentence. Every number it returns must be in the sentence, or nothing is proposed.
+         */
+        post: operations["quick_add_api_v1_assistant_quick_add_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/auth/login": {
         parameters: {
             query?: never;
@@ -118,6 +140,78 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/daily-records": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Records
+         * @description Current records of a period, newest first, by the user's own days.
+         */
+        get: operations["list_records_api_v1_daily_records_get"];
+        put?: never;
+        /**
+         * Add Records
+         * @description Save one or more records. One request makes at most one twin version; a retry creates nothing.
+         */
+        post: operations["add_records_api_v1_daily_records_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/daily-records/exercises": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Exercises
+         * @description Exercises with a published energy value. Any other exercise can be saved, without an estimate.
+         */
+        get: operations["exercises_api_v1_daily_records_exercises_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/daily-records/{record_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Record
+         * @description One record with every version of it. Corrected and deleted values stay readable.
+         */
+        get: operations["get_record_api_v1_daily_records__record_id__get"];
+        /**
+         * Correct Record
+         * @description Correct a record: a new one replaces it and the old one is kept. An energy estimate is made again.
+         */
+        put: operations["correct_record_api_v1_daily_records__record_id__put"];
+        post?: never;
+        /**
+         * Delete Record
+         * @description Delete a record. It is kept, marked deleted, and no longer counts. Deleting again changes nothing.
+         */
+        delete: operations["delete_record_api_v1_daily_records__record_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/foods/search": {
         parameters: {
             query?: never;
@@ -179,6 +273,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/health-import": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Import Samples
+         * @description Save what the phone's health app holds. Sending the same records again changes nothing.
+         */
+        post: operations["import_samples_api_v1_health_import_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/jobs/ping": {
         parameters: {
             query?: never;
@@ -234,7 +348,8 @@ export interface paths {
         put?: never;
         /**
          * Add Meal
-         * @description Confirm a meal entered by hand. The twin gets a new version. A retry with the same key creates nothing.
+         * @description Confirm a meal entered by hand. The twin gets a new version. A retry with the same key creates nothing. The
+         *     same foods around the same time are refused (409 duplicate_meal) until the request carries `confirm_new: true`.
          */
         post: operations["add_meal_api_v1_meals_post"];
         delete?: never;
@@ -614,6 +729,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/progress": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Progress
+         * @description A period of the user's own days (the last 7 by default).
+         */
+        get: operations["progress_api_v1_progress_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/recommendations": {
         parameters: {
             query?: never;
@@ -669,6 +804,26 @@ export interface paths {
          * @description Another meal through the same workflow and the same checks (FR32). Meals already shown are left out.
          */
         post: operations["another_option_api_v1_recommendations__recommendation_id__alternative_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/recommendations/{recommendation_id}/feedback": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Give Feedback
+         * @description Say whether a suggestion was followed. Answering again replaces the earlier answer, which is kept.
+         */
+        post: operations["give_feedback_api_v1_recommendations__recommendation_id__feedback_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -736,6 +891,39 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** ActivityIn */
+        ActivityIn: {
+            /**
+             * At
+             * Format: date-time
+             * @description When, with the phone's UTC offset; its date is the day it counts on
+             */
+            at: string;
+            /**
+             * Level
+             * @enum {string}
+             */
+            level: "inactive" | "low_active" | "active" | "very_active";
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            record_type: "activity";
+        };
+        /** AdherenceOut */
+        AdherenceOut: {
+            /** Declined */
+            declined: number;
+            /** Followed */
+            followed: number;
+            /** Partly */
+            partly: number;
+            /**
+             * Unanswered
+             * @description No answer: unknown, never counted as followed
+             */
+            unanswered: number;
+        };
         /** AllergenFlag */
         AllergenFlag: {
             /** Allergen */
@@ -870,6 +1058,27 @@ export interface components {
             local_time: string;
             /** Meal Type */
             meal_type?: ("breakfast" | "lunch" | "dinner" | "snack") | null;
+        };
+        /** AverageOut */
+        AverageOut: {
+            /** Average */
+            average: number | null;
+            /**
+             * Days Counted
+             * @description Days with a complete value
+             */
+            days_counted: number;
+            /**
+             * Days Left Out
+             * @description Days with meals whose total is incomplete, so not averaged
+             */
+            days_left_out: number;
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
+            /** Unit */
+            unit: string;
         };
         /** CandidateDecision */
         CandidateDecision: {
@@ -1034,6 +1243,16 @@ export interface components {
             /** Name */
             name: string;
         };
+        /**
+         * ConflictOut
+         * @description A food recorded both as liked and as an allergen. The allergy rule applies until the user changes one.
+         */
+        ConflictOut: {
+            /** Allergen */
+            allergen: string;
+            /** Food */
+            food: string;
+        };
         /** ConsideredOut */
         ConsideredOut: {
             /** Meal */
@@ -1046,6 +1265,22 @@ export interface components {
             /** Reason */
             reason: string;
         };
+        /** CountsOut */
+        CountsOut: {
+            /** Incomplete */
+            incomplete: number;
+            /** Needs Information */
+            needs_information: number;
+            /** Outdated */
+            outdated: number;
+            /**
+             * Released
+             * @description Requests that ended with a meal, including the ones now outdated
+             */
+            released: number;
+            /** Withheld */
+            withheld: number;
+        };
         /** DayOut */
         DayOut: {
             /**
@@ -1056,6 +1291,50 @@ export interface components {
             /** Meals */
             meals: number;
             totals: components["schemas"]["TotalsOut"];
+        };
+        /** DayProgressOut */
+        DayProgressOut: {
+            /** Activity Level */
+            activity_level: string | null;
+            /**
+             * Date
+             * Format: date
+             */
+            date: string;
+            /** Energy */
+            energy: number | null;
+            /**
+             * Exercise Kcal Complete
+             * @description False when an exercise of the day could not be estimated
+             */
+            exercise_kcal_complete: boolean;
+            /**
+             * Exercise Kcal Estimated
+             * @description Estimate, kept apart from what was observed
+             */
+            exercise_kcal_estimated: number | null;
+            /**
+             * Exercise Km
+             * @description Distances that were given
+             */
+            exercise_km: number | null;
+            /** Exercise Min */
+            exercise_min: number | null;
+            /**
+             * Exercise Min Complete
+             * @description False when an exercise has a distance but no time
+             */
+            exercise_min_complete: boolean;
+            /** Meals */
+            meals: number;
+            /** @description Null when no meal is logged: unknown, not zero */
+            nutrition: components["schemas"]["TotalsOut"] | null;
+            /** Sleep Min */
+            sleep_min: number | null;
+            /** Steps */
+            steps: number | null;
+            /** Stress */
+            stress: number | null;
         };
         /**
          * DeclaredList
@@ -1077,6 +1356,25 @@ export interface components {
             /** Name */
             name: string;
         };
+        /** EnergyIn */
+        EnergyIn: {
+            /**
+             * At
+             * Format: date-time
+             * @description When, with the phone's UTC offset; its date is the day it counts on
+             */
+            at: string;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            record_type: "energy";
+            /**
+             * Score
+             * @description 0 (none) to 10 (highest), as the user feels it
+             */
+            score: number;
+        };
         /** ErrorBody */
         ErrorBody: {
             /** Code */
@@ -1087,6 +1385,176 @@ export interface components {
             message: string;
             /** Request Id */
             request_id?: string | null;
+        };
+        /** EstimateOut */
+        EstimateOut: {
+            /**
+             * Kcal
+             * @description Null when it cannot be estimated; `method` says why
+             */
+            kcal: number | null;
+            /** Method */
+            method: string;
+            source: components["schemas"]["RecordSourceOut"] | null;
+        };
+        /**
+         * ExerciseIn
+         * @description `at` is the start when `time_known`, otherwise only its day counts.
+         */
+        "ExerciseIn-Input": {
+            /**
+             * At
+             * Format: date-time
+             * @description When, with the phone's UTC offset; its date is the day it counts on
+             */
+            at: string;
+            /** Distance Km */
+            distance_km?: number | string | null;
+            /**
+             * Exercise
+             * @description A key from /daily-records/exercises, or 'other' with a name
+             */
+            exercise: string;
+            /**
+             * Minutes
+             * @description Null when only the distance is known
+             */
+            minutes?: number | null;
+            /** Name */
+            name?: string | null;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            record_type: "exercise";
+            /**
+             * Time Known
+             * @default true
+             */
+            time_known: boolean;
+        };
+        /**
+         * ExerciseIn
+         * @description `at` is the start when `time_known`, otherwise only its day counts.
+         */
+        "ExerciseIn-Output": {
+            /**
+             * At
+             * Format: date-time
+             * @description When, with the phone's UTC offset; its date is the day it counts on
+             */
+            at: string;
+            /** Distance Km */
+            distance_km?: string | null;
+            /**
+             * Exercise
+             * @description A key from /daily-records/exercises, or 'other' with a name
+             */
+            exercise: string;
+            /**
+             * Minutes
+             * @description Null when only the distance is known
+             */
+            minutes?: number | null;
+            /** Name */
+            name?: string | null;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            record_type: "exercise";
+            /**
+             * Time Known
+             * @default true
+             */
+            time_known: boolean;
+        };
+        /** ExerciseOut */
+        ExerciseOut: {
+            /** Description */
+            description: string;
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
+            /** Met */
+            met: number;
+            source: components["schemas"]["RecordSourceOut"];
+        };
+        /** FeedbackIn */
+        FeedbackIn: {
+            /**
+             * Add To Log
+             * @description Also log the meal with the portions shown (followed only)
+             * @default false
+             */
+            add_to_log: boolean;
+            /**
+             * Answer
+             * @enum {string}
+             */
+            answer: "followed" | "partly" | "declined";
+            /**
+             * At
+             * Format: date-time
+             * @description When, with the phone's UTC offset
+             */
+            at: string;
+            /** Comment */
+            comment?: string | null;
+            /**
+             * Dislikes
+             * @description Foods of this meal to add to dislikes
+             * @default []
+             */
+            dislikes: string[];
+            /**
+             * Rating
+             * @description Left out = not rated
+             */
+            rating?: number | null;
+            /**
+             * Reasons
+             * @default []
+             */
+            reasons: ("not_hungry" | "no_time" | "ate_something_else" | "no_ingredients" | "too_expensive" | "dont_like" | "other")[];
+        };
+        /** FeedbackOut */
+        FeedbackOut: {
+            /**
+             * Answer
+             * @enum {string}
+             */
+            answer: "followed" | "partly" | "declined";
+            /** Comment */
+            comment: string | null;
+            /**
+             * Event Time
+             * Format: date-time
+             */
+            event_time: string;
+            /**
+             * Feedback Id
+             * Format: uuid
+             */
+            feedback_id: string;
+            /**
+             * Meal Id
+             * @description The meal logged with this answer
+             */
+            meal_id: string | null;
+            /** Rating */
+            rating: number | null;
+            /** Reasons */
+            reasons: ("not_hungry" | "no_time" | "ate_something_else" | "no_ingredients" | "too_expensive" | "dont_like" | "other")[];
+        };
+        /** FeedbackSavedOut */
+        FeedbackSavedOut: {
+            /** Dislikes Added */
+            dislikes_added: string[];
+            feedback: components["schemas"]["FeedbackOut"];
+            /** Twin Version */
+            twin_version: number | null;
         };
         /** FoodHit */
         FoodHit: {
@@ -1241,6 +1709,38 @@ export interface components {
             /** Version */
             version: string;
         };
+        /** ImportIn */
+        ImportIn: {
+            /**
+             * Platform
+             * @enum {string}
+             */
+            platform: "health_connect" | "apple_health";
+            /** Samples */
+            samples: components["schemas"]["SampleIn"][];
+        };
+        /** ImportOut */
+        ImportOut: {
+            /** Added */
+            added: number;
+            /**
+             * Kept Yours
+             * @description Left out because you typed, corrected or deleted that record
+             */
+            kept_yours: number;
+            /**
+             * Twin Version
+             * @description One new version for the whole import, or null if nothing changed
+             */
+            twin_version: number | null;
+            /** Unchanged */
+            unchanged: number;
+            /**
+             * Updated
+             * @description Records whose value changed on the phone; the earlier value is kept
+             */
+            updated: number;
+        };
         /** JobOut */
         JobOut: {
             /**
@@ -1356,6 +1856,29 @@ export interface components {
              */
             text: string;
         };
+        /** LifestyleOut */
+        LifestyleOut: {
+            /** Recorded Not Used */
+            recorded_not_used: components["schemas"]["LifestyleRecordOut"][];
+            /** Unavailable */
+            unavailable: string[];
+            /** Used */
+            used: components["schemas"]["LifestyleRecordOut"][];
+        };
+        /** LifestyleRecordOut */
+        LifestyleRecordOut: {
+            /**
+             * Date
+             * Format: date
+             */
+            date: string;
+            /** Kind */
+            kind: string;
+            /** Text */
+            text: string;
+            /** Use */
+            use?: string | null;
+        };
         /** LoginIn */
         LoginIn: {
             /**
@@ -1452,6 +1975,12 @@ export interface components {
         };
         /** MealIn */
         MealIn: {
+            /**
+             * Confirm New
+             * @description The user was told the same meal is already logged around this time and says it is another
+             * @default false
+             */
+            confirm_new: boolean;
             /** Items */
             items: components["schemas"]["MealItemIn"][];
             /**
@@ -1747,6 +2276,12 @@ export interface components {
              * @default false
              */
             allergy_confirmed: boolean;
+            /**
+             * Confirm New
+             * @description The user was told the same meal is already logged around this time and says it is another
+             * @default false
+             */
+            confirm_new: boolean;
             /** Decisions */
             decisions?: components["schemas"]["CandidateDecision"][];
             /** Items */
@@ -1941,6 +2476,11 @@ export interface components {
              * @enum {string}
              */
             conditions_declared: "unknown" | "none" | "listed";
+            /**
+             * Conflicts
+             * @description Liked foods that match a recorded allergy; the user decides
+             */
+            conflicts: components["schemas"]["ConflictOut"][];
             /** Date Of Birth */
             date_of_birth: string | null;
             /** Email */
@@ -1974,6 +2514,84 @@ export interface components {
             user_id: string;
             weight: components["schemas"]["WeightOut"] | null;
         };
+        /** ProgressOut */
+        ProgressOut: {
+            adherence: components["schemas"]["AdherenceOut"];
+            /** Averages */
+            averages: components["schemas"]["AverageOut"][];
+            /**
+             * Days
+             * @description Every day of the period, oldest first
+             */
+            days: components["schemas"]["DayProgressOut"][];
+            /** Days With Meals */
+            days_with_meals: number;
+            /**
+             * End
+             * Format: date
+             */
+            end: string;
+            nutrition_total: components["schemas"]["TotalsOut"] | null;
+            recommendations: components["schemas"]["CountsOut"];
+            /**
+             * Start
+             * Format: date
+             */
+            start: string;
+            /** Targets */
+            targets: components["schemas"]["TargetOut"][];
+            /**
+             * Targets Missing
+             * @description Why some references are not shown
+             */
+            targets_missing: string | null;
+            /** Weights */
+            weights: components["schemas"]["WeightPointOut"][];
+        };
+        /** QuickAddIn */
+        QuickAddIn: {
+            /**
+             * Local Time
+             * Format: date-time
+             * @description The phone's clock with its UTC offset
+             */
+            local_time: string;
+            /**
+             * Text
+             * @example I slept 6 hours
+             * @example مشيت ٣٠ دقيقة
+             */
+            text: string;
+        };
+        /** QuickAddOut */
+        QuickAddOut: {
+            /**
+             * Hint
+             * @description The screen this belongs to instead
+             */
+            hint: ("meal" | "allergy" | "medicine") | null;
+            /**
+             * Language
+             * @enum {string}
+             */
+            language: "en" | "ar";
+            /**
+             * Message
+             * @description Why nothing is proposed, in the language of the sentence
+             */
+            message: string | null;
+            /**
+             * Read By
+             * @description Whether a language model read the sentence
+             * @enum {string}
+             */
+            read_by: "rules" | "model";
+            /**
+             * Records
+             * @description A proposal. Send it to POST /daily-records once the user agrees
+             */
+            records: (components["schemas"]["ActivityIn"] | components["schemas"]["StepsIn"] | components["schemas"]["ExerciseIn-Output"] | components["schemas"]["SleepIn"] | components["schemas"]["StressIn"] | components["schemas"]["EnergyIn"] | components["schemas"]["SymptomIn"] | components["schemas"]["RoutineIn"] | components["schemas"]["WeightIn-Output"])[];
+        };
         /** RecommendationOut */
         RecommendationOut: {
             /** Alternative To */
@@ -1992,11 +2610,15 @@ export interface components {
              * Format: date-time
              */
             created_at: string;
+            /** @description The user's current answer */
+            feedback: components["schemas"]["FeedbackOut"] | null;
             /**
              * Fix
              * @description The profile section where the missing information goes
              */
             fix: ("about" | "allergies" | "medications" | "preferences") | null;
+            /** @description Lifestyle records of the last 7 days (FR27) */
+            lifestyle: components["schemas"]["LifestyleOut"] | null;
             /** Limitations */
             limitations: components["schemas"]["SentenceOut"][];
             /**
@@ -2034,6 +2656,175 @@ export interface components {
             timing: components["schemas"]["TimingOut"][];
             /** Twin Version */
             twin_version: number;
+        };
+        /** RecordDeletedOut */
+        RecordDeletedOut: {
+            /**
+             * Record Id
+             * Format: uuid
+             */
+            record_id: string;
+            /** Twin Version */
+            twin_version: number | null;
+        };
+        /** RecordDetailOut */
+        RecordDetailOut: {
+            /**
+             * Basis
+             * @description How the value is known, for example 'Entered by you'
+             */
+            basis: string;
+            /**
+             * Distance Km
+             * @description Exercise only, when it was given
+             */
+            distance_km: number | null;
+            /** End Time */
+            end_time: string | null;
+            /**
+             * Entry Time
+             * Format: date-time
+             */
+            entry_time: string;
+            /** @description Exercise only: energy, estimated and kept apart */
+            estimate: components["schemas"]["EstimateOut"] | null;
+            /**
+             * Event Time
+             * Format: date-time
+             */
+            event_time: string;
+            /**
+             * Exercise
+             * @description The exercise key, for editing
+             */
+            exercise: string | null;
+            /**
+             * History
+             * @description Earlier and later versions of this record, newest first
+             */
+            history: components["schemas"]["RecordOut"][];
+            /**
+             * Label
+             * @description Exercise, symptom or routine name; activity level key
+             */
+            label: string | null;
+            /**
+             * Local Date
+             * Format: date
+             */
+            local_date: string;
+            /**
+             * Record Id
+             * Format: uuid
+             */
+            record_id: string;
+            /**
+             * Record Type
+             * @enum {string}
+             */
+            record_type: "activity" | "steps" | "exercise" | "energy_expenditure" | "sleep" | "stress" | "energy" | "symptom" | "routine" | "weight";
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "current" | "replaced" | "deleted";
+            /** Time Known */
+            time_known: boolean;
+            /**
+             * Unit
+             * @description steps, min, kg or the 0-10 scale
+             */
+            unit: string | null;
+            /** Value */
+            value: number | null;
+        };
+        /** RecordOut */
+        RecordOut: {
+            /**
+             * Basis
+             * @description How the value is known, for example 'Entered by you'
+             */
+            basis: string;
+            /**
+             * Distance Km
+             * @description Exercise only, when it was given
+             */
+            distance_km: number | null;
+            /** End Time */
+            end_time: string | null;
+            /**
+             * Entry Time
+             * Format: date-time
+             */
+            entry_time: string;
+            /** @description Exercise only: energy, estimated and kept apart */
+            estimate: components["schemas"]["EstimateOut"] | null;
+            /**
+             * Event Time
+             * Format: date-time
+             */
+            event_time: string;
+            /**
+             * Exercise
+             * @description The exercise key, for editing
+             */
+            exercise: string | null;
+            /**
+             * Label
+             * @description Exercise, symptom or routine name; activity level key
+             */
+            label: string | null;
+            /**
+             * Local Date
+             * Format: date
+             */
+            local_date: string;
+            /**
+             * Record Id
+             * Format: uuid
+             */
+            record_id: string;
+            /**
+             * Record Type
+             * @enum {string}
+             */
+            record_type: "activity" | "steps" | "exercise" | "energy_expenditure" | "sleep" | "stress" | "energy" | "symptom" | "routine" | "weight";
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "current" | "replaced" | "deleted";
+            /** Time Known */
+            time_known: boolean;
+            /**
+             * Unit
+             * @description steps, min, kg or the 0-10 scale
+             */
+            unit: string | null;
+            /** Value */
+            value: number | null;
+        };
+        /** RecordSourceOut */
+        RecordSourceOut: {
+            /** Name */
+            name: string;
+            /** Url */
+            url: string;
+        };
+        /** RecordsIn */
+        RecordsIn: {
+            /** Records */
+            records: (components["schemas"]["ActivityIn"] | components["schemas"]["StepsIn"] | components["schemas"]["ExerciseIn-Input"] | components["schemas"]["SleepIn"] | components["schemas"]["StressIn"] | components["schemas"]["EnergyIn"] | components["schemas"]["SymptomIn"] | components["schemas"]["RoutineIn"] | components["schemas"]["WeightIn-Input"])[];
+        };
+        /** RecordsSavedOut */
+        RecordsSavedOut: {
+            /** Records */
+            records: components["schemas"]["RecordOut"][];
+            /**
+             * Twin Version
+             * @description One new version for the whole request, or null if nothing changed
+             */
+            twin_version: number | null;
         };
         /** ReferenceOut */
         ReferenceOut: {
@@ -2076,6 +2867,40 @@ export interface components {
              */
             password: string;
         };
+        /** RoutineIn */
+        RoutineIn: {
+            /**
+             * At
+             * Format: date-time
+             * @description When, with the phone's UTC offset; its date is the day it counts on
+             */
+            at: string;
+            /**
+             * Name
+             * @description A habit or routine of the day, for example 'fasting' or 'night shift'
+             */
+            name: string;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            record_type: "routine";
+        };
+        /** SampleIn */
+        SampleIn: {
+            /**
+             * External Id
+             * @description The phone's own ID of this record
+             */
+            external_id: string;
+            /**
+             * Origin
+             * @description The app or device that recorded it
+             */
+            origin?: string | null;
+            /** Record */
+            record: components["schemas"]["StepsIn"] | components["schemas"]["ExerciseIn-Input"] | components["schemas"]["SleepIn"] | components["schemas"]["WeightIn-Input"];
+        };
         /**
          * SavedOut
          * @description Result of a change: the saved record (if any), the profile and the twin version it created (or null).
@@ -2113,6 +2938,28 @@ export interface components {
              */
             status: "up" | "down";
         };
+        /**
+         * SleepIn
+         * @description A start and an end, or only how long. A night counts on the day the user woke up.
+         */
+        SleepIn: {
+            /**
+             * At
+             * @description With `minutes`: any time on the wake-up day
+             */
+            at?: string | null;
+            /** End */
+            end?: string | null;
+            /** Minutes */
+            minutes?: number | null;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            record_type: "sleep";
+            /** Start */
+            start?: string | null;
+        };
         /** SourceOut */
         SourceOut: {
             /**
@@ -2130,6 +2977,44 @@ export interface components {
              * @example user
              */
             record_type: string;
+        };
+        /** StepsIn */
+        StepsIn: {
+            /**
+             * At
+             * Format: date-time
+             * @description When, with the phone's UTC offset; its date is the day it counts on
+             */
+            at: string;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            record_type: "steps";
+            /**
+             * Steps
+             * @description The day's total so far
+             */
+            steps: number;
+        };
+        /** StressIn */
+        StressIn: {
+            /**
+             * At
+             * Format: date-time
+             * @description When, with the phone's UTC offset; its date is the day it counts on
+             */
+            at: string;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            record_type: "stress";
+            /**
+             * Score
+             * @description 0 (none) to 10 (highest), as the user feels it
+             */
+            score: number;
         };
         /** SuggestedItemOut */
         SuggestedItemOut: {
@@ -2171,6 +3056,53 @@ export interface components {
             /** Source */
             source: string | null;
             totals: components["schemas"]["TotalsOut"];
+        };
+        /** SymptomIn */
+        SymptomIn: {
+            /**
+             * At
+             * Format: date-time
+             * @description When, with the phone's UTC offset; its date is the day it counts on
+             */
+            at: string;
+            /** Name */
+            name: string;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            record_type: "symptom";
+            /**
+             * Severity
+             * @description Left out = unknown
+             */
+            severity?: number | null;
+        };
+        /** TargetOut */
+        TargetOut: {
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
+            /** Lower */
+            lower: number | null;
+            /** Note */
+            note: string;
+            source: components["schemas"]["TargetSourceOut"];
+            /** Unit */
+            unit: string;
+            /** Upper */
+            upper: number | null;
+        };
+        /** TargetSourceOut */
+        TargetSourceOut: {
+            /** Name */
+            name: string;
+            /**
+             * Url
+             * @description Null for the user's own goal
+             */
+            url: string | null;
         };
         /** TimingOut */
         TimingOut: {
@@ -2320,8 +3252,60 @@ export interface components {
             /** Version */
             version: number;
         };
+        /** WeightIn */
+        "WeightIn-Input": {
+            /**
+             * At
+             * Format: date-time
+             * @description When, with the phone's UTC offset; its date is the day it counts on
+             */
+            at: string;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            record_type: "weight";
+            /** Weight Kg */
+            weight_kg: number | string;
+        };
+        /** WeightIn */
+        "WeightIn-Output": {
+            /**
+             * At
+             * Format: date-time
+             * @description When, with the phone's UTC offset; its date is the day it counts on
+             */
+            at: string;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            record_type: "weight";
+            /** Weight Kg */
+            weight_kg: string;
+        };
         /** WeightOut */
         WeightOut: {
+            /**
+             * Measured At
+             * Format: date-time
+             */
+            measured_at: string;
+            /**
+             * Record Id
+             * Format: uuid
+             */
+            record_id: string;
+            /** Value Kg */
+            value_kg: number;
+        };
+        /** WeightPointOut */
+        WeightPointOut: {
+            /**
+             * Local Date
+             * Format: date
+             */
+            local_date: string;
             /**
              * Measured At
              * Format: date-time
@@ -2344,6 +3328,48 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    quick_add_api_v1_assistant_quick_add_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["QuickAddIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QuickAddOut"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
     login_api_v1_auth_login_post: {
         parameters: {
             query?: never;
@@ -2636,6 +3662,381 @@ export interface operations {
             };
         };
     };
+    list_records_api_v1_daily_records_get: {
+        parameters: {
+            query?: {
+                start?: string | null;
+                end?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RecordOut"][];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    add_records_api_v1_daily_records_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Idempotency-Key"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RecordsIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RecordsSavedOut"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    exercises_api_v1_daily_records_exercises_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExerciseOut"][];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    get_record_api_v1_daily_records__record_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                record_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RecordDetailOut"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    correct_record_api_v1_daily_records__record_id__put: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Idempotency-Key"?: string | null;
+            };
+            path: {
+                record_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ActivityIn"] | components["schemas"]["StepsIn"] | components["schemas"]["ExerciseIn-Input"] | components["schemas"]["SleepIn"] | components["schemas"]["StressIn"] | components["schemas"]["EnergyIn"] | components["schemas"]["SymptomIn"] | components["schemas"]["RoutineIn"] | components["schemas"]["WeightIn-Input"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RecordsSavedOut"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    delete_record_api_v1_daily_records__record_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                record_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RecordDeletedOut"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
     search_foods_api_v1_foods_search_get: {
         parameters: {
             query: {
@@ -2751,6 +4152,68 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HealthOut"];
+                };
+            };
+        };
+    };
+    import_samples_api_v1_health_import_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Idempotency-Key"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ImportIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ImportOut"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
                 };
             };
         };
@@ -4645,6 +6108,47 @@ export interface operations {
             };
         };
     };
+    progress_api_v1_progress_get: {
+        parameters: {
+            query?: {
+                start?: string | null;
+                end?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProgressOut"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
     history_api_v1_recommendations_get: {
         parameters: {
             query?: {
@@ -4874,6 +6378,79 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["RecommendationOut"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    give_feedback_api_v1_recommendations__recommendation_id__feedback_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Idempotency-Key"?: string | null;
+            };
+            path: {
+                recommendation_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FeedbackIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FeedbackSavedOut"];
                 };
             };
             /** @description Bad Request */

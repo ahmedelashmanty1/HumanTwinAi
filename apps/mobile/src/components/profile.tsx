@@ -4,7 +4,7 @@ import { View } from 'react-native';
 
 import { ChipInput, Choice, Field, Notice, parseDate, parseNumber } from '@/components/form';
 import { Txt } from '@/components/ui';
-import { classifyAllergy } from '@/lib/allergens';
+import { classifyAllergy, nearGroup } from '@/lib/allergens';
 import { useAllergenGroups } from '@/lib/queries';
 import { space } from '@/theme/tokens';
 
@@ -42,9 +42,15 @@ export function DeclaredEditor({
     kind === 'allergies' && groups.data
       ? (item: string) => {
           const { group } = classifyAllergy(item, groups.data);
+          const near = group ? null : nearGroup(item, groups.data);
           return group
             ? { text: `Checked as: ${group.name}` }
-            : { text: 'Cannot be checked: not one of the 9 allergen groups we cover', warn: true };
+            : {
+                text: near
+                  ? `Cannot be checked as written. If you mean ${near.name}, type "${near.name}"`
+                  : 'Cannot be checked: not one of the 9 allergen groups we cover',
+                warn: true,
+              };
         }
       : undefined;
   return (
@@ -256,5 +262,20 @@ export function GoalForm({ value, onChange }: { value: GoalDraft; onChange: (v: 
         </>
       ) : null}
     </View>
+  );
+}
+
+/** Foods recorded both as liked and as an allergen: both are shown and the user decides (FR02, FR03). */
+export function Conflicts({ profile }: { profile: Profile }) {
+  if (!profile.conflicts.length) return null;
+  return (
+    <Notice tone="warn">
+      {profile.conflicts.map((c) => (
+        <Txt key={`${c.food}-${c.allergen}`} variant="bodySmall" testID="conflict">
+          You like “{c.food}”, and you are allergic to “{c.allergen}”.
+        </Txt>
+      ))}
+      <Txt variant="bodySmall">Remove the one that is wrong. Until then the allergy applies.</Txt>
+    </Notice>
   );
 }

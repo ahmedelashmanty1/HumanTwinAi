@@ -12,7 +12,7 @@ RECOMMENDATION_STATUSES = (  # SRS Table 3-21
     "INCOMPLETE",
     "OUTDATED",
 )
-MEAL_SOURCES = ("manual", "photo")
+MEAL_SOURCES = ("manual", "photo", "recommendation")  # INC-05: a suggestion the user says they ate
 CONFIRMATION_STATUSES = ("draft", "predicted", "confirmed", "rejected")
 ADHERENCE = ("followed", "partly", "declined")
 REVIEW_DECISIONS = ("approve", "revise", "reject")
@@ -59,3 +59,18 @@ COST_LEVELS = ("low", "medium", "high")
 
 # INC-03
 ANALYSIS_STATUSES = ("queued", "running", "done", "unresolved")  # a failure always ends UNRESOLVED, never a result
+
+# INC-05
+DAILY_RECORD_TYPES = (
+    "activity",
+    "steps",
+    "exercise",
+    "energy_expenditure",  # always an estimate, kept apart from what the user observed (FR12)
+    "sleep",
+    "stress",
+    "energy",
+    "symptom",
+    "routine",
+    "weight",
+)
+ACTIVITY_LEVELS = ("inactive", "low_active", "active", "very_active")  # the Dietary Reference Intakes' categories

@@ -135,3 +135,9 @@ export function shortName(name: string): string {
 export function draftFromMeal(meal: Meal): DraftItem[] {
   return meal.items.map((i) => ({ food_id: i.food_id, name: i.name, fdc_id: i.fdc_id, grams: i.grams }));
 }
+
+/** The server's question when the same foods are already logged around this time, or null for any other failure. */
+export function duplicateQuestion(error: unknown): string | null {
+  const e = error as { code?: string; message?: string } | null;
+  return e?.code === 'duplicate_meal' ? (e.message ?? 'This meal is already in your log. Is this another?') : null;
+}

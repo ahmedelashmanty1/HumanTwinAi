@@ -20,7 +20,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.auth.deps import DB, Me
 from app.common.errors import ApiError, ErrorBody
 from app.common.idempotency import require_idempotency_key, run_once
-from app.db.models import Food, FoodItem, FoodPortion, Meal
+from app.db.models import Food, FoodItem, FoodPortion, Meal, User
 from app.media.storage import StorageService
 from app.nutrition.calculator import Item, summary
 from app.nutrition.intake import calc_items, current_meals, day_totals, items_by_meal
@@ -41,6 +41,7 @@ ERRORS: dict[int | str, dict[str, Any]] = {
 MealType = Literal["breakfast", "lunch", "dinner", "snack"]
 MAX_RANGE_DAYS = 92
 CLOCK_SKEW = timedelta(minutes=10)
+SAME_TIME = timedelta(minutes=30)  # two entries of one meal, for example by photo and by hand
 
 
 # ---- shapes ---------------------------------------------------------------------------------------------------
@@ -71,6 +72,9 @@ class MealItemsIn(BaseModel):
 class MealIn(MealItemsIn):
     meal_time: AwareDatetime = Field(description="When it was eaten, with the time-zone offset of the phone")
     meal_type: MealType | None = None
+    confirm_new: bool = Field(
+        False, description="The user was told the same meal is already logged around this time and says it is another"
+    )
 
     @model_validator(mode="after")
     def _not_future(self) -> Self:
@@ -273,6 +277,22 @@ def _food_items(meal: Meal, resolved: list[tuple[MealItemIn, Food, Decimal, str]
     ]
 
 
+async def refuse_duplicate(db: AsyncSession, user_id: uuid.UUID, at: datetime, food_ids: set[uuid.UUID]) -> None:
+    """The same foods already logged around this time: ask before counting them twice (alternative flow "Detect
+    Duplicate Meal"). Grams may differ, since the same plate is often entered once by photo and once by hand."""
+    await db.execute(select(User.user_id).where(User.user_id == user_id).with_for_update())  # one writer per user
+    near = (
+        await db.scalars(
+            current_meals(user_id).where(Meal.meal_time >= at - SAME_TIME, Meal.meal_time <= at + SAME_TIME)
+        )
+    ).all()
+    by_meal = await items_by_meal(db, [m.meal_id for m in near])
+    if any({fi.food_id for fi in by_meal.get(m.meal_id, [])} == food_ids for m in near):
+        raise ApiError(
+            409, "duplicate_meal", "The same foods are already in your log around this time. Is this another meal?"
+        )  # fmt: skip
+
+
 async def _mine(db: AsyncSession, user_id: uuid.UUID, meal_id: uuid.UUID) -> Meal:
     meal = await db.scalar(
         select(Meal).where(
@@ -313,10 +333,13 @@ async def preview_meal(body: MealItemsIn, me: Me, db: DB) -> PreviewOut:
 
 @router.post("/meals", status_code=201, response_model=MealSavedOut, responses=ERRORS)
 async def add_meal(body: MealIn, me: Me, db: DB, key: str = Depends(require_idempotency_key)) -> MealSavedOut:
-    """Confirm a meal entered by hand. The twin gets a new version. A retry with the same key creates nothing."""
+    """Confirm a meal entered by hand. The twin gets a new version. A retry with the same key creates nothing. The
+    same foods around the same time are refused (409 duplicate_meal) until the request carries `confirm_new: true`."""
 
     async def work() -> MealSavedOut:
         resolved = await _resolve_items(db, body)
+        if not body.confirm_new:
+            await refuse_duplicate(db, me.user_id, body.meal_time, {i.food_id for i in body.items})
         meal = _new_meal(me.user_id, body, key)
         db.add(meal)
         await db.flush()

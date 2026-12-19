@@ -55,11 +55,16 @@ const NUTRIENT: Record<string, string> = {
   fat: 'Fat',
   protein: 'Protein',
   fibre: 'Fibre',
+  energy: 'Energy',
 };
 
 /** One reference line. A single meal is only "part of a day" for daily amounts, never "too low". */
 export function describeReference(r: Recommendation['references'][number]): string {
   const name = NUTRIENT[r.nutrient] ?? r.nutrient;
+  if (r.kind === 'EER') {
+    const need = r.lower === r.upper ? `${r.lower}` : `${r.lower}–${r.upper}`;
+    return `${name}: ${r.value} kcal of an estimated ${need} kcal daily need`;
+  }
   if (r.status === 'part_of_day') return `${name}: ${r.value} g of the ${r.lower} g daily reference`;
   return `${name}: ${r.value}% of this meal’s energy, ${r.status} the ${r.lower}–${r.upper}% range`;
 }

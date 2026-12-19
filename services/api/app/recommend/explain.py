@@ -51,13 +51,29 @@ def limitations(c: Candidate, run: CheckRun, ctx: Context, lifestyle: dict[str, 
         out.append(
             Reason(f'Your budget "{budget}" could not be compared. Use low, medium or high.', "twin:context.budget")
         )
+    if any(g["goal_type"] == "glucose_control" for g in ctx.snapshot.get("goals", [])):
+        out.append(
+            Reason("Your goal to control blood sugar was not used: no sourced meal limit for it is on file.",
+                   "twin:goals")
+        )  # fmt: skip
     if any(r.casefold() == "halal" for r in ctx.snapshot.get("preferences", {}).get("dietary_rule", [])):
         out.append(
             Reason("Halal excludes pork and alcohol here. How the meat was slaughtered cannot be confirmed.",
                    "twin:preferences.dietary_rule")
         )  # fmt: skip
+    if lifestyle["recorded_not_used"]:
+        kinds = ", ".join(r["kind"] for r in lifestyle["recorded_not_used"])
+        out.append(
+            Reason(f"Recorded, but not used to choose the meal: {kinds}. No source on file makes them a meal rule.",
+                   "twin:lifestyle")
+        )  # fmt: skip
     if lifestyle["unavailable"]:
-        out.append(Reason(f"Not recorded, so not considered: {', '.join(lifestyle['unavailable'])}.", "twin:lifestyle"))
+        out.append(
+            Reason(
+                f"Not recorded in the last 7 days, so not considered: {', '.join(lifestyle['unavailable'])}.",
+                "twin:lifestyle",
+            )
+        )
     return out
 
 

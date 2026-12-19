@@ -6,6 +6,7 @@ If Redis is not reachable the limiter lets the request through (the service stay
 
 import hashlib
 import logging
+import uuid
 
 from fastapi import Request
 from redis.asyncio import Redis
@@ -71,6 +72,13 @@ async def limit_auth_requests(request: Request) -> None:
     path = getattr(route, "path", request.url.path)
     count = await _hit(f"rl:auth:{path}:{_client_address(request)}", 60)
     if count is not None and count > get_settings().auth_rate_limit_per_minute:
+        raise _too_many()
+
+
+async def limit_quick_add(user_id: uuid.UUID) -> None:
+    """At most 20 sentences per minute per user: each one may use the free quota of the language model."""
+    count = await _hit(f"rl:quickadd:{user_id}", 60)
+    if count is not None and count > 20:
         raise _too_many()
 
 

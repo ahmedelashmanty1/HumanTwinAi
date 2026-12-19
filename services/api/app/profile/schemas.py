@@ -185,6 +185,13 @@ class TwinRef(BaseModel):
     updated_at: datetime | None
 
 
+class ConflictOut(BaseModel):
+    """A food recorded both as liked and as an allergen. The allergy rule applies until the user changes one."""
+
+    food: str
+    allergen: str
+
+
 class ProfileOut(BaseModel):
     user_id: uuid.UUID
     name: str
@@ -202,6 +209,7 @@ class ProfileOut(BaseModel):
     preferences: dict[str, list[PreferenceOut]]
     goals: list[GoalOut]
     labs: list[LabOut]
+    conflicts: list[ConflictOut] = Field(description="Liked foods that match a recorded allergy; the user decides")
     unknown: list[str] = Field(description="Profile fields not given yet; they stay unknown, never zero")
     twin: TwinRef
 

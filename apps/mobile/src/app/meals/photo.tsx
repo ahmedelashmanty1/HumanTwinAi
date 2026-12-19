@@ -8,6 +8,7 @@ import { FoodSearch, ItemRow, TotalsSummary } from '@/components/meal';
 import { CandidateCard, ModelNote, PhotoPreview } from '@/components/photo';
 import { Card, Page, Txt } from '@/components/ui';
 import {
+  duplicateQuestion,
   guessMealType,
   itemToBody,
   localDate,
@@ -58,6 +59,7 @@ export default function PhotoMealScreen() {
   const [date, setDate] = useState(localDate(openedAt));
   const [time, setTime] = useState(localTime(openedAt));
   const [askAllergy, setAskAllergy] = useState<string | null>(null);
+  const [duplicate, setDuplicate] = useState<{ message: string; allergyConfirmed: boolean } | null>(null);
   const [saved, setSaved] = useState<{ id: string; version: number | null } | null>(null);
   const confirm = useConfirmPhotoMeal();
 
@@ -109,12 +111,18 @@ export default function PhotoMealScreen() {
     }
   }
 
-  async function save(allergyConfirmed: boolean) {
+  async function save(allergyConfirmed: boolean, confirmNew = false) {
     if (!draftId || !when) return;
     setAskAllergy(null);
-    const req = confirmBody(review ?? [], added, localIso(when), mealType, allergyConfirmed);
+    setDuplicate(null);
+    const req = {
+      ...confirmBody(review ?? [], added, localIso(when), mealType, allergyConfirmed),
+      confirm_new: confirmNew,
+    };
     const r = await confirm.mutateAsync({ id: draftId, body: req, key: confirmKey.key }).catch((e) => {
       setAskAllergy(allergyQuestion(e));
+      const message = duplicateQuestion(e);
+      if (message) setDuplicate({ message, allergyConfirmed });
       return null;
     });
     if (r) setSaved({ id: r.meal.meal_id, version: r.twin_version });
@@ -228,6 +236,7 @@ export default function PhotoMealScreen() {
               item={item}
               onChange={(next) => {
                 setAskAllergy(null); // a changed food needs the question again
+                setDuplicate(null);
                 setReview((review ?? []).map((x, j) => (j === i ? next : x)));
               }}
             />
@@ -280,6 +289,18 @@ export default function PhotoMealScreen() {
           <Button testID="allergy-yes" title="Yes, I checked. Save the meal" onPress={() => save(true)} />
           <Button title="Let me check the foods" kind="quiet" onPress={() => setAskAllergy(null)} />
         </Notice>
+      ) : duplicate ? (
+        <Notice tone="warn">
+          <Txt variant="bodySmall" testID="duplicate">
+            {duplicate.message}
+          </Txt>
+          <Button
+            testID="duplicate-yes"
+            title="Yes, it is another meal"
+            onPress={() => save(duplicate.allergyConfirmed, true)}
+          />
+          <Button title="Let me check the foods" kind="quiet" onPress={() => setDuplicate(null)} />
+        </Notice>
       ) : (
         <Button
           testID="confirm-photo-meal"
@@ -289,7 +310,13 @@ export default function PhotoMealScreen() {
           onPress={() => save(false)}
         />
       )}
-      <FormError message={askAllergy || allergyQuestion(confirm.error) ? undefined : confirm.error?.message} />
+      <FormError
+        message={
+          askAllergy || duplicate || allergyQuestion(confirm.error) || duplicateQuestion(confirm.error)
+            ? undefined
+            : confirm.error?.message
+        }
+      />
       <Button title="Discard this photo" kind="quiet" onPress={discard} />
     </Page>
   );

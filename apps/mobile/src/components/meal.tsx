@@ -390,7 +390,7 @@ export function MealForm({
         onPress={() => {
           setTouched(true);
           if (!when || !ok || future) return;
-          onSubmit({ meal_time: localIso(when), meal_type: mealType, items: body });
+          onSubmit({ meal_time: localIso(when), meal_type: mealType, items: body, confirm_new: false });
         }}
       />
     </View>

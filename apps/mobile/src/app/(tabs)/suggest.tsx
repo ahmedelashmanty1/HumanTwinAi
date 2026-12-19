@@ -3,6 +3,7 @@ import { useCallback, useState } from 'react';
 import { ActivityIndicator, View } from 'react-native';
 
 import { Button, Choice, FormError, Notice, Pill } from '@/components/form';
+import { FeedbackPanel } from '@/components/feedback';
 import { CheckChips, Considered, RecommendationCard } from '@/components/recommendation';
 import { Card, Screen, Txt } from '@/components/ui';
 import type { ApiFailure } from '@/lib/api';
@@ -96,25 +97,17 @@ export default function SuggestScreen() {
             <RecommendationCard
               rec={rec}
               actions={
-                rec.status === 'RELEASED' ? (
-                  <View style={{ gap: space.sm }}>
+                <View style={{ gap: space.md }}>
+                  {rec.status === 'RELEASED' ? (
                     <Button
                       testID="another"
                       kind="secondary"
                       title="Show another option"
                       onPress={() => another(rec.recommendation_id)}
                     />
-                    <View style={{ flexDirection: 'row', gap: space.sm }}>
-                      <View style={{ flex: 1 }}>
-                        <Button title="I’ll eat this" onPress={() => undefined} disabled />
-                      </View>
-                      <View style={{ flex: 1 }}>
-                        <Button kind="secondary" title="Not today" onPress={() => undefined} disabled />
-                      </View>
-                    </View>
-                    <Txt variant="caption">Saving your answer arrives in Increment 5.</Txt>
-                  </View>
-                ) : null
+                  ) : null}
+                  <FeedbackPanel key={rec.recommendation_id} rec={rec} />
+                </View>
               }
             />
           ) : rec.status === 'WITHHELD' || rec.status === 'NEEDS_INFORMATION' || rec.status === 'INCOMPLETE' ? (

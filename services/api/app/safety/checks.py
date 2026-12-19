@@ -9,7 +9,7 @@ KnowledgeEvidence.name_studies). Check 4 now compares against the Dietary Refere
 
 from collections.abc import Mapping, Sequence
 from dataclasses import asdict, dataclass, field
-from datetime import date
+from datetime import date, timedelta
 from typing import Any, Literal
 
 from app.nutrition.calculator import Total
@@ -413,7 +413,36 @@ def references(meal: Mapping[str, Total], snapshot: Mapping[str, Any], day: date
                 {"nutrient": k, "kind": kind, "value": round(float(t.value), 1), "unit": "g", "lower": ref.lower,
                  "upper": None, "status": "part_of_day", "source": ref.source()}
             )  # fmt: skip
+    need = energy_need(snapshot, day, dri)
+    if need is not None and meal["energy_kcal"].complete and meal["energy_kcal"].value is not None:
+        low, high, source, _ = need
+        out.append(
+            {"nutrient": "energy", "kind": "EER", "value": round(float(meal["energy_kcal"].value)), "unit": "kcal",
+             "lower": round(low), "upper": round(high), "status": "part_of_day", "source": source}
+        )  # fmt: skip
     return out
+
+
+def energy_need(
+    snapshot: Mapping[str, Any], day: date, dri: Dri
+) -> tuple[float, float, dict[str, str], str | None] | None:
+    """Estimated daily energy need: (lowest, highest, source, activity level used). Information only, never a limit.
+
+    Uses the newest activity level recorded in the 7 days up to `day`; without one the range covers every level.
+    """
+    person = snapshot.get("person", {})
+    days = snapshot.get("lifestyle", {}).get("days", {})
+    first = (day - timedelta(days=6)).isoformat()
+    level = next(
+        (days[d]["activity_level"] for d in sorted(days, reverse=True)
+         if first <= d <= day.isoformat() and days[d].get("activity_level")), None,
+    )  # fmt: skip
+    height, weight = person.get("height_cm"), person.get("weight_kg")
+    need = dri.energy_need_range(
+        age_on(person.get("date_of_birth"), day), person.get("sex"), float(height) if height else None,
+        float(weight) if weight else None, level,
+    )  # fmt: skip
+    return None if need is None else (need[0], need[1], need[2].source(), level)
 
 
 # ---- Verdict -------------------------------------------------------------------------------------------------------

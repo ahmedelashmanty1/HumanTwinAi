@@ -166,6 +166,20 @@ export function RecommendationCard({ rec, actions }: { rec: Recommendation; acti
         ))}
       </View>
 
+      {rec.lifestyle ? (
+        <Section title="Your recent records" testID="lifestyle">
+          {[...rec.lifestyle.used, ...rec.lifestyle.recorded_not_used].map((r) => (
+            <Txt key={r.kind} variant="bodySmall">
+              {r.kind[0].toUpperCase() + r.kind.slice(1)}: {r.text} ({r.date}).{' '}
+              {r.use ? `Used. ${r.use}` : 'Shown only; it did not change the choice.'}
+            </Txt>
+          ))}
+          {rec.lifestyle.unavailable.length ? (
+            <Txt variant="bodySmall">Not recorded: {rec.lifestyle.unavailable.join(', ')}.</Txt>
+          ) : null}
+          <Txt variant="caption">From the 7 days before the request.</Txt>
+        </Section>
+      ) : null}
       <Section title="Beside the daily reference values" testID="references">
         {rec.references.map((r) => (
           <Txt key={r.nutrient + r.kind} variant="bodySmall">

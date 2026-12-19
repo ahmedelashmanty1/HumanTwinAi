@@ -7,8 +7,9 @@ changes from the same user can never get the same version number.
 """
 
 import uuid
+from collections.abc import Callable
 from dataclasses import dataclass
-from datetime import date, datetime
+from datetime import UTC, date, datetime
 from decimal import Decimal
 from typing import Any
 
@@ -17,22 +18,27 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.db.models import (
     Allergy,
+    CatalogueMeal,
     DailyRecord,
     DigitalTwin,
+    Feedback,
     Goal,
     HealthCondition,
     HealthProfile,
     LabResult,
     Medication,
     Preference,
+    RecommendedItem,
     TwinState,
     TwinStateSource,
     User,
 )
 from app.db.models.enums import PREFERENCE_TYPES
 from app.nutrition.intake import recent_intake
+from app.records.lifestyle import LIFESTYLE_DAYS, recent_lifestyle
 
-SNAPSHOT_SCHEMA = 2  # 2: adds "intake" (INC-02)
+SNAPSHOT_SCHEMA = 3  # 2: adds "intake" (INC-02); 3: adds "lifestyle" and "feedback" (INC-05)
+FEEDBACK_KEPT = 50  # the newest answers the twin keeps
 
 
 def _s(value: Any) -> Any:
@@ -41,7 +47,11 @@ def _s(value: Any) -> Any:
         return None
     if isinstance(value, Decimal):
         return format(value.normalize(), "f")
-    if isinstance(value, datetime | date):
+    if isinstance(
+        value, datetime
+    ):  # one moment, one text: a new row still has the phone's offset, a loaded one has UTC
+        return (value.astimezone(UTC) if value.tzinfo else value).isoformat()
+    if isinstance(value, date):
         return value.isoformat()
     if isinstance(value, uuid.UUID):
         return str(value)
@@ -55,6 +65,7 @@ async def latest_weight(db: AsyncSession, user_id: uuid.UUID) -> DailyRecord | N
             DailyRecord.user_id == user_id,
             DailyRecord.record_type == "weight",
             DailyRecord.replaced_by.is_(None),
+            DailyRecord.deleted_at.is_(None),
             DailyRecord.confirmation_status == "confirmed",
         )
         .order_by(DailyRecord.event_time.desc(), DailyRecord.entry_time.desc())
@@ -150,7 +161,39 @@ async def build_snapshot(db: AsyncSession, user_id: uuid.UUID) -> dict[str, Any]
             key=lambda x: (str(x["name"]).casefold(), str(x["product_set_id"])),
         ),
         "intake": await recent_intake(db, user_id),
+        "lifestyle": await recent_lifestyle(db, user_id),
+        "feedback": await recent_feedback(db, user_id),
     }
+
+
+async def recent_feedback(db: AsyncSession, user_id: uuid.UUID) -> list[dict[str, Any]]:
+    """The user's current answers on suggestions, newest first. The written comment stays out of the snapshot."""
+    rows = await db.execute(
+        select(Feedback, CatalogueMeal.catalogue_meal_id, CatalogueMeal.name)
+        .join(RecommendedItem, RecommendedItem.recommendation_id == Feedback.recommendation_id)
+        .join(CatalogueMeal, CatalogueMeal.catalogue_meal_id == RecommendedItem.catalogue_meal_id)
+        .where(Feedback.user_id == user_id, Feedback.replaced_by.is_(None))
+        .order_by(Feedback.event_time.desc(), Feedback.feedback_id)
+        .limit(FEEDBACK_KEPT)
+    )
+    return [
+        {
+            "recommendation_id": str(f.recommendation_id),
+            "catalogue_meal_id": str(meal_id),
+            "meal": name,
+            "answer": f.adherence_status,
+            "reasons": f.reason.split(",") if f.reason else [],
+            "rating": f.rating,
+            "event_time": _s(f.event_time),
+        }
+        for f, meal_id, name in rows.all()
+    ]
+
+
+def _current_form(old: dict[str, Any]) -> dict[str, Any]:
+    """An older snapshot in today's layout, so a section added later is not mistaken for a change of the user's."""
+    empty = {"lifestyle": {"window_days": LIFESTYLE_DAYS, "days": {}}, "feedback": []}
+    return {**empty, **old, "schema": SNAPSHOT_SCHEMA}
 
 
 @dataclass(frozen=True)
@@ -188,7 +231,7 @@ async def record_change(
     await db.flush()  # make the records added in this transaction visible to the snapshot queries
     snapshot = await build_snapshot(db, user_id)
     previous = await latest_state(db, twin.twin_id)
-    if previous is not None and previous.snapshot == snapshot and not force:
+    if previous is not None and _current_form(previous.snapshot) == snapshot and not force:
         return None
     state = TwinState(
         state_id=uuid.uuid4(),
@@ -276,7 +319,19 @@ def diff(old: dict[str, Any] | None, new: dict[str, Any]) -> list[dict[str, Any]
     out += _keyed("labs", old.get("labs", []), new.get("labs", []), ("test_name", "test_date"), "test_name")
     out += _keyed("medications", old.get("medications", []), new.get("medications", []), ("name", "start_date"), "name")
     out += _intake_diff(old.get("intake", {}), new.get("intake", {}))
+    out += _days_diff("lifestyle", old.get("lifestyle", {}), new.get("lifestyle", {}), lambda day: day)
+    out += _feedback_diff(old.get("feedback", []), new.get("feedback", []))
     return out
+
+
+def _feedback_diff(old: list[dict[str, Any]], new: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    before = {f["recommendation_id"]: f for f in old}
+    return [
+        _change("feedback", "changed" if f["recommendation_id"] in before else "added", f["meal"],
+                before.get(f["recommendation_id"]), f)
+        for f in new
+        if before.get(f["recommendation_id"]) != f
+    ]  # fmt: skip
 
 
 def _intake_diff(old: dict[str, Any], new: dict[str, Any]) -> list[dict[str, Any]]:
@@ -285,6 +340,13 @@ def _intake_diff(old: dict[str, Any], new: dict[str, Any]) -> list[dict[str, Any
             return None
         return {"meals": day["meals"], "energy_kcal": day["nutrients"].get("energy_kcal"), "complete": day["complete"]}
 
+    return _days_diff("intake", old, new, brief)
+
+
+def _days_diff(
+    section: str, old: dict[str, Any], new: dict[str, Any],
+    brief: Callable[[dict[str, Any] | None], dict[str, Any] | None],
+) -> list[dict[str, Any]]:  # fmt: skip
     before, after = old.get("days", {}), new.get("days", {})
     out = []
     for d in sorted(set(before) | set(after), reverse=True):
@@ -296,5 +358,5 @@ def _intake_diff(old: dict[str, Any], new: dict[str, Any]) -> list[dict[str, Any
         if a is None and b is not None and d < min(after, default=d):
             continue  # a day leaving the window is not a change
         kind = "added" if b is None else "removed" if a is None else "changed"
-        out.append(_change("intake", kind, d, brief(b), brief(a)))
+        out.append(_change(section, kind, d, brief(b), brief(a)))
     return out

@@ -19,7 +19,13 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.humantwin.app"
+      "package": "com.humantwin.app",
+      "permissions": [
+        "android.permission.health.READ_STEPS",
+        "android.permission.health.READ_SLEEP",
+        "android.permission.health.READ_EXERCISE",
+        "android.permission.health.READ_WEIGHT"
+      ]
     },
     "web": {
       "output": "single",
@@ -41,6 +47,23 @@
         {
           "photosPermission": "HumanTwin uses a photo of your meal to suggest the foods in it. You confirm every food before anything is saved.",
           "cameraPermission": "HumanTwin uses the camera to photograph your meal. You confirm every food before anything is saved."
+        }
+      ],
+      "react-native-health-connect",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "minSdkVersion": 26
+          }
+        }
+      ],
+      [
+        "@kingstinct/react-native-healthkit",
+        {
+          "NSHealthShareUsageDescription": "HumanTwin reads your steps, sleep, workouts and weight to keep your twin up to date. You choose what to share.",
+          "NSHealthUpdateUsageDescription": false,
+          "background": false
         }
       ]
     ],
