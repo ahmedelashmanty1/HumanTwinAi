@@ -2,8 +2,9 @@
 
 - **Date:** 2026-12-19
 - **Author:** Claude Code session for Rawan
-- **Branch / remote:** `inc-04`, **local commit only, not pushed**. It is built on `inc-03-meals-by-photo` (pull request 1,
-  still open), so that one merges first.
+- **Branch / remote:** `inc-04` on the fork `rawanalalfy/HumanTwinAi`, with
+  [pull request 2](https://github.com/gradproject183-svg/HumanTwinAi/pull/2) to the team's `main`. It is built on INC-03
+  (pull request 1), so that one merges first. The team merges both.
 - **Status:** Built and tested; checked live through the API, the worker and the app in a browser. Not seen on a phone.
 
 ## 1. Summary
@@ -92,5 +93,4 @@ Then open the Suggest tab. Ollama is not needed.
 
 ## 9. For the next increment (INC-05)
 - Feedback has its table; the two buttons are in place. Meals a dietitian rejects are already left out.
-- Needs Rawan: permission to push `inc-04` and open its pull request.
-- Open from INC-03: Groq was never evaluated (needs a key); CI on pull request 1 waits for the team account's approval.
+- Open from INC-03: Groq was never evaluated (needs a key); CI on pull requests 1 and 2 waits for the team account's approval.
