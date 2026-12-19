@@ -1991,6 +1991,12 @@
       },
       "MealIn": {
         "properties": {
+          "allergy_confirmed": {
+            "default": false,
+            "description": "The user has seen the allergy question for these foods and confirms them anyway",
+            "title": "Allergy Confirmed",
+            "type": "boolean"
+          },
           "items": {
             "items": {
               "$ref": "#/components/schemas/MealItemIn"
@@ -2823,7 +2829,7 @@
         "properties": {
           "allergy_confirmed": {
             "default": false,
-            "description": "The user has seen the allergy prompt for these foods and confirms them anyway",
+            "description": "The user has seen the allergy question for these foods and confirms them anyway",
             "title": "Allergy Confirmed",
             "type": "boolean"
           },
@@ -5349,7 +5355,7 @@
         ]
       },
       "post": {
-        "description": "Confirm a meal entered by hand. The twin gets a new version. A retry with the same key creates nothing.",
+        "description": "Confirm a meal entered by hand. The twin gets a new version. A retry with the same key creates nothing.\nIf the user has any allergy on file, the request must carry `allergy_confirmed: true`; otherwise it is refused\n(409 allergy_confirmation_needed) with the question to ask, and nothing is saved.",
         "operationId": "add_meal_api_v1_meals_post",
         "parameters": [
           {
@@ -5715,7 +5721,7 @@
         ]
       },
       "put": {
-        "description": "Correct a meal (foods, grams, time). A new record replaces the old one, which is kept; totals are\nrecalculated once and the twin gets a new version. A retry with the same key changes nothing.",
+        "description": "Correct a meal (foods, grams, time). A new record replaces the old one, which is kept; totals are\nrecalculated once and the twin gets a new version. A retry with the same key changes nothing. Foods that were not\nin the meal before need the allergy question answered, as when adding a meal (409 allergy_confirmation_needed).",
         "operationId": "correct_meal_api_v1_meals__meal_id__put",
         "parameters": [
           {
@@ -6924,7 +6930,7 @@
     },
     "/api/v1/photo-meals/{draft_id}/confirm": {
       "post": {
-        "description": "Save the foods and grams the user confirmed. Only now does the meal count and the twin get a new version.\nRejected candidates are excluded. If the user has any allergy and keeps a predicted food, the request must carry\n`allergy_confirmed: true`; otherwise it is refused (409 allergy_confirmation_needed) with the question to ask:\nwhich foods may contain an allergen, and which could not be checked.",
+        "description": "Save the foods and grams the user confirmed. Only now does the meal count and the twin get a new version.\nRejected candidates are excluded. If the user has any allergy on file, the request must carry\n`allergy_confirmed: true`; otherwise it is refused (409 allergy_confirmation_needed) with the question to ask:\nwhich foods may contain an allergen, and which could not be checked.",
         "operationId": "confirm_api_v1_photo_meals__draft_id__confirm_post",
         "parameters": [
           {

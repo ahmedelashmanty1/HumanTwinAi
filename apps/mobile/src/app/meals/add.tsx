@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { Button, SavedNote } from '@/components/form';
 import { MealForm } from '@/components/meal';
 import { Page } from '@/components/ui';
+import { allergyQuestion } from '@/lib/photo';
 import { useAddMeal, useIdempotencyKey } from '@/lib/queries';
 
 export default function AddMealScreen() {
@@ -31,7 +32,8 @@ export default function AddMealScreen() {
       <MealForm
         submitLabel="Confirm meal"
         busy={add.isPending}
-        error={add.error?.message}
+        error={allergyQuestion(add.error) ? undefined : add.error?.message}
+        question={allergyQuestion(add.error)}
         onSubmit={async (body) => {
           const r = await add.mutateAsync({ body, key: idem.key }).catch(() => null);
           if (r) setSaved({ id: r.meal.meal_id, version: r.twin_version });

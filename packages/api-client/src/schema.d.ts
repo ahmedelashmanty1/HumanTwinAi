@@ -235,6 +235,8 @@ export interface paths {
         /**
          * Add Meal
          * @description Confirm a meal entered by hand. The twin gets a new version. A retry with the same key creates nothing.
+         *     If the user has any allergy on file, the request must carry `allergy_confirmed: true`; otherwise it is refused
+         *     (409 allergy_confirmation_needed) with the question to ask, and nothing is saved.
          */
         post: operations["add_meal_api_v1_meals_post"];
         delete?: never;
@@ -278,7 +280,8 @@ export interface paths {
         /**
          * Correct Meal
          * @description Correct a meal (foods, grams, time). A new record replaces the old one, which is kept; totals are
-         *     recalculated once and the twin gets a new version. A retry with the same key changes nothing.
+         *     recalculated once and the twin gets a new version. A retry with the same key changes nothing. Foods that were not
+         *     in the meal before need the allergy question answered, as when adding a meal (409 allergy_confirmation_needed).
          */
         put: operations["correct_meal_api_v1_meals__meal_id__put"];
         post?: never;
@@ -479,7 +482,7 @@ export interface paths {
         /**
          * Confirm
          * @description Save the foods and grams the user confirmed. Only now does the meal count and the twin get a new version.
-         *     Rejected candidates are excluded. If the user has any allergy and keeps a predicted food, the request must carry
+         *     Rejected candidates are excluded. If the user has any allergy on file, the request must carry
          *     `allergy_confirmed: true`; otherwise it is refused (409 allergy_confirmation_needed) with the question to ask:
          *     which foods may contain an allergen, and which could not be checked.
          */
@@ -1452,6 +1455,12 @@ export interface components {
         };
         /** MealIn */
         MealIn: {
+            /**
+             * Allergy Confirmed
+             * @description The user has seen the allergy question for these foods and confirms them anyway
+             * @default false
+             */
+            allergy_confirmed: boolean;
             /** Items */
             items: components["schemas"]["MealItemIn"][];
             /**
@@ -1743,7 +1752,7 @@ export interface components {
         PhotoConfirmIn: {
             /**
              * Allergy Confirmed
-             * @description The user has seen the allergy prompt for these foods and confirms them anyway
+             * @description The user has seen the allergy question for these foods and confirms them anyway
              * @default false
              */
             allergy_confirmed: boolean;
