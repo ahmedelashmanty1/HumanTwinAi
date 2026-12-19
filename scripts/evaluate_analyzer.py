@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Evaluate the photo models on a labelled photo set (NFR12). Thin wrapper over app.analyzer.evaluate.
 
-    python3 scripts/evaluate_analyzer.py --photos DIR --adapters groq,ollama
-    python3 scripts/evaluate_analyzer.py fetch-nutrition5k --out DIR --count 25
+    python3 scripts/evaluate_analyzer.py --photos DIR --adapters ollama:qwen3.5:9b,ollama:qwen2.5vl:7b
+    (cd services/api && uv run python -m app.analyzer.datasets build)   # fetch/convert the photo sets first
 
-The photo folder holds the photos and ground_truth.csv (see services/api/app/analyzer/evaluate.py). Photos are never
-committed; the report goes to docs/evaluation/. Needs the variables from .env (GROQ_API_KEY, OLLAMA_URL).
+The photo folder holds the photos and ground_truth.csv (see services/api/app/analyzer/datasets.py). Photos are never
+committed; the report goes to docs/evaluation/. Needs OLLAMA_URL (http://localhost:11434 when run on the Mac).
 """
 
 import subprocess

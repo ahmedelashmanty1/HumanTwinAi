@@ -9,8 +9,8 @@ import httpx
 import pytest
 from PIL import Image
 
-from app.analyzer.adapters import GroqAnalyzer, OllamaAnalyzer, RemoteAnalyzer, get_analyzer
-from app.analyzer.base import PROMPT, for_model, parse_reply
+from app.analyzer.adapters import GroqAnalyzer, OllamaAnalyzer, get_analyzer
+from app.analyzer.base import PROMPT, for_model, parse_dish, parse_reply
 from app.core.config import Settings
 from app.media.quality import check_photo
 
@@ -32,9 +32,17 @@ def test_parse_reply_formats() -> None:
     assert [p.name for p in parse_reply("<think>hmm, rice?</think>\n- Falafel\n- Tahini")] == ["falafel", "tahini"]
     assert [p.name for p in parse_reply("I can see: bread, eggs and cheese.")] == ["bread", "eggs", "cheese"]
     assert parse_reply('{"foods": []}') == [] and parse_reply("") == []
+    assert [p.name for p in parse_reply('["soup", "cup", "spoon", "bread roll"]')] == ["soup", "bread roll"]
     weird = parse_reply('{"foods": [{"name": "rice", "grams": 99999}, {"name": "x"}, {"name": true}, 5]}')
     assert [(p.name, p.grams) for p in weird] == [("rice", None)]  # impossible grams dropped, junk names dropped
     assert len(parse_reply(json.dumps([f"food {i}" for i in range(30)]))) == 12
+
+
+def test_parse_dish() -> None:
+    assert parse_dish('{"dish": "Koshari", "foods": [{"name": "rice"}]}') == "koshari"
+    assert parse_dish('<think>x</think>{"dish": null, "foods": []}') is None
+    assert parse_dish('{"dish": "unknown", "foods": []}') is None and parse_dish("rice, beans") is None
+    assert parse_dish('{"dish": 5}') is None
 
 
 def test_model_copy_is_small_and_has_no_metadata() -> None:
@@ -56,7 +64,7 @@ class Recorder:
 
 
 def _settings(**kw: Any) -> Settings:
-    return Settings(groq_api_key="test-key", ollama_url="http://ollama:11434", vlm_remote_url="http://colab", **kw)
+    return Settings(groq_api_key="test-key", ollama_url="http://ollama:11434", **kw)
 
 
 def test_groq_request_carries_only_the_photo_and_prompt(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -104,17 +112,17 @@ def test_groq_without_key_is_not_configured() -> None:
     assert r.outcome == "not_configured" and "GROQ_API_KEY" in (r.message or "")
 
 
-def test_ollama_and_remote_requests(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_ollama_request(monkeypatch: pytest.MonkeyPatch) -> None:
     rec = Recorder(httpx.Response(200, json={"message": {"content": '{"foods": [{"name": "koshari", "grams": 350}]}'}}))
     monkeypatch.setattr(httpx, "post", rec)
     r = OllamaAnalyzer(_settings()).analyze(_jpeg(), 30)
     assert r.outcome == "ok" and r.predictions[0].grams == 350
     chat = next(kw for url, kw in rec.calls if url.endswith("/api/chat"))
-    assert chat["json"]["model"] == "qwen2.5vl:3b" and chat["json"]["messages"][0]["content"] == PROMPT
-    rec2 = Recorder(httpx.Response(200, json={"text": '["bread"]'}))
-    monkeypatch.setattr(httpx, "post", rec2)
-    r2 = RemoteAnalyzer(_settings()).analyze(_jpeg(), 30)
-    assert r2.outcome == "ok" and set(rec2.calls[0][1]["json"]) == {"image", "prompt"}
+    assert (
+        chat["json"]["model"] == "qwen3.5:9b"
+        and chat["json"]["think"] is False
+        and chat["json"]["messages"][0]["content"] == PROMPT
+    )
 
 
 def test_factory() -> None:
@@ -135,7 +143,7 @@ def test_quality_checks() -> None:
 def test_evaluation_scoring_counts_every_photo() -> None:
     from app.analyzer.evaluate import Row, Truth, per_food, score, summarise
 
-    syn = {"baladi bread": "pita bread"}
+    syn = {"baladi bread": {"pita bread"}}
     t = Truth("a.jpg", ["White rice", "lentils", "pita bread", "fried onions"], [150, 100, 60, None])
     r = score(t, [("rice", 140.0), ("baladi bread", None), ("lentils", 130.0), ("tomato", None)], syn)
     assert r.matched == [("White rice", "rice"), ("pita bread", "baladi bread"), ("lentils", "lentils")]
@@ -149,3 +157,24 @@ def test_evaluation_scoring_counts_every_photo() -> None:
     assert s["latency_p95_ms"] == 30000.0
     foods = {x["food"]: x for x in per_food([r, failed])}
     assert foods["koshari"]["recall"] == 0.0 and foods["lentil"]["precision"] == 1.0
+
+
+def test_match_levels_are_fair_but_not_loose() -> None:
+    from app.analyzer.evaluate import match_level
+
+    syn = {"kushari": {"kushari"}, "koshari": {"kushari"}}
+    assert match_level("Koshari", "kushari", syn) == 3  # synonym group
+    assert match_level("chicken", "grilled chicken", {}) == 2  # all words inside the other name
+    assert match_level("penne pasta", "Pasta with cherry tomatoes", {}) == 2  # penne is in the pasta family
+    assert match_level("pasta with cheese", "Pasta with pumpkin and parmesan", {}) == 1  # shared food word only
+    assert match_level("bun", "Bread", {}) == 2 and match_level("cod", "grilled fish", {}) == 2  # food families
+    assert match_level("green beans", "green falafel", {}) == 0  # a colour is not a food
+    assert match_level("boiled carrots", "boiled eggs", {}) == 0  # nor is a cooking word
+
+
+def test_sample_is_repeatable_per_source() -> None:
+    from app.analyzer.evaluate import Truth, sample
+
+    truths = [Truth(f"{s}{i}.jpg", ["x"], [None], source=s) for s in "ab" for i in range(50)]
+    one, two = sample(truths, 10), sample(truths + [Truth("c1.jpg", ["x"], [None], source="c")], 10)
+    assert len(one) == 20 and [t.file for t in one] == [t.file for t in two if t.source != "c"]

@@ -207,6 +207,11 @@ export default function PhotoMealScreen() {
       {a && a.status === 'done' ? (
         <Card>
           <Txt variant="heading">Suggested foods</Txt>
+          {a.dish ? (
+            <Txt variant="bodySmall" testID="predicted-dish">
+              Looks like: {a.dish} (predicted)
+            </Txt>
+          ) : null}
           <ModelNote analysis={a} />
           {a.allergy ? (
             <Notice tone={a.allergy.status === 'please_confirm' ? 'warn' : 'info'}>

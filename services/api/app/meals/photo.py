@@ -23,12 +23,12 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.analyzer.adapters import get_analyzer
 from app.analyzer.base import UNCERTAINTY_NOTE
-from app.analyzer.mapping import allergy_flags
+from app.analyzer.mapping import allergy_flags, catalogue_contains, with_chosen
 from app.auth.deps import DB, Me
 from app.common.errors import ApiError
 from app.common.idempotency import require_idempotency_key, run_once
 from app.core.config import get_settings
-from app.db.models import Allergy, FoodItem, Meal, MealAnalysis
+from app.db.models import Allergy, Food, FoodItem, Meal, MealAnalysis
 from app.jobs import queue
 from app.kg.bridge import get_allergens, get_kg
 from app.meals.router import ERRORS, MealIn, MealItemIn, MealSavedOut, _food_items, _meal_out, _resolve_items
@@ -94,6 +94,7 @@ class AnalysisOut(BaseModel):
     model_id: str | None
     model_version: str | None
     prompt_version: str | None
+    dish: str | None = None  # the model's dish name: a prediction, shown as "looks like"
     latency_ms: int | None
     created_at: datetime
     finished_at: datetime | None
@@ -232,6 +233,7 @@ async def _analysis_out(db: AsyncSession, user_id: uuid.UUID, a: MealAnalysis) -
         model_id=a.model_id,
         model_version=a.model_version,
         prompt_version=a.prompt_version,
+        dish=a.dish,
         latency_ms=a.latency_ms,
         created_at=a.created_at,
         finished_at=a.finished_at,
@@ -399,10 +401,15 @@ async def confirm(
             raise ApiError(422, "unknown_candidate", "An item refers to a candidate that this analysis did not list.")
         accepted = linked | {d.index for d in body.decisions if d.decision == "accepted"}
         if a is not None and accepted and not body.allergy_confirmed:
-            out = await _analysis_out(db, me.user_id, a)
-            flagged = [c for c in out.candidates if c.index in accepted and c.allergy_flags]
-            if flagged:
-                names = ", ".join(sorted({f.allergen for c in flagged for f in c.allergy_flags}))
+            # checked again on the records the user chose (a food picked from the options can add an allergen)
+            _, groups = await _allergy_groups(db, me.user_id)
+            ids = [i.food_id for i in body.items if i.candidate_index is not None]
+            fdc = {f.food_id: f.source_id for f in (await db.scalars(select(Food).where(Food.food_id.in_(ids)))).all()}
+            chosen = {i.candidate_index: fdc.get(i.food_id, "") for i in body.items if i.candidate_index is not None}
+            checked = with_chosen(candidates, chosen, await catalogue_contains(db))
+            flags = allergy_flags(get_kg(), checked, groups) if groups else {}
+            names = ", ".join(sorted({f["allergen"] for i, fl in flags.items() if i in accepted for f in fl}))
+            if names:
                 raise ApiError(
                     409, "allergy_confirmation_needed",
                     f"Some foods you kept may contain {names}. Confirm them in the app before saving.",

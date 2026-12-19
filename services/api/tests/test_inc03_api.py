@@ -68,7 +68,7 @@ class FakeAnalyzer:
                                   message="The photo model did not answer within 30 seconds.")  # fmt: skip
         preds = [Prediction(n, g) for n, g in self.names]
         raw = '{"foods": [' + ", ".join(f'{{"name": "{n}", "grams": {g or "null"}}}' for n, g in self.names) + "]}"
-        return AnalyzerResult("ok", self.name, self.model_id, "fake-1", preds, raw, 1234)
+        return AnalyzerResult("ok", self.name, self.model_id, "fake-1", preds, raw, 1234, dish="rice with tahini")
 
 
 @pytest.fixture(scope="module")
@@ -154,10 +154,15 @@ def set_allergies(client: TestClient, user: dict[str, Any], items: list[str] | N
     assert r.status_code == 200, r.text
 
 
+def picked(c: dict[str, Any]) -> dict[str, Any]:
+    """The pre-selected record, or the first option, as a user would pick it in the app."""
+    return c["food"] or c["options"][0]
+
+
 def confirm_body(draft: dict[str, Any], keep: list[int], **extra: Any) -> dict[str, Any]:
     cands = draft["analysis"]["candidates"]
     items = [
-        {"food_id": cands[i]["food"]["food_id"], "grams": cands[i]["estimate_grams"] or 60, "candidate_index": i}
+        {"food_id": picked(cands[i])["food_id"], "grams": cands[i]["estimate_grams"] or 60, "candidate_index": i}
         for i in keep
     ]
     decisions = [{"index": c["index"], "decision": "accepted" if c["index"] in keep else "rejected"} for c in cands]
@@ -182,6 +187,7 @@ def test_photo_to_candidates_and_only_confirm_changes_the_twin(
     a = out["analysis"]
     assert (a["analyzer"], a["model_id"], a["model_version"]) == ("fake", "fake-vlm", "fake-1")  # NFR11
     assert a["prompt_version"] and a["latency_ms"] == 1234 and a["uncertainty_note"]
+    assert a["dish"] == "rice with tahini"  # the model's dish name is stored and shown as a prediction
     cands = a["candidates"]
     assert [c["predicted_name"] for c in cands] == ["white rice", "tahini", "pita bread"]
     assert all(c["status"] == "predicted" for c in cands)
@@ -190,6 +196,8 @@ def test_photo_to_candidates_and_only_confirm_changes_the_twin(
     assert rice["food"]["fdc_id"] == "169757" and rice["match"] == "alias"
     assert rice["kg"]["status"] == "RESOLVED"
     assert "wheat" in pita["contains"]  # declared by the catalogue: pita bread contains wheat
+    # a plain name hit is offered, not pre-selected: "spaghetti" could otherwise become "Spaghetti, spinach, dry"
+    assert pita["food"] is None and pita["match"] == "name" and pita["options"]
     assert a["allergy"]["status"] == "no_allergies"
     assert out["photo_url"] and out["upload_url"] is None
 
@@ -206,7 +214,7 @@ def test_photo_to_candidates_and_only_confirm_changes_the_twin(
     assert saved["twin_version"] == v0 + 1
     meal = saved["meal"]
     assert meal["source"] == "photo" and meal["photo_url"]
-    assert [i["fdc_id"] for i in meal["items"]] == ["169757", pita["food"]["fdc_id"]]  # the rejected one is excluded
+    assert [i["fdc_id"] for i in meal["items"]] == ["169757", picked(pita)["fdc_id"]]  # the rejected one is excluded
     again = client.post(f"/api/v1/photo-meals/{draft['draft_id']}/confirm", json=body, headers=user["headers"] | k)
     assert again.json() == saved and twin_version(client, user) == v0 + 1  # a retried Confirm adds nothing
     other = client.post(f"/api/v1/photo-meals/{draft['draft_id']}/confirm", json=body, headers=user["headers"] | key())
@@ -242,6 +250,26 @@ def test_predicted_tahini_with_sesame_allergy_asks_to_confirm(
     assert client.get("/api/v1/meals", headers=user["headers"]).json() == []  # not a silent pass
     only_rice = client.post(url, json=confirm_body(out, keep=[0]), headers=user["headers"] | key())
     assert only_rice.status_code == 200, only_rice.text  # the flagged foods were rejected: nothing to confirm
+
+
+def test_confirm_rechecks_the_food_the_user_picked(
+    client: TestClient, user: dict[str, Any], fake: tuple[FakeAnalyzer, Queue]
+) -> None:
+    model, _ = fake
+    model.names = [("white rice", 150.0)]  # nothing to warn about in the prediction
+    set_allergies(client, user, ["wheat"])
+    draft = start(client, user, jpeg())
+    out = analyze(client, user, draft["draft_id"])
+    assert out["analysis"]["candidates"][0]["allergy_flags"] == []
+    pita = client.get("/api/v1/foods/search", params={"q": "pita bread"}, headers=user["headers"]).json()["results"][0]
+    body = confirm_body(out, keep=[0])
+    body["items"][0]["food_id"] = pita["food_id"]  # the user picks a food the catalogue says contains wheat
+    r = client.post(f"/api/v1/photo-meals/{draft['draft_id']}/confirm", json=body, headers=user["headers"] | key())
+    assert (r.status_code, r.json()["code"]) == (409, "allergy_confirmation_needed"), r.text
+    assert "Wheat" in r.json()["message"]
+    body["allergy_confirmed"] = True
+    ok = client.post(f"/api/v1/photo-meals/{draft['draft_id']}/confirm", json=body, headers=user["headers"] | key())
+    assert ok.status_code == 200, ok.text
 
 
 def test_allergy_confirmed_saves_and_records_the_decision(

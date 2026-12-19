@@ -17,7 +17,6 @@ x-api-env: &api-env
   ANALYSIS_TIMEOUT_S: ${ANALYSIS_TIMEOUT_S:-30}
   GROQ_API_KEY: ${GROQ_API_KEY:-}
   OLLAMA_URL: ${OLLAMA_URL:-http://ollama:11434}
-  VLM_REMOTE_URL: ${VLM_REMOTE_URL:-}
   LLM_PROVIDER: ${LLM_PROVIDER:-}
   LLM_API_KEY: ${LLM_API_KEY:-}
   LLM_ENABLED: ${LLM_ENABLED:-false}
@@ -109,6 +108,8 @@ services:
       api: {condition: service_started}
       redis: {condition: service_healthy}
 
+  # Optional: Ollama inside Docker runs on the CPU only (about 30 s a photo on a Mac). The recommended setup is native
+  # Ollama on the host (uses the Mac GPU), reached at OLLAMA_URL=http://host.docker.internal:11434; see the INC-03 handoff.
   ollama:
     image: ollama/ollama
     profiles: ["local-vlm"]

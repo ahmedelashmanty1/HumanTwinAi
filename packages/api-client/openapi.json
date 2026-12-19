@@ -176,6 +176,17 @@
             "title": "Created At",
             "type": "string"
           },
+          "dish": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dish"
+          },
           "finished_at": {
             "anyOf": [
               {

@@ -30,6 +30,7 @@ def upgrade() -> None:
     sa.Column('model_id', sa.String(length=100), nullable=True),
     sa.Column('model_version', sa.String(length=100), nullable=True),
     sa.Column('prompt_version', sa.String(length=40), nullable=True),
+    sa.Column('dish', sa.String(length=80), nullable=True),
     sa.Column('raw_reply', sa.Text(), nullable=True),
     sa.Column('candidates', postgresql.JSONB(astext_type=sa.Text()), nullable=True),
     sa.Column('decisions', postgresql.JSONB(astext_type=sa.Text()), nullable=True),

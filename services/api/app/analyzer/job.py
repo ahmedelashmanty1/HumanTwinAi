@@ -59,7 +59,7 @@ async def _analyse(db: AsyncSession, analysis_id: uuid.UUID) -> dict[str, Any]:
 
     a.analyzer, a.model_id, a.model_version = result.analyzer, result.model_id, result.model_version
     a.prompt_version, a.raw_reply, a.latency_ms = PROMPT_VERSION, result.raw_reply or None, result.latency_ms
-    a.usage = result.usage or None
+    a.usage, a.dish = result.usage or None, result.dish
     if result.outcome == "ok":
         a.candidates = await map_predictions(db, get_kg(), result.predictions)
         a.status, a.reason, a.message = "done", None, None

@@ -9,7 +9,7 @@ from typing import Any
 
 import httpx
 
-from app.analyzer.base import PROMPT, AnalyzerResult, IMealAnalyzer, Outcome, for_model, parse_reply
+from app.analyzer.base import PROMPT, AnalyzerResult, IMealAnalyzer, Outcome, for_model, parse_dish, parse_reply
 from app.core.config import Settings, get_settings
 
 
@@ -25,6 +25,7 @@ def _result(a: IMealAnalyzer, raw: str, t0: float, version: str | None = None, *
         model_id=a.model_id,
         model_version=version,
         predictions=preds,
+        dish=parse_dish(raw) if preds else None,
         raw_reply=raw[:2000],
         latency_ms=_ms(t0),
         message=None if preds else "The model found no food in this photo.",
@@ -134,7 +135,8 @@ class OllamaAnalyzer:
             "stream": False,
             "format": "json",
             "keep_alive": "30m",
-            "options": {"temperature": 0},
+            "think": False,  # reasoning models (qwen3.5) would spend the answer budget thinking: we need only the list
+            "options": {"temperature": 0, "num_predict": 512},  # a stuck model cannot ramble until the time limit
             "messages": [{"role": "user", "content": PROMPT, "images": [b64]}],
         }
         t0 = time.monotonic()
@@ -147,45 +149,9 @@ class OllamaAnalyzer:
         return _result(self, raw, t0, version=self._digest())
 
 
-class RemoteAnalyzer:
-    """The Colab notebook server (docs/reference/legacy_demo/Qwen_on_Colab.ipynb): POST /recognize {image, prompt}."""
-
-    name = "remote"
-
-    def __init__(self, s: Settings) -> None:
-        self.url = (s.vlm_remote_url or "").rstrip("/")
-        self.model_id = "Qwen2.5-VL-3B-Instruct (Colab)"
-
-    def ready(self) -> tuple[bool, str]:
-        if not self.url:
-            return False, "VLM_REMOTE_URL is not set in .env."
-        try:
-            httpx.get(f"{self.url}/health", timeout=5).raise_for_status()
-        except Exception:
-            return False, "The Colab server cannot be reached. Is the notebook still running?"
-        return True, "The Colab server is ready."
-
-    def analyze(self, jpeg: bytes, timeout_s: float) -> AnalyzerResult:
-        if not self.url:
-            return AnalyzerResult("not_configured", self.name, self.model_id, message=self.ready()[1])
-        t0 = time.monotonic()
-        try:
-            r = httpx.post(
-                f"{self.url}/recognize",
-                json={"image": base64.b64encode(for_model(jpeg)).decode(), "prompt": PROMPT},
-                timeout=timeout_s,
-            )
-            r.raise_for_status()
-            raw = str(r.json().get("text") or "")
-        except Exception as exc:
-            return _failure(self, exc, t0, timeout_s)
-        return _result(self, raw, t0)
-
-
-ADAPTERS: dict[str, type[GroqAnalyzer] | type[OllamaAnalyzer] | type[RemoteAnalyzer]] = {
+ADAPTERS: dict[str, type[GroqAnalyzer] | type[OllamaAnalyzer]] = {
     "groq": GroqAnalyzer,
     "ollama": OllamaAnalyzer,
-    "remote": RemoteAnalyzer,
 }
 
 
@@ -193,5 +159,8 @@ def get_analyzer(name: str | None = None, settings: Settings | None = None) -> I
     """The configured adapter (MEAL_ANALYZER), or None when photo analysis is off."""
     s = settings or get_settings()
     choice = name or s.meal_analyzer
+    choice, _, model = choice.partition(":")  # "ollama:qwen2.5vl:7b" picks a model, e.g. for the evaluation
+    if model:
+        s = s.model_copy(update={f"{choice}_model": model})
     cls = ADAPTERS.get(choice)
     return cls(s) if cls else None

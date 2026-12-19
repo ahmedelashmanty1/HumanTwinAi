@@ -115,7 +115,7 @@ export function CandidateCard({ item, onChange }: { item: ReviewItem; onChange: 
             removeLabel={`Remove ${item.predictedName}`}>
             <Txt variant="caption">
               FoodData Central {item.draft.fdc_id}
-              {item.match === 'similar' || item.match === 'none' ? ' · chosen by you' : ` · ${item.match} match`}
+              {item.match === 'fdc_id' || item.match === 'alias' ? ` · ${item.match} match` : ' · chosen by you'}
             </Txt>
             {label ? <Pill text={label} tone="warn" /> : null}
           </ItemRow>
@@ -125,9 +125,11 @@ export function CandidateCard({ item, onChange }: { item: ReviewItem; onChange: 
       ) : (
         <View style={{ gap: space.xs }}>
           <Txt variant="bodySmall" testID={`nomatch-${item.candidateIndex}`}>
-            {item.match === 'similar'
-              ? 'Only similar names were found. Pick the right food, or search:'
-              : 'No FoodData Central match. Search for the food, or remove it.'}
+            {item.match === 'name'
+              ? 'Pick the food that matches (they differ in nutrients, e.g. cooked or dry), or search:'
+              : item.match === 'similar'
+                ? 'Only similar names were found. Pick the right food, or search:'
+                : 'No FoodData Central match. Search for the food, or remove it.'}
           </Txt>
           {item.options.map((o) => (
             <Pressable
@@ -138,7 +140,9 @@ export function CandidateCard({ item, onChange }: { item: ReviewItem; onChange: 
               <Txt variant="bodySmall" style={{ color: colors.ink }}>
                 {o.name}
               </Txt>
-              <Txt variant="caption">FDC {o.fdc_id} · similar name</Txt>
+              <Txt variant="caption">
+                FDC {o.fdc_id} · {o.match === 'similar' ? 'similar name' : 'name match'}
+              </Txt>
             </Pressable>
           ))}
           <FoodSearch onPick={pick} />

@@ -17,20 +17,27 @@ from typing import Literal, Protocol
 
 from PIL import Image
 
-PROMPT_VERSION = "v2-2026-12-18"
+PROMPT_VERSION = "v3-2026-12-18"
 PROMPT = (
-    "List the foods and ingredients you can see in this photo. "
-    'Reply with only a JSON object like {"foods": [{"name": "white rice", "grams": 150}, '
-    '{"name": "grilled chicken", "grams": 120}]}. '
-    "Use short English names in lower case. Name only what is visible. Do not guess hidden ingredients, oils or "
-    "sauces. grams is your rough estimate of the visible amount, or null if you cannot tell. "
-    'If there is no food, reply {"foods": []}.'
+    'Look at this meal photo. Name the dish if it is a known dish (any cuisine, for example "koshari" or '
+    '"chicken caesar salad"), and list each separate food you can see. '
+    'Reply with only a JSON object like {"dish": "grilled chicken with rice", "foods": [{"name": "white rice", '
+    '"grams": 150}, {"name": "grilled chicken", "grams": 120}]}. '
+    "Use short English names in lower case. List each food once; do not split a food into its parts. "
+    "Name only what is visible: do not guess hidden ingredients, oils or sauces. grams is your rough estimate of the "
+    "visible amount, or null if you cannot tell. dish is null if it is not a known dish. If there is no food, reply "
+    '{"dish": null, "foods": []}.'
 )
 UNCERTAINTY_NOTE = (
     "The model names what it can see, in its own words. It gives no confidence score, cannot see hidden ingredients, "
     "oil or sauces, and cannot weigh food: any grams are rough estimates. Check each food and its amount."
 )
 MAX_FOODS = 12
+# Things models list that are not food: dropped from predictions (they would only add noise to the review).
+NOT_FOOD = frozenset(
+    "cup mug glass bowl plate dish tray spoon fork knife chopsticks napkin tissue table tablecloth placemat "
+    "container box bottle can lid straw jar pan pot skewer toothpick paper foil wrapper bag hand".split()
+)
 MODEL_IMAGE_SIDE = 1024
 
 Outcome = Literal["ok", "no_food", "timeout", "unavailable", "error", "not_configured"]
@@ -55,6 +62,7 @@ class AnalyzerResult:
     latency_ms: int | None = None
     message: str | None = None  # user-facing reason when the outcome is not "ok"
     usage: dict[str, int] = field(default_factory=dict)  # tokens, when the provider reports them
+    dish: str | None = None  # the dish name the model suggests (e.g. "koshari"), a prediction like the foods
 
 
 class IMealAnalyzer(Protocol):
@@ -128,7 +136,23 @@ def parse_reply(text: str) -> list[Prediction]:
         if not isinstance(name, str | int | float) or isinstance(name, bool):
             continue
         n = _clean(str(name))
-        if 1 < len(n) <= 40 and n not in seen:
+        if 1 < len(n) <= 40 and n not in seen and n not in NOT_FOOD:
             seen.add(n)
             out.append(Prediction(n, grams))
     return out[:MAX_FOODS]
+
+
+def parse_dish(text: str) -> str | None:
+    """The "dish" field of a JSON reply, cleaned; None when absent, empty or not a string."""
+    m = re.search(r"\{.*\}", _THINK.sub("", text or ""), re.S)
+    if not m:
+        return None
+    try:
+        value = json.loads(m.group(0))
+    except ValueError:
+        return None
+    dish = value.get("dish") if isinstance(value, dict) else None
+    if not isinstance(dish, str):
+        return None
+    d = _clean(dish)
+    return d if 1 < len(d) <= 60 and d not in ("null", "none", "unknown") else None

@@ -38,13 +38,12 @@ class Settings(BaseSettings):
     kg_enabled: bool = True
     fdc_data_dir: Path = REPO_ROOT / "data" / "fdc"
 
-    meal_analyzer: Literal["groq", "ollama", "remote", "none"] = "none"
+    meal_analyzer: Literal["ollama", "groq", "none"] = "none"
     groq_api_key: str | None = None
     groq_model: str = "qwen/qwen3.8-27b"  # Groq preview model (checked 2026-12-18); may be withdrawn at short notice
     groq_base_url: str = "https://api.groq.com/openai/v1"
     ollama_url: str | None = None
-    ollama_model: str = "qwen2.5vl:3b"
-    vlm_remote_url: str | None = None
+    ollama_model: str = "qwen3.5:9b"  # chosen by the INC-03 evaluation (docs/evaluation)
     analysis_timeout_s: int = Field(default=30, ge=5, le=300)  # NFR02: photo analysis budget
     draft_photo_hours: int = Field(default=24, ge=1)  # photos of abandoned drafts are deleted after this
     llm_provider: str | None = None
@@ -61,7 +60,6 @@ class Settings(BaseSettings):
         "s3_public_endpoint",
         "groq_api_key",
         "ollama_url",
-        "vlm_remote_url",
         "llm_provider",
         "llm_api_key",
         mode="before",

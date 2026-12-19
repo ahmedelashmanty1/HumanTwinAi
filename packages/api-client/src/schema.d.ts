@@ -752,6 +752,8 @@ export interface components {
              * Format: date-time
              */
             created_at: string;
+            /** Dish */
+            dish?: string | null;
             /** Finished At */
             finished_at: string | null;
             /** Latency Ms */

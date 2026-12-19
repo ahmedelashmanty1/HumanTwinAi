@@ -133,6 +133,7 @@ class MealAnalysis(Base):
     model_id: Mapped[str | None] = mapped_column(String(100))
     model_version: Mapped[str | None] = mapped_column(String(100))
     prompt_version: Mapped[str | None] = mapped_column(String(40))
+    dish: Mapped[str | None] = mapped_column(String(80))  # the model's dish name, a prediction
     raw_reply: Mapped[str | None] = mapped_column(Text)
     candidates: Mapped[list[dict[str, Any]] | None] = mapped_column(JSONB)
     decisions: Mapped[dict[str, Any] | None] = mapped_column(JSONB)  # what the user accepted / rejected at Confirm
