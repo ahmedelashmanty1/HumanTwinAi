@@ -24,7 +24,7 @@ can fill in records by itself (section 12). **The phone part has never run on a 
 | Estimated energy labelled as an estimate, with its method | Met | `test_estimated_energy_is_separate_labelled_and_recalculated`; shown on the record's screen with its source |
 | No target without a source | Met | `test_every_target_has_a_source_and_none_is_invented`; app test |
 
-Checks run: 508 backend tests, 73 app tests, ruff, mypy, `alembic check`, TypeScript, ESLint and Prettier all pass. The
+Checks run: 512 backend tests, 76 app tests, ruff, mypy, `alembic check`, TypeScript, ESLint and Prettier all pass. The
 migration was run down and up on a copy of the development database and kept every row (both migrations).
 
 ## 3. What was built
@@ -152,3 +152,29 @@ count once, whichever comes first.
 | `@kingstinct/react-native-healthkit` 16.2 | Reads Apple Health |
 | `react-native-nitro-modules` 0.37 | Required by the package above |
 | `expo-build-properties` 58.0 | Sets Android 8 as the oldest version, which Health Connect needs |
+
+## 13. Recheck of INC-03, INC-04 and INC-05 before merging (2026-12-19)
+
+**Method:** each branch checked on its own from a fresh GitHub clone and an empty database; a merge rehearsal; all 39
+catalogue meals read against nine allergies and eight diet rules; a live run with throwaway accounts.
+
+**Fixed (in this branch):**
+| Requirement | What was wrong | Now |
+|---|---|---|
+| Table 3-20, Detect Duplicate Meal | The same meal could be logged twice without a question | Same foods within 30 minutes: asked first, by hand, by photo and from a suggestion |
+| Table 3-20, Resolve Profile Conflict | A food both liked and an allergen was not pointed out | Both are shown; the allergy applies until the user changes one |
+| FR04, FR23 | A blood-sugar goal was ignored silently | The suggestion says it was not used, because no sourced limit is on file |
+| FR34 | "I ate this" changed to "Not today" left the meal in the log without saying so | The app says it still counts and where to delete it |
+| FR02 | "shellfish" is not a name the graph knows, so it blocked every meal without help | The app offers "Crustacean shellfish"; it is never applied by itself |
+
+**Still open:**
+- NFR01: photo analysis p95 was 11.5 s, over the 10 s target (within the 30 s limit). Record the reason or change the target.
+- INC-03: the two photo models were not compared, because there is no Groq key.
+- FR38 (phone import) is outside the MVP in the plan, and quick add uses a model although INC-05 said not yet. Both were
+  asked for. The plan and report need updating.
+- Any recorded condition, most medicines, and people whose age has no sourced sodium level get no suggestion.
+- Pregnancy is only known if typed as a condition. The app does not ask. INC-06 must ask before a simulation.
+- Table 3-20, Clarify Ingredients: the app says oil cannot be seen, but does not ask how much was used.
+
+**Merging:** use "Create a merge commit", in the order PR 1, 2, 3 (rehearsed, no conflicts). "Squash and merge" gave 8
+conflicting files at PR 2.

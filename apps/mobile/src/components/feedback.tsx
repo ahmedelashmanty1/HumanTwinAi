@@ -117,7 +117,13 @@ export function FeedbackPanel({ rec }: { rec: Recommendation }) {
         <Txt variant="bodySmall" style={styles.label}>
           {given ? `Your answer: ${ANSWER_LABEL[given.answer]}` : 'What did you do with it?'}
         </Txt>
-        {given?.meal_id ? <Txt variant="caption">The meal was added to your log.</Txt> : null}
+        {given?.meal_id ? (
+          <Txt variant="caption" testID="logged-note">
+            {given.answer === 'followed'
+              ? 'The meal was added to your log.'
+              : 'The meal you added is still in your log and still counts. Correct or delete it on the Log tab.'}
+          </Txt>
+        ) : null}
         <SavedNote version={version} />
         {given ? <Txt variant="caption">Change your answer:</Txt> : null}
         <View style={styles.chips}>

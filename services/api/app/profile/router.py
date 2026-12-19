@@ -4,6 +4,7 @@ Corrections keep history: removed allergies, conditions, preferences and goals g
 result points to its replacement. Nothing is overwritten silently (FR17).
 """
 
+import asyncio
 import uuid
 from datetime import UTC, date, datetime
 from typing import Any
@@ -27,10 +28,11 @@ from app.db.models import (
     User,
 )
 from app.db.models.enums import PREFERENCE_TYPES
-from app.kg.bridge import get_allergens
+from app.kg.bridge import get_allergens, get_kg
 from app.profile.schemas import (
     AllergyOut,
     ConditionOut,
+    ConflictOut,
     DeclaredList,
     GoalIn,
     GoalOut,
@@ -45,6 +47,7 @@ from app.profile.schemas import (
     TwinRef,
     WeightOut,
 )
+from app.safety.signature import mentions
 from app.twin.service import Source, get_twin, latest_state, latest_weight, record_change
 
 router = APIRouter(prefix="/api/v1/profile", tags=["profile"])
@@ -93,6 +96,27 @@ def _lab_out(lab: LabResult) -> LabOut:
         unit=lab.unit,
         test_date=lab.test_date,
     )
+
+
+def _conflicts(likes: list[str], allergies: list[Allergy]) -> list[ConflictOut]:
+    """Liked foods that match a recorded allergy, by name ("peanut butter") or in the knowledge graph ("shrimp")."""
+    if not likes or not allergies:
+        return []
+    table, kg = get_allergens(), get_kg()
+    words = {a.allergen: [a.allergen, *(w for w, g in table.aliases.items() if g == a.kg_group)] for a in allergies}
+    linked: dict[str, set[str]] = {}
+    groups = sorted({a.kg_group for a in allergies if a.kg_group})
+    if kg.ok and groups:
+        items = [{"name": x, "status": "predicted"} for x in likes]
+        found = kg.check_meal({"person": {"allergies": groups}, "meal": {"items": items}})["allergy"]
+        for m in found["potential_matches"] + found["confirmed_matches"]:
+            linked.setdefault(likes[int(m["path"].split("[")[1].split("]")[0])], set()).add(m["id"])
+    return [
+        ConflictOut(food=food, allergen=a.allergen)
+        for food in likes
+        for a in allergies
+        if a.kg_group in linked.get(food, ()) or any(mentions(w, [food]) for w in words[a.allergen])
+    ]
 
 
 async def load_profile(db: AsyncSession, user_id: uuid.UUID) -> ProfileOut:
@@ -153,6 +177,9 @@ async def load_profile(db: AsyncSession, user_id: uuid.UUID) -> ProfileOut:
     if not goals:
         unknown.append("goal")
 
+    likes = [p.value for p in prefs if p.type == "like"]
+    conflicts = await asyncio.to_thread(_conflicts, likes, list(allergies))
+
     return ProfileOut(
         user_id=user.user_id,
         name=user.name,
@@ -189,6 +216,7 @@ async def load_profile(db: AsyncSession, user_id: uuid.UUID) -> ProfileOut:
         },
         goals=[_goal_out(g) for g in goals],
         labs=[_lab_out(lab) for lab in labs],
+        conflicts=conflicts,
         unknown=unknown,
         twin=TwinRef(current_version=twin.current_version, updated_at=state.timestamp if state else None),
     )

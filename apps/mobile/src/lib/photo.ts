@@ -92,6 +92,7 @@ export function confirmBody(
       decision: r.accepted && r.draft ? ('accepted' as const) : ('rejected' as const),
     })),
     allergy_confirmed: allergyConfirmed,
+    confirm_new: false,
   };
 }
 

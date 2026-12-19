@@ -348,7 +348,8 @@ export interface paths {
         put?: never;
         /**
          * Add Meal
-         * @description Confirm a meal entered by hand. The twin gets a new version. A retry with the same key creates nothing.
+         * @description Confirm a meal entered by hand. The twin gets a new version. A retry with the same key creates nothing. The
+         *     same foods around the same time are refused (409 duplicate_meal) until the request carries `confirm_new: true`.
          */
         post: operations["add_meal_api_v1_meals_post"];
         delete?: never;
@@ -1242,6 +1243,16 @@ export interface components {
             /** Name */
             name: string;
         };
+        /**
+         * ConflictOut
+         * @description A food recorded both as liked and as an allergen. The allergy rule applies until the user changes one.
+         */
+        ConflictOut: {
+            /** Allergen */
+            allergen: string;
+            /** Food */
+            food: string;
+        };
         /** ConsideredOut */
         ConsideredOut: {
             /** Meal */
@@ -1964,6 +1975,12 @@ export interface components {
         };
         /** MealIn */
         MealIn: {
+            /**
+             * Confirm New
+             * @description The user was told the same meal is already logged around this time and says it is another
+             * @default false
+             */
+            confirm_new: boolean;
             /** Items */
             items: components["schemas"]["MealItemIn"][];
             /**
@@ -2259,6 +2276,12 @@ export interface components {
              * @default false
              */
             allergy_confirmed: boolean;
+            /**
+             * Confirm New
+             * @description The user was told the same meal is already logged around this time and says it is another
+             * @default false
+             */
+            confirm_new: boolean;
             /** Decisions */
             decisions?: components["schemas"]["CandidateDecision"][];
             /** Items */
@@ -2453,6 +2476,11 @@ export interface components {
              * @enum {string}
              */
             conditions_declared: "unknown" | "none" | "listed";
+            /**
+             * Conflicts
+             * @description Liked foods that match a recorded allergy; the user decides
+             */
+            conflicts: components["schemas"]["ConflictOut"][];
             /** Date Of Birth */
             date_of_birth: string | null;
             /** Email */

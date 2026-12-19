@@ -51,6 +51,11 @@ def limitations(c: Candidate, run: CheckRun, ctx: Context, lifestyle: dict[str, 
         out.append(
             Reason(f'Your budget "{budget}" could not be compared. Use low, medium or high.', "twin:context.budget")
         )
+    if any(g["goal_type"] == "glucose_control" for g in ctx.snapshot.get("goals", [])):
+        out.append(
+            Reason("Your goal to control blood sugar was not used: no sourced meal limit for it is on file.",
+                   "twin:goals")
+        )  # fmt: skip
     if any(r.casefold() == "halal" for r in ctx.snapshot.get("preferences", {}).get("dietary_rule", [])):
         out.append(
             Reason("Halal excludes pork and alcohol here. How the meat was slaughtered cannot be confirmed.",

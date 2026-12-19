@@ -942,6 +942,25 @@
         "title": "ConditionOut",
         "type": "object"
       },
+      "ConflictOut": {
+        "description": "A food recorded both as liked and as an allergen. The allergy rule applies until the user changes one.",
+        "properties": {
+          "allergen": {
+            "title": "Allergen",
+            "type": "string"
+          },
+          "food": {
+            "title": "Food",
+            "type": "string"
+          }
+        },
+        "required": [
+          "food",
+          "allergen"
+        ],
+        "title": "ConflictOut",
+        "type": "object"
+      },
       "ConsideredOut": {
         "properties": {
           "meal": {
@@ -2861,6 +2880,12 @@
       },
       "MealIn": {
         "properties": {
+          "confirm_new": {
+            "default": false,
+            "description": "The user was told the same meal is already logged around this time and says it is another",
+            "title": "Confirm New",
+            "type": "boolean"
+          },
           "items": {
             "items": {
               "$ref": "#/components/schemas/MealItemIn"
@@ -3697,6 +3722,12 @@
             "title": "Allergy Confirmed",
             "type": "boolean"
           },
+          "confirm_new": {
+            "default": false,
+            "description": "The user was told the same meal is already logged around this time and says it is another",
+            "title": "Confirm New",
+            "type": "boolean"
+          },
           "decisions": {
             "items": {
               "$ref": "#/components/schemas/CandidateDecision"
@@ -4329,6 +4360,14 @@
             "title": "Conditions Declared",
             "type": "string"
           },
+          "conflicts": {
+            "description": "Liked foods that match a recorded allergy; the user decides",
+            "items": {
+              "$ref": "#/components/schemas/ConflictOut"
+            },
+            "title": "Conflicts",
+            "type": "array"
+          },
           "date_of_birth": {
             "anyOf": [
               {
@@ -4455,6 +4494,7 @@
           "preferences",
           "goals",
           "labs",
+          "conflicts",
           "unknown",
           "twin"
         ],
@@ -8098,7 +8138,7 @@
         ]
       },
       "post": {
-        "description": "Confirm a meal entered by hand. The twin gets a new version. A retry with the same key creates nothing.",
+        "description": "Confirm a meal entered by hand. The twin gets a new version. A retry with the same key creates nothing. The\nsame foods around the same time are refused (409 duplicate_meal) until the request carries `confirm_new: true`.",
         "operationId": "add_meal_api_v1_meals_post",
         "parameters": [
           {

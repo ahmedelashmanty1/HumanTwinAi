@@ -31,7 +31,16 @@ from app.core.config import get_settings
 from app.db.models import Allergy, Food, FoodItem, Meal, MealAnalysis
 from app.jobs import queue
 from app.kg.bridge import get_allergens, get_kg
-from app.meals.router import ERRORS, MealIn, MealItemIn, MealSavedOut, _food_items, _meal_out, _resolve_items
+from app.meals.router import (
+    ERRORS,
+    MealIn,
+    MealItemIn,
+    MealSavedOut,
+    _food_items,
+    _meal_out,
+    _resolve_items,
+    refuse_duplicate,
+)
 from app.media.quality import MAX_BYTES, check_photo
 from app.media.storage import StorageService
 from app.profile.router import health_profile
@@ -425,6 +434,8 @@ async def confirm(
                     409, "allergy_confirmation_needed", message + "Have you checked that this is what you ate?"
                 )
         resolved = await _resolve_items(db, body)
+        if not body.confirm_new:
+            await refuse_duplicate(db, me.user_id, body.meal_time, {i.food_id for i in body.items})
         meal.meal_time, meal.local_date, meal.meal_type = body.meal_time, body.meal_time.date(), body.meal_type
         meal.entry_time, meal.confirmation_status = datetime.now(UTC), "confirmed"
         food_items: list[FoodItem] = _food_items(meal, resolved)

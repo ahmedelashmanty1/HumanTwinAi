@@ -18,6 +18,7 @@ from app.auth.deps import DB, Me
 from app.common.errors import ApiError, ErrorBody
 from app.common.idempotency import require_idempotency_key, run_once
 from app.db.models import AgentResult, Feedback, FoodItem, HealthProfile, Meal, Preference, Recommendation, User
+from app.meals.router import refuse_duplicate
 from app.safety.signature import mentions
 from app.twin.service import Source, record_change
 
@@ -168,6 +169,11 @@ async def give_feedback(
         if body.add_to_log:
             logged = await db.get(Meal, old.meal_id) if old is not None and old.meal_id else None
             if logged is None or logged.deleted_at is not None:  # a second "I ate this" logs the meal once
+                try:
+                    await refuse_duplicate(db, me.user_id, body.at, {uuid.UUID(i["food_id"]) for i in meal["items"]})
+                except ApiError as exc:
+                    text = "This meal is already in your log around this time. Choose not to add it, then save."
+                    raise ApiError(409, exc.code, text, "add_to_log") from exc
                 kind = (rec.model_config_used or {})["request"].get("meal_type")
                 new_meal = await _log_meal(db, me.user_id, body, meal, kind)
         if (

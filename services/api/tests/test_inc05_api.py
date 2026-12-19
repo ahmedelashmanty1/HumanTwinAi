@@ -421,3 +421,32 @@ def test_an_import_takes_only_the_four_kinds_and_needs_an_account(client: TestCl
     assert client.post("/api/v1/health-import", json=body | {"samples": []}, headers=key()).status_code == 401
     a, b = person(client), person(client)
     assert counts(phone(client, a, steps_of(100)))[0] == counts(phone(client, b, steps_of(100)))[0] == 1
+
+
+def test_a_meal_already_logged_by_hand_is_not_added_again_from_a_suggestion(client: TestClient) -> None:  # noqa: F811
+    h = person(client)
+    rec = ask(client, h)
+    meal = [{"food_id": i["food_id"], "grams": i["grams"]} for i in rec["meal"]["items"]]
+    r = client.post("/api/v1/meals", json={"items": meal, "meal_time": now()}, headers=h | key())
+    assert r.status_code == 201, r.text
+    assert answer(client, h, rec["recommendation_id"], 409, add_to_log=True)["code"] == "duplicate_meal"
+    assert answer(client, h, rec["recommendation_id"])["feedback"]["meal_id"] is None
+    assert len(client.get("/api/v1/meals", headers=h).json()) == 1
+
+
+def test_a_liked_food_that_is_an_allergen_is_shown_with_the_allergy(client: TestClient) -> None:  # noqa: F811
+    h = person(client)
+    body = {
+        "allergies": {"declared": "listed", "items": ["peanut", "crustacean shellfish", "kiwi"]},
+        "preferences": {"like": ["Peanut butter", "shrimp", "kiwi", "lentils"]},
+    }
+    r = client.put("/api/v1/profile", json=body, headers=h | key())
+    assert r.status_code == 200, r.text
+    found = {(c["food"], c["allergen"]) for c in client.get("/api/v1/profile", headers=h).json()["conflicts"]}
+    assert found == {("Peanut butter", "peanut"), ("shrimp", "crustacean shellfish"), ("kiwi", "kiwi")}
+
+
+def test_a_blood_sugar_goal_is_said_to_be_unused(client: TestClient) -> None:  # noqa: F811
+    h = person(client)
+    assert client.post("/api/v1/profile/goals", json={"goal_type": "glucose_control"}, headers=h | key()).is_success
+    assert any("blood sugar was not used" in x["text"] for x in ask(client, h)["limitations"])

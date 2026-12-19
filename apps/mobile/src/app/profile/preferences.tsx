@@ -3,6 +3,7 @@ import type { Profile } from '@humantwin/api-client';
 import { useState } from 'react';
 
 import { Button, ChipInput, FormError, Notice, SavedNote } from '@/components/form';
+import { Conflicts } from '@/components/profile';
 import { Card, Page, Txt } from '@/components/ui';
 import { useProfile, useSaveProfile } from '@/lib/queries';
 
@@ -35,6 +36,7 @@ function PreferencesEditor({ saved }: { saved: Profile }) {
 
   return (
     <Page>
+      <Conflicts profile={saved} />
       <Card>
         <Txt variant="heading">Dietary rules</Txt>
         <Notice>A rule always applies: a meal that breaks it is never suggested.</Notice>
