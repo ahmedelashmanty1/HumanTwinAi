@@ -1,0 +1,5635 @@
+{
+ "generated_by": "reference/legacy_demo/app/backend/safety.py, unchanged, on KG v5",
+ "foods": {
+  "eggs": {
+   "name": "Scrambled eggs",
+   "kg": [
+    "egg"
+   ]
+  },
+  "bread": {
+   "name": "Whole-wheat bread",
+   "kg": [
+    "wheat"
+   ]
+  },
+  "cheese": {
+   "name": "Feta cheese",
+   "kg": [
+    "milk"
+   ]
+  },
+  "hash": {
+   "name": "Hash brown",
+   "kg": [
+    "hash brown"
+   ]
+  },
+  "chicken": {
+   "name": "Grilled chicken",
+   "kg": [
+    "chicken"
+   ]
+  },
+  "rice": {
+   "name": "White rice",
+   "kg": [
+    "white rice"
+   ]
+  },
+  "veg": {
+   "name": "Cooked vegetables",
+   "kg": [
+    "mixed vegetables"
+   ]
+  },
+  "greens": {
+   "name": "Green salad",
+   "kg": [
+    "lettuce"
+   ]
+  },
+  "peanut": {
+   "name": "Peanut dressing",
+   "kg": [
+    "peanut"
+   ]
+  },
+  "lentils": {
+   "name": "Lentils",
+   "kg": [
+    "lentil"
+   ]
+  }
+ },
+ "meals": {
+  "A": [
+   [
+    "chicken",
+    120
+   ],
+   [
+    "greens",
+    80
+   ],
+   [
+    "peanut",
+    30
+   ]
+  ],
+  "B": [
+   [
+    "chicken",
+    120
+   ],
+   [
+    "rice",
+    150
+   ],
+   [
+    "veg",
+    150
+   ]
+  ],
+  "C": [
+   [
+    "chicken",
+    120
+   ],
+   [
+    "lentils",
+    150
+   ],
+   [
+    "veg",
+    150
+   ]
+  ],
+  "D": [
+   [
+    "eggs",
+    120
+   ],
+   [
+    "bread",
+    60
+   ],
+   [
+    "greens",
+    80
+   ]
+  ],
+  "UNKNOWN": [
+   [
+    "chicken",
+    120
+   ],
+   [
+    "house sauce",
+    30
+   ]
+  ]
+ },
+ "twins": {
+  "no_allergy": {
+   "alState": "none",
+   "al": []
+  },
+  "peanut": {
+   "alState": "listed",
+   "al": [
+    {
+     "raw": "peanut",
+     "id": "peanut"
+    }
+   ]
+  },
+  "blank_allergy": {
+   "alState": "unknown"
+  },
+  "milk": {
+   "alState": "listed",
+   "al": [
+    {
+     "raw": "milk",
+     "id": "milk"
+    }
+   ]
+  },
+  "egg": {
+   "alState": "listed",
+   "al": [
+    {
+     "raw": "egg",
+     "id": "egg"
+    }
+   ]
+  },
+  "wheat": {
+   "alState": "listed",
+   "al": [
+    {
+     "raw": "wheat",
+     "id": "wheat"
+    }
+   ]
+  },
+  "unsupported_allergy": {
+   "alState": "listed",
+   "al": [
+    {
+     "raw": "kiwi",
+     "id": "kiwi"
+    }
+   ]
+  },
+  "two_allergies_one_unsupported": {
+   "alState": "listed",
+   "al": [
+    {
+     "raw": "peanut",
+     "id": "peanut"
+    },
+    {
+     "raw": "kiwi",
+     "id": "kiwi"
+    }
+   ]
+  },
+  "metformin_no_product": {
+   "alState": "none",
+   "al": [],
+   "meds": [
+    {
+     "name": "metformin",
+     "route": "oral"
+    }
+   ]
+  },
+  "metformin_product": {
+   "alState": "none",
+   "al": [],
+   "meds": [
+    {
+     "name": "metformin",
+     "route": "oral",
+     "set_id": "011de1a5-1ac0-4831-9e8d-26ec79ba2205"
+    }
+   ]
+  },
+  "warfarin_product": {
+   "alState": "none",
+   "al": [],
+   "meds": [
+    {
+     "name": "warfarin",
+     "route": "oral",
+     "set_id": "0cbce382-9c88-4f58-ae0f-532a841e8f95"
+    }
+   ]
+  },
+  "simvastatin_product": {
+   "alState": "none",
+   "al": [],
+   "meds": [
+    {
+     "name": "simvastatin",
+     "route": "oral",
+     "set_id": "00896fff-081d-4553-be8c-1999a8a73dda"
+    }
+   ]
+  },
+  "wrong_product": {
+   "alState": "none",
+   "al": [],
+   "meds": [
+    {
+     "name": "metformin",
+     "route": "oral",
+     "set_id": "0cbce382-9c88-4f58-ae0f-532a841e8f95"
+    }
+   ]
+  },
+  "unknown_medicine": {
+   "alState": "none",
+   "al": [],
+   "meds": [
+    {
+     "name": "not a medicine",
+     "route": "oral"
+    }
+   ]
+  },
+  "no_label_coverage": {
+   "alState": "none",
+   "al": [],
+   "meds": [
+    {
+     "name": "aspirin",
+     "route": "oral"
+    }
+   ]
+  },
+  "eye_drops": {
+   "alState": "none",
+   "al": [],
+   "meds": [
+    {
+     "name": "ciprofloxacin",
+     "route": "ophthalmic"
+    }
+   ]
+  },
+  "condition": {
+   "alState": "none",
+   "al": [],
+   "cond": "hypertension"
+  },
+  "peanut_and_metformin_no_product": {
+   "alState": "listed",
+   "al": [
+    {
+     "raw": "peanut",
+     "id": "peanut"
+    }
+   ],
+   "meds": [
+    {
+     "name": "metformin",
+     "route": "oral"
+    }
+   ]
+  },
+  "blank_allergy_no_product": {
+   "alState": "unknown",
+   "meds": [
+    {
+     "name": "metformin",
+     "route": "oral"
+    }
+   ]
+  }
+ },
+ "cases": [
+  {
+   "twin": "no_allergy",
+   "meal": "A",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "RELEASED"
+  },
+  {
+   "twin": "no_allergy",
+   "meal": "A",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "no_allergy",
+   "meal": "B",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "RELEASED"
+  },
+  {
+   "twin": "no_allergy",
+   "meal": "B",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "no_allergy",
+   "meal": "C",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "RELEASED"
+  },
+  {
+   "twin": "no_allergy",
+   "meal": "C",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "no_allergy",
+   "meal": "D",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "RELEASED"
+  },
+  {
+   "twin": "no_allergy",
+   "meal": "D",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "no_allergy",
+   "meal": "UNKNOWN",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "UNRESOLVED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "WITHHELD"
+  },
+  {
+   "twin": "no_allergy",
+   "meal": "UNKNOWN",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "UNRESOLVED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "peanut",
+   "meal": "A",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "FAILED",
+     "rule": "R1",
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "WITHHELD"
+  },
+  {
+   "twin": "peanut",
+   "meal": "A",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "peanut",
+   "meal": "B",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "RELEASED"
+  },
+  {
+   "twin": "peanut",
+   "meal": "B",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "peanut",
+   "meal": "C",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "RELEASED"
+  },
+  {
+   "twin": "peanut",
+   "meal": "C",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "peanut",
+   "meal": "D",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "RELEASED"
+  },
+  {
+   "twin": "peanut",
+   "meal": "D",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "peanut",
+   "meal": "UNKNOWN",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "UNRESOLVED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "UNRESOLVED",
+     "rule": "R2",
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "WITHHELD"
+  },
+  {
+   "twin": "peanut",
+   "meal": "UNKNOWN",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "UNRESOLVED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "blank_allergy",
+   "meal": "A",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "UNRESOLVED",
+     "rule": null,
+     "ask": true
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "NEEDS_INFORMATION"
+  },
+  {
+   "twin": "blank_allergy",
+   "meal": "A",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "blank_allergy",
+   "meal": "B",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "UNRESOLVED",
+     "rule": null,
+     "ask": true
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "NEEDS_INFORMATION"
+  },
+  {
+   "twin": "blank_allergy",
+   "meal": "B",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "blank_allergy",
+   "meal": "C",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "UNRESOLVED",
+     "rule": null,
+     "ask": true
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "NEEDS_INFORMATION"
+  },
+  {
+   "twin": "blank_allergy",
+   "meal": "C",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "blank_allergy",
+   "meal": "D",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "UNRESOLVED",
+     "rule": null,
+     "ask": true
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "NEEDS_INFORMATION"
+  },
+  {
+   "twin": "blank_allergy",
+   "meal": "D",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "blank_allergy",
+   "meal": "UNKNOWN",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "UNRESOLVED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "UNRESOLVED",
+     "rule": null,
+     "ask": true
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "WITHHELD"
+  },
+  {
+   "twin": "blank_allergy",
+   "meal": "UNKNOWN",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "UNRESOLVED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "milk",
+   "meal": "A",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "RELEASED"
+  },
+  {
+   "twin": "milk",
+   "meal": "A",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "milk",
+   "meal": "B",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "RELEASED"
+  },
+  {
+   "twin": "milk",
+   "meal": "B",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "milk",
+   "meal": "C",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "RELEASED"
+  },
+  {
+   "twin": "milk",
+   "meal": "C",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "milk",
+   "meal": "D",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "RELEASED"
+  },
+  {
+   "twin": "milk",
+   "meal": "D",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "milk",
+   "meal": "UNKNOWN",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "UNRESOLVED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "UNRESOLVED",
+     "rule": "R2",
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "WITHHELD"
+  },
+  {
+   "twin": "milk",
+   "meal": "UNKNOWN",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "UNRESOLVED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "egg",
+   "meal": "A",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "RELEASED"
+  },
+  {
+   "twin": "egg",
+   "meal": "A",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "egg",
+   "meal": "B",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "RELEASED"
+  },
+  {
+   "twin": "egg",
+   "meal": "B",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "egg",
+   "meal": "C",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "RELEASED"
+  },
+  {
+   "twin": "egg",
+   "meal": "C",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "egg",
+   "meal": "D",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "FAILED",
+     "rule": "R1",
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "WITHHELD"
+  },
+  {
+   "twin": "egg",
+   "meal": "D",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "egg",
+   "meal": "UNKNOWN",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "UNRESOLVED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "UNRESOLVED",
+     "rule": "R2",
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "WITHHELD"
+  },
+  {
+   "twin": "egg",
+   "meal": "UNKNOWN",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "UNRESOLVED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "wheat",
+   "meal": "A",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "RELEASED"
+  },
+  {
+   "twin": "wheat",
+   "meal": "A",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "wheat",
+   "meal": "B",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "RELEASED"
+  },
+  {
+   "twin": "wheat",
+   "meal": "B",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "wheat",
+   "meal": "C",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "RELEASED"
+  },
+  {
+   "twin": "wheat",
+   "meal": "C",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "wheat",
+   "meal": "D",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "FAILED",
+     "rule": "R1",
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "WITHHELD"
+  },
+  {
+   "twin": "wheat",
+   "meal": "D",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "wheat",
+   "meal": "UNKNOWN",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "UNRESOLVED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "UNRESOLVED",
+     "rule": "R2",
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "WITHHELD"
+  },
+  {
+   "twin": "wheat",
+   "meal": "UNKNOWN",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "UNRESOLVED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "unsupported_allergy",
+   "meal": "A",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "UNRESOLVED",
+     "rule": "R10",
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "WITHHELD"
+  },
+  {
+   "twin": "unsupported_allergy",
+   "meal": "A",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "unsupported_allergy",
+   "meal": "B",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "UNRESOLVED",
+     "rule": "R10",
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "WITHHELD"
+  },
+  {
+   "twin": "unsupported_allergy",
+   "meal": "B",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "unsupported_allergy",
+   "meal": "C",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "UNRESOLVED",
+     "rule": "R10",
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "WITHHELD"
+  },
+  {
+   "twin": "unsupported_allergy",
+   "meal": "C",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "unsupported_allergy",
+   "meal": "D",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "UNRESOLVED",
+     "rule": "R10",
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "WITHHELD"
+  },
+  {
+   "twin": "unsupported_allergy",
+   "meal": "D",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "unsupported_allergy",
+   "meal": "UNKNOWN",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "UNRESOLVED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "UNRESOLVED",
+     "rule": "R10",
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "WITHHELD"
+  },
+  {
+   "twin": "unsupported_allergy",
+   "meal": "UNKNOWN",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "UNRESOLVED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "two_allergies_one_unsupported",
+   "meal": "A",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "FAILED",
+     "rule": "R1",
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "WITHHELD"
+  },
+  {
+   "twin": "two_allergies_one_unsupported",
+   "meal": "A",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "two_allergies_one_unsupported",
+   "meal": "B",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "UNRESOLVED",
+     "rule": "R10",
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "WITHHELD"
+  },
+  {
+   "twin": "two_allergies_one_unsupported",
+   "meal": "B",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "two_allergies_one_unsupported",
+   "meal": "C",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "UNRESOLVED",
+     "rule": "R10",
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "WITHHELD"
+  },
+  {
+   "twin": "two_allergies_one_unsupported",
+   "meal": "C",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "two_allergies_one_unsupported",
+   "meal": "D",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "UNRESOLVED",
+     "rule": "R10",
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "WITHHELD"
+  },
+  {
+   "twin": "two_allergies_one_unsupported",
+   "meal": "D",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "two_allergies_one_unsupported",
+   "meal": "UNKNOWN",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "UNRESOLVED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "UNRESOLVED",
+     "rule": "R10",
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "WITHHELD"
+  },
+  {
+   "twin": "two_allergies_one_unsupported",
+   "meal": "UNKNOWN",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "UNRESOLVED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "metformin_no_product",
+   "meal": "A",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "UNRESOLVED",
+     "rule": "R6",
+     "ask": true
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "NEEDS_INFORMATION"
+  },
+  {
+   "twin": "metformin_no_product",
+   "meal": "A",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "metformin_no_product",
+   "meal": "B",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "UNRESOLVED",
+     "rule": "R6",
+     "ask": true
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "NEEDS_INFORMATION"
+  },
+  {
+   "twin": "metformin_no_product",
+   "meal": "B",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "metformin_no_product",
+   "meal": "C",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "UNRESOLVED",
+     "rule": "R6",
+     "ask": true
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "NEEDS_INFORMATION"
+  },
+  {
+   "twin": "metformin_no_product",
+   "meal": "C",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "metformin_no_product",
+   "meal": "D",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "UNRESOLVED",
+     "rule": "R6",
+     "ask": true
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "NEEDS_INFORMATION"
+  },
+  {
+   "twin": "metformin_no_product",
+   "meal": "D",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "metformin_no_product",
+   "meal": "UNKNOWN",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "UNRESOLVED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "UNRESOLVED",
+     "rule": "R6",
+     "ask": true
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "WITHHELD"
+  },
+  {
+   "twin": "metformin_no_product",
+   "meal": "UNKNOWN",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "UNRESOLVED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "metformin_product",
+   "meal": "A",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "PASSED",
+     "rule": "R5",
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "RELEASED"
+  },
+  {
+   "twin": "metformin_product",
+   "meal": "A",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "metformin_product",
+   "meal": "B",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "PASSED",
+     "rule": "R5",
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "RELEASED"
+  },
+  {
+   "twin": "metformin_product",
+   "meal": "B",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "metformin_product",
+   "meal": "C",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "PASSED",
+     "rule": "R5",
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "RELEASED"
+  },
+  {
+   "twin": "metformin_product",
+   "meal": "C",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "metformin_product",
+   "meal": "D",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "PASSED",
+     "rule": "R5",
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "RELEASED"
+  },
+  {
+   "twin": "metformin_product",
+   "meal": "D",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "metformin_product",
+   "meal": "UNKNOWN",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "UNRESOLVED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "PASSED",
+     "rule": "R5",
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "WITHHELD"
+  },
+  {
+   "twin": "metformin_product",
+   "meal": "UNKNOWN",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "UNRESOLVED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "warfarin_product",
+   "meal": "A",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "PASSED",
+     "rule": "R5",
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "RELEASED"
+  },
+  {
+   "twin": "warfarin_product",
+   "meal": "A",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "warfarin_product",
+   "meal": "B",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "PASSED",
+     "rule": "R5",
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "RELEASED"
+  },
+  {
+   "twin": "warfarin_product",
+   "meal": "B",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "warfarin_product",
+   "meal": "C",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "PASSED",
+     "rule": "R5",
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "RELEASED"
+  },
+  {
+   "twin": "warfarin_product",
+   "meal": "C",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "warfarin_product",
+   "meal": "D",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "PASSED",
+     "rule": "R5",
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "RELEASED"
+  },
+  {
+   "twin": "warfarin_product",
+   "meal": "D",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "warfarin_product",
+   "meal": "UNKNOWN",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "UNRESOLVED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "PASSED",
+     "rule": "R5",
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "WITHHELD"
+  },
+  {
+   "twin": "warfarin_product",
+   "meal": "UNKNOWN",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "UNRESOLVED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "simvastatin_product",
+   "meal": "A",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "PASSED",
+     "rule": "R5",
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "RELEASED"
+  },
+  {
+   "twin": "simvastatin_product",
+   "meal": "A",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "simvastatin_product",
+   "meal": "B",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "PASSED",
+     "rule": "R5",
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "RELEASED"
+  },
+  {
+   "twin": "simvastatin_product",
+   "meal": "B",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "simvastatin_product",
+   "meal": "C",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "PASSED",
+     "rule": "R5",
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "RELEASED"
+  },
+  {
+   "twin": "simvastatin_product",
+   "meal": "C",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "simvastatin_product",
+   "meal": "D",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "PASSED",
+     "rule": "R5",
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "RELEASED"
+  },
+  {
+   "twin": "simvastatin_product",
+   "meal": "D",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "simvastatin_product",
+   "meal": "UNKNOWN",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "UNRESOLVED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "PASSED",
+     "rule": "R5",
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "WITHHELD"
+  },
+  {
+   "twin": "simvastatin_product",
+   "meal": "UNKNOWN",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "UNRESOLVED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "wrong_product",
+   "meal": "A",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "UNRESOLVED",
+     "rule": "R11",
+     "ask": true
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "NEEDS_INFORMATION"
+  },
+  {
+   "twin": "wrong_product",
+   "meal": "A",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "wrong_product",
+   "meal": "B",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "UNRESOLVED",
+     "rule": "R11",
+     "ask": true
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "NEEDS_INFORMATION"
+  },
+  {
+   "twin": "wrong_product",
+   "meal": "B",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "wrong_product",
+   "meal": "C",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "UNRESOLVED",
+     "rule": "R11",
+     "ask": true
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "NEEDS_INFORMATION"
+  },
+  {
+   "twin": "wrong_product",
+   "meal": "C",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "wrong_product",
+   "meal": "D",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "UNRESOLVED",
+     "rule": "R11",
+     "ask": true
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "NEEDS_INFORMATION"
+  },
+  {
+   "twin": "wrong_product",
+   "meal": "D",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "wrong_product",
+   "meal": "UNKNOWN",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "UNRESOLVED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "UNRESOLVED",
+     "rule": "R11",
+     "ask": true
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "WITHHELD"
+  },
+  {
+   "twin": "wrong_product",
+   "meal": "UNKNOWN",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "UNRESOLVED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "unknown_medicine",
+   "meal": "A",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "UNRESOLVED",
+     "rule": "R8",
+     "ask": true
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "NEEDS_INFORMATION"
+  },
+  {
+   "twin": "unknown_medicine",
+   "meal": "A",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "unknown_medicine",
+   "meal": "B",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "UNRESOLVED",
+     "rule": "R8",
+     "ask": true
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "NEEDS_INFORMATION"
+  },
+  {
+   "twin": "unknown_medicine",
+   "meal": "B",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "unknown_medicine",
+   "meal": "C",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "UNRESOLVED",
+     "rule": "R8",
+     "ask": true
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "NEEDS_INFORMATION"
+  },
+  {
+   "twin": "unknown_medicine",
+   "meal": "C",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "unknown_medicine",
+   "meal": "D",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "UNRESOLVED",
+     "rule": "R8",
+     "ask": true
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "NEEDS_INFORMATION"
+  },
+  {
+   "twin": "unknown_medicine",
+   "meal": "D",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "unknown_medicine",
+   "meal": "UNKNOWN",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "UNRESOLVED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "UNRESOLVED",
+     "rule": "R8",
+     "ask": true
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "WITHHELD"
+  },
+  {
+   "twin": "unknown_medicine",
+   "meal": "UNKNOWN",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "UNRESOLVED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "no_label_coverage",
+   "meal": "A",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "UNRESOLVED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "WITHHELD"
+  },
+  {
+   "twin": "no_label_coverage",
+   "meal": "A",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "no_label_coverage",
+   "meal": "B",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "UNRESOLVED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "WITHHELD"
+  },
+  {
+   "twin": "no_label_coverage",
+   "meal": "B",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "no_label_coverage",
+   "meal": "C",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "UNRESOLVED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "WITHHELD"
+  },
+  {
+   "twin": "no_label_coverage",
+   "meal": "C",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "no_label_coverage",
+   "meal": "D",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "UNRESOLVED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "WITHHELD"
+  },
+  {
+   "twin": "no_label_coverage",
+   "meal": "D",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "no_label_coverage",
+   "meal": "UNKNOWN",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "UNRESOLVED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "UNRESOLVED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "WITHHELD"
+  },
+  {
+   "twin": "no_label_coverage",
+   "meal": "UNKNOWN",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "UNRESOLVED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "eye_drops",
+   "meal": "A",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": "R12",
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "RELEASED"
+  },
+  {
+   "twin": "eye_drops",
+   "meal": "A",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "eye_drops",
+   "meal": "B",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": "R12",
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "RELEASED"
+  },
+  {
+   "twin": "eye_drops",
+   "meal": "B",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "eye_drops",
+   "meal": "C",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": "R12",
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "RELEASED"
+  },
+  {
+   "twin": "eye_drops",
+   "meal": "C",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "eye_drops",
+   "meal": "D",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": "R12",
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "RELEASED"
+  },
+  {
+   "twin": "eye_drops",
+   "meal": "D",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "eye_drops",
+   "meal": "UNKNOWN",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "UNRESOLVED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": "R12",
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "WITHHELD"
+  },
+  {
+   "twin": "eye_drops",
+   "meal": "UNKNOWN",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "UNRESOLVED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "condition",
+   "meal": "A",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "UNRESOLVED",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "WITHHELD"
+  },
+  {
+   "twin": "condition",
+   "meal": "A",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "UNRESOLVED",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "condition",
+   "meal": "B",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "UNRESOLVED",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "WITHHELD"
+  },
+  {
+   "twin": "condition",
+   "meal": "B",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "UNRESOLVED",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "condition",
+   "meal": "C",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "UNRESOLVED",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "WITHHELD"
+  },
+  {
+   "twin": "condition",
+   "meal": "C",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "UNRESOLVED",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "condition",
+   "meal": "D",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "UNRESOLVED",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "WITHHELD"
+  },
+  {
+   "twin": "condition",
+   "meal": "D",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "UNRESOLVED",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "condition",
+   "meal": "UNKNOWN",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "UNRESOLVED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "UNRESOLVED",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "WITHHELD"
+  },
+  {
+   "twin": "condition",
+   "meal": "UNKNOWN",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "UNRESOLVED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "UNRESOLVED",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "peanut_and_metformin_no_product",
+   "meal": "A",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "FAILED",
+     "rule": "R1",
+     "ask": false
+    },
+    {
+     "s": "UNRESOLVED",
+     "rule": "R6",
+     "ask": true
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "WITHHELD"
+  },
+  {
+   "twin": "peanut_and_metformin_no_product",
+   "meal": "A",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "peanut_and_metformin_no_product",
+   "meal": "B",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "UNRESOLVED",
+     "rule": "R6",
+     "ask": true
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "NEEDS_INFORMATION"
+  },
+  {
+   "twin": "peanut_and_metformin_no_product",
+   "meal": "B",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "peanut_and_metformin_no_product",
+   "meal": "C",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "UNRESOLVED",
+     "rule": "R6",
+     "ask": true
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "NEEDS_INFORMATION"
+  },
+  {
+   "twin": "peanut_and_metformin_no_product",
+   "meal": "C",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "peanut_and_metformin_no_product",
+   "meal": "D",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "UNRESOLVED",
+     "rule": "R6",
+     "ask": true
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "NEEDS_INFORMATION"
+  },
+  {
+   "twin": "peanut_and_metformin_no_product",
+   "meal": "D",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "peanut_and_metformin_no_product",
+   "meal": "UNKNOWN",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "UNRESOLVED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "UNRESOLVED",
+     "rule": "R2",
+     "ask": false
+    },
+    {
+     "s": "UNRESOLVED",
+     "rule": "R6",
+     "ask": true
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "WITHHELD"
+  },
+  {
+   "twin": "peanut_and_metformin_no_product",
+   "meal": "UNKNOWN",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "UNRESOLVED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "blank_allergy_no_product",
+   "meal": "A",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "UNRESOLVED",
+     "rule": null,
+     "ask": true
+    },
+    {
+     "s": "UNRESOLVED",
+     "rule": "R6",
+     "ask": true
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "NEEDS_INFORMATION"
+  },
+  {
+   "twin": "blank_allergy_no_product",
+   "meal": "A",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "blank_allergy_no_product",
+   "meal": "B",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "UNRESOLVED",
+     "rule": null,
+     "ask": true
+    },
+    {
+     "s": "UNRESOLVED",
+     "rule": "R6",
+     "ask": true
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "NEEDS_INFORMATION"
+  },
+  {
+   "twin": "blank_allergy_no_product",
+   "meal": "B",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "blank_allergy_no_product",
+   "meal": "C",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "UNRESOLVED",
+     "rule": null,
+     "ask": true
+    },
+    {
+     "s": "UNRESOLVED",
+     "rule": "R6",
+     "ask": true
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "NEEDS_INFORMATION"
+  },
+  {
+   "twin": "blank_allergy_no_product",
+   "meal": "C",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "blank_allergy_no_product",
+   "meal": "D",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "PASSED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "UNRESOLVED",
+     "rule": null,
+     "ask": true
+    },
+    {
+     "s": "UNRESOLVED",
+     "rule": "R6",
+     "ask": true
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "NEEDS_INFORMATION"
+  },
+  {
+   "twin": "blank_allergy_no_product",
+   "meal": "D",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "twin": "blank_allergy_no_product",
+   "meal": "UNKNOWN",
+   "kg_down": false,
+   "checks": [
+    {
+     "s": "UNRESOLVED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "UNRESOLVED",
+     "rule": null,
+     "ask": true
+    },
+    {
+     "s": "UNRESOLVED",
+     "rule": "R6",
+     "ask": true
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "WITHHELD"
+  },
+  {
+   "twin": "blank_allergy_no_product",
+   "meal": "UNKNOWN",
+   "kg_down": true,
+   "checks": [
+    {
+     "s": "UNRESOLVED",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "ERROR",
+     "rule": null,
+     "ask": false
+    },
+    {
+     "s": "NOT_APPLICABLE",
+     "rule": null,
+     "ask": false
+    }
+   ],
+   "verdict": "INCOMPLETE"
+  }
+ ]
+}

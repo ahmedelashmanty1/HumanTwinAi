@@ -21,6 +21,7 @@ from app.meals.photo import router as photo_router
 from app.meals.router import router as meals_router
 from app.nutrition.router import router as foods_router
 from app.profile.router import router as profile_router
+from app.recommend.router import router as recommend_router
 from app.records.medications import router as medications_router
 from app.twin.router import router as twin_router
 
@@ -58,6 +59,7 @@ def create_app() -> FastAPI:
     app.include_router(photo_router)
     app.include_router(catalogue_router)
     app.include_router(twin_router)
+    app.include_router(recommend_router)
     app.include_router(jobs_router)
     return app
 

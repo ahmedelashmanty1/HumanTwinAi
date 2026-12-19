@@ -206,6 +206,9 @@ async def record_change(
             db.add(TwinStateSource(state_id=state.state_id, record_type=src.record_type, record_id=src.record_id))
     twin.current_version = state.version
     await db.flush()
+    from app.recommend.service import mark_outdated  # here, not at the top: that module reads the twin
+
+    await mark_outdated(db, user_id, state)
     return state
 
 

@@ -37,6 +37,7 @@ class Settings(BaseSettings):
     kg_path: Path = REPO_ROOT / "services" / "kg"
     kg_enabled: bool = True
     fdc_data_dir: Path = REPO_ROOT / "data" / "fdc"
+    science_data_dir: Path = REPO_ROOT / "data" / "science"  # Dietary Reference Intake values (INC-04)
 
     meal_analyzer: Literal["ollama", "groq", "none"] = "none"
     groq_api_key: str | None = None
@@ -45,6 +46,7 @@ class Settings(BaseSettings):
     ollama_url: str | None = None
     ollama_model: str = "qwen3.5:9b"  # chosen by the INC-03 evaluation (docs/evaluation)
     analysis_timeout_s: int = Field(default=30, ge=5, le=300)  # NFR02: photo analysis budget
+    recommendation_timeout_s: int = Field(default=60, ge=5, le=300)  # NFR02: recommendation budget
     draft_photo_hours: int = Field(default=24, ge=1)  # photos of abandoned drafts are deleted after this
     llm_provider: str | None = None
     llm_api_key: str | None = None
@@ -57,6 +59,7 @@ class Settings(BaseSettings):
     @field_validator(
         "kg_path",
         "fdc_data_dir",
+        "science_data_dir",
         "s3_public_endpoint",
         "groq_api_key",
         "ollama_url",
