@@ -210,6 +210,9 @@ class LifestyleContext:
         used, recorded, missing = [], [], []
         for key, label in self.KINDS:
             latest = next(((d, day[key]) for d, day in days if day.get(key) is not None), None)
+            if key == "exercise_min" and latest is None:  # a distance whose time is not known
+                key = "exercise_km"
+                latest = next(((d, day[key]) for d, day in days if day.get(key) is not None), None)
             if latest is None:
                 missing.append(label)
                 continue
@@ -237,6 +240,8 @@ def _lifestyle_text(key: str, value: Any) -> str:
     if key in ("exercise_min", "sleep_min"):
         hours, minutes = divmod(round(float(value)), 60)
         return " ".join(p for p in (f"{hours} h" if hours else "", f"{minutes} min" if minutes else "") if p) or "0 min"
+    if key == "exercise_km":
+        return f"{value} km"
     if key == "steps":
         return f"{float(value):,.0f} steps"
     if key == "stress":

@@ -77,7 +77,7 @@ export async function lookupMedication(name: string, route: MedicationIn['route'
   return unwrap(await api.GET('/api/v1/medications/lookup', { params: { query: { name, route } } }));
 }
 
-function useRefreshAfterChange() {
+export function useRefreshAfterChange() {
   const qc = useQueryClient();
   return () =>
     Promise.all([

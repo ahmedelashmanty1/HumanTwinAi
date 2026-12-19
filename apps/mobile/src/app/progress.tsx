@@ -38,7 +38,14 @@ export default function ProgressScreen() {
       format: (v: number) => count(v, 'kcal'),
     },
     { title: 'Sleep', bars: bars((d) => d.sleep_min), format: formatMinutes },
-    { title: 'Exercise', bars: bars((d) => d.exercise_min), format: formatMinutes },
+    {
+      title: 'Exercise',
+      bars: bars(
+        (d) => d.exercise_min,
+        (d) => d.exercise_min_complete,
+      ),
+      format: formatMinutes,
+    },
     { title: 'Steps', bars: bars((d) => d.steps), format: (v: number) => count(v, 'steps') },
   ].filter((c) => c.bars.some((b) => b.value !== null));
   const goal = p?.targets.find((t) => t.key === 'weight_kg')?.lower ?? null;

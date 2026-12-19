@@ -38,6 +38,8 @@ class DayProgressOut(BaseModel):
     steps: float | None
     activity_level: str | None
     exercise_min: float | None
+    exercise_min_complete: bool = Field(description="False when an exercise has a distance but no time")
+    exercise_km: float | None = Field(description="Distances that were given")
     exercise_kcal_estimated: float | None = Field(description="Estimate, kept apart from what was observed")
     exercise_kcal_complete: bool = Field(description="False when an exercise of the day could not be estimated")
     sleep_min: float | None
@@ -126,11 +128,12 @@ def _averages(per_day: dict[date, tuple[int, list[Item]]], life: dict[date, dict
         ("steps", "Steps", "steps"),
         ("exercise_min", "Exercise", "min"),
     ):
-        known = [float(day[key]) for day in life.values() if day.get(key) is not None]
+        rows_of = [day for day in life.values() if day.get(key) is not None]
+        known = [float(day[key]) for day in rows_of if day.get(f"{key}_complete", True)]
         if known:
             out.append(
                 AverageOut(key=key, label=label, unit=unit, average=round(sum(known) / len(known), 1),
-                           days_counted=len(known), days_left_out=0)
+                           days_counted=len(known), days_left_out=len(rows_of) - len(known))
             )  # fmt: skip
     return out
 
@@ -213,6 +216,7 @@ async def progress(
             DayProgressOut(
                 date=d, meals=count, nutrition=TotalsOut.model_validate(summary(items, CORE)) if count else None,
                 steps=day.get("steps"), activity_level=day.get("activity_level"), exercise_min=day.get("exercise_min"),
+                exercise_min_complete=day.get("exercise_min_complete", True), exercise_km=day.get("exercise_km"),
                 exercise_kcal_estimated=est.get("exercise_kcal"), exercise_kcal_complete=est.get("complete", True),
                 sleep_min=day.get("sleep_min"), stress=day.get("stress"), energy=day.get("energy"),
             )

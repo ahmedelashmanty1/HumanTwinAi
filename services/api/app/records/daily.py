@@ -31,6 +31,7 @@ MAX_SLEEP = timedelta(hours=24)
 MAX_RANGE_DAYS = 92
 SCALE = "0-10, reported by you"
 PER_DAY = ("activity", "steps")
+IMPORTED = {"health_connect": "Health Connect", "apple_health": "Apple Health"}  # FR38
 ACTIVITY_LABEL = {
     "inactive": "Inactive",
     "low_active": "Low active",
@@ -72,7 +73,8 @@ class ExerciseIn(_At):
     record_type: Literal["exercise"]
     exercise: str = Field(max_length=40, description="A key from /daily-records/exercises, or 'other' with a name")
     name: Name | None = None
-    minutes: int = Field(ge=1, le=1440)
+    minutes: int | None = Field(default=None, ge=1, le=1440, description="Null when only the distance is known")
+    distance_km: Decimal | None = Field(default=None, gt=0, le=500, max_digits=6, decimal_places=3)
     time_known: bool = True
 
     @model_validator(mode="after")
@@ -82,7 +84,9 @@ class ExerciseIn(_At):
                 raise ValueError("Give the exercise a name.")
         elif self.exercise not in get_activities():
             raise ValueError("Choose an exercise from the list, or 'other' with a name.")
-        if self.time_known and self.at + timedelta(minutes=self.minutes) > datetime.now(UTC) + CLOCK_SKEW:
+        if self.minutes is None and self.distance_km is None:
+            raise ValueError("Give how long or how far.")
+        if self.time_known and self.at + timedelta(minutes=self.minutes or 0) > datetime.now(UTC) + CLOCK_SKEW:
             raise ValueError("This exercise would end in the future. Check the start time.")
         return self
 
@@ -179,6 +183,7 @@ class RecordOut(BaseModel):
     basis: str = Field(description="How the value is known, for example 'Entered by you'")
     status: Literal["current", "replaced", "deleted"]
     exercise: str | None = Field(description="The exercise key, for editing")
+    distance_km: float | None = Field(description="Exercise only, when it was given")
     estimate: EstimateOut | None = Field(description="Exercise only: energy, estimated and kept apart")
 
 
@@ -209,6 +214,8 @@ class ExerciseOut(BaseModel):
 
 def _basis(r: DailyRecord) -> str:
     detail = r.detail or {}
+    if r.source in IMPORTED:
+        return f"From {IMPORTED[r.source]}" + (f" ({detail['origin']})" if detail.get("origin") else "")
     if r.record_type == "sleep" and not detail.get("time_known", True):
         return "Duration entered by you; times not given"
     return "Entered by you"
@@ -239,6 +246,7 @@ def _out(r: DailyRecord, energy: DailyRecord | None) -> RecordOut:
         basis=_basis(r),
         status="deleted" if r.deleted_at else "replaced" if r.replaced_by else "current",
         exercise=detail.get("exercise"),
+        distance_km=detail.get("distance_km"),
         estimate=est,
     )
 
@@ -251,7 +259,7 @@ async def _outs(db: AsyncSession, records: Sequence[DailyRecord]) -> list[Record
 # ---- writing --------------------------------------------------------------------------------------------------
 
 
-def _row(user_id: uuid.UUID, body: Any) -> DailyRecord:
+def row_from(user_id: uuid.UUID, body: Any) -> DailyRecord:
     """One validated input as a record. Nothing here guesses a missing value."""
     row = DailyRecord(
         record_id=uuid.uuid4(), user_id=user_id, record_type=body.record_type, entry_time=datetime.now(UTC),
@@ -275,9 +283,12 @@ def _row(user_id: uuid.UUID, body: Any) -> DailyRecord:
     elif isinstance(body, ExerciseIn):
         known = get_activities().get(body.exercise)
         row.label = known.label if known else body.name
-        row.value, row.unit = Decimal(body.minutes), "min"
+        row.unit = "min"
+        row.value = None if body.minutes is None else Decimal(body.minutes)
         row.detail = {"exercise": body.exercise, "time_known": body.time_known}
-        if body.time_known:
+        if body.distance_km is not None:
+            row.detail["distance_km"] = float(body.distance_km)
+        if body.time_known and body.minutes is not None:
             row.end_time = body.at + timedelta(minutes=body.minutes)
     elif isinstance(body, StressIn | EnergyIn):
         row.value, row.unit = Decimal(body.score), SCALE
@@ -295,10 +306,11 @@ def _row(user_id: uuid.UUID, body: Any) -> DailyRecord:
 _SAME = ("record_type", "label", "value", "unit", "event_time", "end_time", "local_date")
 
 
-def _same(a: DailyRecord, b: DailyRecord) -> bool:
-    return all(getattr(a, f) == getattr(b, f) for f in _SAME) and (a.detail or {}).get("time_known") == (
-        b.detail or {}
-    ).get("time_known")
+def same_record(a: DailyRecord, b: DailyRecord) -> bool:
+    x, y = a.detail or {}, b.detail or {}
+    return all(getattr(a, f) == getattr(b, f) for f in _SAME) and all(
+        x.get(k) == y.get(k) for k in ("time_known", "distance_km")
+    )
 
 
 async def _check_overlap(db: AsyncSession, row: DailyRecord, replacing: uuid.UUID | None) -> None:
@@ -337,8 +349,11 @@ async def _add_estimate(db: AsyncSession, row: DailyRecord) -> DailyRecord | Non
     user = await db.get(User, row.user_id)
     weight = await weight_on(db, row.user_id, row.local_date or row.event_time.date())
     detail = dict(row.detail or {})
+    if row.value is None:
+        row.detail = detail | {"no_estimate": "Energy not estimated: how long it took is not recorded."}
+        return None
     est = estimate(
-        detail["exercise"], float(row.value or 0), float(weight.value) if weight and weight.value else None,
+        detail["exercise"], float(row.value), float(weight.value) if weight and weight.value else None,
         user.date_of_birth if user else None, row.local_date or row.event_time.date(),
     )  # fmt: skip
     if est.kcal is None:
@@ -366,7 +381,7 @@ async def weight_on(db: AsyncSession, user_id: uuid.UUID, day: date) -> DailyRec
     return row or await latest_weight(db, user_id)
 
 
-async def _same_day(db: AsyncSession, row: DailyRecord) -> DailyRecord | None:
+async def same_day(db: AsyncSession, row: DailyRecord) -> DailyRecord | None:
     found: DailyRecord | None = await db.scalar(
         current_records(row.user_id)
         .where(DailyRecord.record_type == row.record_type, DailyRecord.local_date == row.local_date)
@@ -381,17 +396,17 @@ async def save(db: AsyncSession, user_id: uuid.UUID, bodies: Sequence[Any]) -> t
     rows, sources = [], []
     # weights first, so an exercise in the same request is estimated with the weight given beside it
     for body in sorted(bodies, key=lambda b: b.record_type != "weight"):
-        row = _row(user_id, body)
-        old = await _same_day(db, row) if row.record_type in PER_DAY else None
+        row = row_from(user_id, body)
+        old = await same_day(db, row) if row.record_type in PER_DAY else None
         if old is not None and (old.label, old.value) == (row.label, row.value):
             rows.append(old)
             continue
-        rows.append(await _insert(db, row, old))
+        rows.append(await insert(db, row, old))
         sources += [Source("daily_record", r.record_id) for r in (old, row) if r is not None]
     return rows, sources
 
 
-async def _insert(db: AsyncSession, row: DailyRecord, old: DailyRecord | None) -> DailyRecord:
+async def insert(db: AsyncSession, row: DailyRecord, old: DailyRecord | None) -> DailyRecord:
     await _check_overlap(db, row, old.record_id if old else None)
     db.add(row)
     await db.flush()
@@ -517,12 +532,12 @@ async def correct_record(
             raise ApiError(409, "already_replaced", "This record was already corrected. Edit the newest one.")
         if old.record_type != body.record_type:
             raise ApiError(422, "validation_error", "A correction keeps the kind of record.", "record_type")
-        row = _row(me.user_id, body)
-        if _same(old, row) and (old.detail or {}).get("exercise") == (row.detail or {}).get("exercise"):
+        row = row_from(me.user_id, body)
+        if same_record(old, row) and (old.detail or {}).get("exercise") == (row.detail or {}).get("exercise"):
             return RecordsSavedOut(twin_version=None, records=await _outs(db, [old]))
-        if row.record_type in PER_DAY and row.local_date != old.local_date and await _same_day(db, row):
+        if row.record_type in PER_DAY and row.local_date != old.local_date and await same_day(db, row):
             raise ApiError(409, "overlapping_record", "That day already has this record. Edit that one instead.")
-        await _insert(db, row, old)
+        await insert(db, row, old)
         state = await record_change(
             db, me.user_id, f"{REASON[row.record_type].rsplit(' ', 1)[0]} corrected",
             [Source("daily_record", old.record_id), Source("daily_record", row.record_id)], force=True,

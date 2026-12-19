@@ -58,6 +58,7 @@ type Lifestyle = {
   activity_level?: string;
   steps?: string;
   exercise_min?: string;
+  exercise_km?: string;
   sleep_min?: string;
   stress?: string;
   energy?: string;
@@ -71,6 +72,7 @@ function lifestyleDay(v: unknown): string {
   const parts = [
     d.sleep_min && `slept ${formatMinutes(Number(d.sleep_min))}`,
     d.exercise_min && `${formatMinutes(Number(d.exercise_min))} exercise`,
+    d.exercise_km && `${d.exercise_km} km`,
     d.steps && `${Number(d.steps).toLocaleString('en-US')} steps`,
     d.activity_level && levelLabel(d.activity_level).toLowerCase(),
     d.stress && `stress ${d.stress} of 10`,

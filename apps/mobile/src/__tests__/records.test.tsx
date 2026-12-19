@@ -39,6 +39,7 @@ const record = (over: object) =>
     end_time: null,
     local_date: '2026-12-19',
     time_known: true,
+    distance_km: null,
     estimate: null,
     ...over,
   }) as unknown as DailyRecord;
@@ -128,6 +129,28 @@ describe('QuickAdd', () => {
     expect(mockAdd.mock.calls[0][0]).toMatchObject({ key: 'k', records: [{ minutes: 30 }] });
   });
 
+  it('keeps a distance, asks how long, and lets the time stay unknown', async () => {
+    const walk = { record_type: 'exercise', exercise: 'walking', distance_km: '5', at: '2026-12-19T10:30:00+02:00' };
+    mockParse.mockResolvedValue({
+      language: 'en',
+      hint: null,
+      message: null,
+      read_by: 'model',
+      records: [walk],
+    } as never);
+    await render(<QuickAdd />);
+    await fireEvent.changeText(screen.getByTestId('quick-text'), 'walked 5 km');
+    await fireEvent.press(screen.getByTestId('quick-understand'));
+    expect(await screen.findByText('Walking: 5 km, time unknown, on 2026-12-19')).toBeTruthy();
+    expect(screen.getByText(/Read by a language model/)).toBeTruthy();
+    await fireEvent.changeText(screen.getByTestId('minutes-0'), 'an hour');
+    await fireEvent.press(screen.getByTestId('quick-save'));
+    expect(mockAdd).not.toHaveBeenCalled();
+    await fireEvent.changeText(screen.getByTestId('minutes-0'), '60');
+    await fireEvent.press(screen.getByTestId('quick-save'));
+    expect(mockAdd.mock.calls[0][0]).toMatchObject({ records: [{ distance_km: '5', minutes: 60 }] });
+  });
+
   it('saves nothing it did not understand and points to the right screen', async () => {
     mockParse.mockResolvedValue({ language: 'en', hint: 'meal', message: 'Nothing was saved.', records: [] } as never);
     await render(<QuickAdd />);
@@ -157,6 +180,8 @@ const progressDay = (date: string, over: object = {}) => ({
   nutrition: null,
   sleep_min: null,
   exercise_min: null,
+  exercise_min_complete: true,
+  exercise_km: null,
   exercise_kcal_estimated: null,
   exercise_kcal_complete: true,
   steps: null,

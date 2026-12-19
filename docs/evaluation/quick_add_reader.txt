@@ -1,0 +1,7 @@
+missed [model] دخلت السرير ١١ وصحيت ٧ ونص | want sleep 23:00-07:30 | got مش متأكد أسجل إيه. قول عملت إيه وقد إيه، أو استخدم النموذج.
+missed [model] I crashed at 2am and got up at 10 | want sleep 02:00-10:00 | got Which day was it? For an older day, use the form.
+missed [model] shot hoops for 45 minutes | want exercise basketball min=45 | got I only add things that already happened to you, so I added nothing.
+missed [model] gereet 3 kilo | want exercise running/jogging km=3 | got What was the weight? For example, “69 kg”.
+en 93 {'right': 91, 'wrong': 0, 'missed': 2}
+ar 82 {'right': 80, 'wrong': 0, 'missed': 2}
+model used 90x, median 2.8 s, slowest 5.2 s

@@ -1075,6 +1075,18 @@
             "description": "Estimate, kept apart from what was observed",
             "title": "Exercise Kcal Estimated"
           },
+          "exercise_km": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Distances that were given",
+            "title": "Exercise Km"
+          },
           "exercise_min": {
             "anyOf": [
               {
@@ -1085,6 +1097,11 @@
               }
             ],
             "title": "Exercise Min"
+          },
+          "exercise_min_complete": {
+            "description": "False when an exercise has a distance but no time",
+            "title": "Exercise Min Complete",
+            "type": "boolean"
           },
           "meals": {
             "title": "Meals",
@@ -1142,6 +1159,8 @@
           "steps",
           "activity_level",
           "exercise_min",
+          "exercise_min_complete",
+          "exercise_km",
           "exercise_kcal_estimated",
           "exercise_kcal_complete",
           "sleep_min",
@@ -1303,7 +1322,7 @@
         "title": "EstimateOut",
         "type": "object"
       },
-      "ExerciseIn": {
+      "ExerciseIn-Input": {
         "description": "`at` is the start when `time_known`, otherwise only its day counts.",
         "properties": {
           "at": {
@@ -1312,6 +1331,22 @@
             "title": "At",
             "type": "string"
           },
+          "distance_km": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "maximum": 500.0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Distance Km"
+          },
           "exercise": {
             "description": "A key from /daily-records/exercises, or 'other' with a name",
             "maxLength": 40,
@@ -1319,10 +1354,18 @@
             "type": "string"
           },
           "minutes": {
-            "maximum": 1440.0,
-            "minimum": 1.0,
-            "title": "Minutes",
-            "type": "integer"
+            "anyOf": [
+              {
+                "maximum": 1440.0,
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null when only the distance is known",
+            "title": "Minutes"
           },
           "name": {
             "anyOf": [
@@ -1351,8 +1394,79 @@
         "required": [
           "at",
           "record_type",
-          "exercise",
-          "minutes"
+          "exercise"
+        ],
+        "title": "ExerciseIn",
+        "type": "object"
+      },
+      "ExerciseIn-Output": {
+        "description": "`at` is the start when `time_known`, otherwise only its day counts.",
+        "properties": {
+          "at": {
+            "description": "When, with the phone's UTC offset; its date is the day it counts on",
+            "format": "date-time",
+            "title": "At",
+            "type": "string"
+          },
+          "distance_km": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Distance Km"
+          },
+          "exercise": {
+            "description": "A key from /daily-records/exercises, or 'other' with a name",
+            "maxLength": 40,
+            "title": "Exercise",
+            "type": "string"
+          },
+          "minutes": {
+            "anyOf": [
+              {
+                "maximum": 1440.0,
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null when only the distance is known",
+            "title": "Minutes"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "record_type": {
+            "const": "exercise",
+            "title": "Record Type",
+            "type": "string"
+          },
+          "time_known": {
+            "default": true,
+            "title": "Time Known",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "at",
+          "record_type",
+          "exercise"
         ],
         "title": "ExerciseIn",
         "type": "object"
@@ -2069,6 +2183,75 @@
           "services"
         ],
         "title": "HealthOut",
+        "type": "object"
+      },
+      "ImportIn": {
+        "properties": {
+          "platform": {
+            "enum": [
+              "health_connect",
+              "apple_health"
+            ],
+            "title": "Platform",
+            "type": "string"
+          },
+          "samples": {
+            "items": {
+              "$ref": "#/components/schemas/SampleIn"
+            },
+            "maxItems": 500,
+            "title": "Samples",
+            "type": "array"
+          }
+        },
+        "required": [
+          "platform",
+          "samples"
+        ],
+        "title": "ImportIn",
+        "type": "object"
+      },
+      "ImportOut": {
+        "properties": {
+          "added": {
+            "title": "Added",
+            "type": "integer"
+          },
+          "kept_yours": {
+            "description": "Left out because you typed, corrected or deleted that record",
+            "title": "Kept Yours",
+            "type": "integer"
+          },
+          "twin_version": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "One new version for the whole import, or null if nothing changed",
+            "title": "Twin Version"
+          },
+          "unchanged": {
+            "title": "Unchanged",
+            "type": "integer"
+          },
+          "updated": {
+            "description": "Records whose value changed on the phone; the earlier value is kept",
+            "title": "Updated",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "twin_version",
+          "added",
+          "updated",
+          "unchanged",
+          "kept_yours"
+        ],
+        "title": "ImportOut",
         "type": "object"
       },
       "JobOut": {
@@ -4433,6 +4616,15 @@
             "description": "Why nothing is proposed, in the language of the sentence",
             "title": "Message"
           },
+          "read_by": {
+            "description": "Whether a language model read the sentence",
+            "enum": [
+              "rules",
+              "model"
+            ],
+            "title": "Read By",
+            "type": "string"
+          },
           "records": {
             "description": "A proposal. Send it to POST /daily-records once the user agrees",
             "items": {
@@ -4440,7 +4632,7 @@
                 "mapping": {
                   "activity": "#/components/schemas/ActivityIn",
                   "energy": "#/components/schemas/EnergyIn",
-                  "exercise": "#/components/schemas/ExerciseIn",
+                  "exercise": "#/components/schemas/ExerciseIn-Output",
                   "routine": "#/components/schemas/RoutineIn",
                   "sleep": "#/components/schemas/SleepIn",
                   "steps": "#/components/schemas/StepsIn",
@@ -4458,7 +4650,7 @@
                   "$ref": "#/components/schemas/StepsIn"
                 },
                 {
-                  "$ref": "#/components/schemas/ExerciseIn"
+                  "$ref": "#/components/schemas/ExerciseIn-Output"
                 },
                 {
                   "$ref": "#/components/schemas/SleepIn"
@@ -4488,6 +4680,7 @@
           "language",
           "records",
           "hint",
+          "read_by",
           "message"
         ],
         "title": "QuickAddOut",
@@ -4750,6 +4943,18 @@
             "title": "Basis",
             "type": "string"
           },
+          "distance_km": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Exercise only, when it was given",
+            "title": "Distance Km"
+          },
           "end_time": {
             "anyOf": [
               {
@@ -4892,6 +5097,7 @@
           "basis",
           "status",
           "exercise",
+          "distance_km",
           "estimate",
           "history"
         ],
@@ -4904,6 +5110,18 @@
             "description": "How the value is known, for example 'Entered by you'",
             "title": "Basis",
             "type": "string"
+          },
+          "distance_km": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Exercise only, when it was given",
+            "title": "Distance Km"
           },
           "end_time": {
             "anyOf": [
@@ -5039,6 +5257,7 @@
           "basis",
           "status",
           "exercise",
+          "distance_km",
           "estimate"
         ],
         "title": "RecordOut",
@@ -5070,7 +5289,7 @@
                 "mapping": {
                   "activity": "#/components/schemas/ActivityIn",
                   "energy": "#/components/schemas/EnergyIn",
-                  "exercise": "#/components/schemas/ExerciseIn",
+                  "exercise": "#/components/schemas/ExerciseIn-Input",
                   "routine": "#/components/schemas/RoutineIn",
                   "sleep": "#/components/schemas/SleepIn",
                   "steps": "#/components/schemas/StepsIn",
@@ -5088,7 +5307,7 @@
                   "$ref": "#/components/schemas/StepsIn"
                 },
                 {
-                  "$ref": "#/components/schemas/ExerciseIn"
+                  "$ref": "#/components/schemas/ExerciseIn-Input"
                 },
                 {
                   "$ref": "#/components/schemas/SleepIn"
@@ -5290,6 +5509,62 @@
           "name"
         ],
         "title": "RoutineIn",
+        "type": "object"
+      },
+      "SampleIn": {
+        "properties": {
+          "external_id": {
+            "description": "The phone's own ID of this record",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "External Id",
+            "type": "string"
+          },
+          "origin": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The app or device that recorded it",
+            "title": "Origin"
+          },
+          "record": {
+            "discriminator": {
+              "mapping": {
+                "exercise": "#/components/schemas/ExerciseIn-Input",
+                "sleep": "#/components/schemas/SleepIn",
+                "steps": "#/components/schemas/StepsIn",
+                "weight": "#/components/schemas/WeightIn-Input"
+              },
+              "propertyName": "record_type"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/StepsIn"
+              },
+              {
+                "$ref": "#/components/schemas/ExerciseIn-Input"
+              },
+              {
+                "$ref": "#/components/schemas/SleepIn"
+              },
+              {
+                "$ref": "#/components/schemas/WeightIn-Input"
+              }
+            ],
+            "title": "Record"
+          }
+        },
+        "required": [
+          "external_id",
+          "record"
+        ],
+        "title": "SampleIn",
         "type": "object"
       },
       "SavedOut": {
@@ -6284,7 +6559,7 @@
   "paths": {
     "/api/v1/assistant/quick-add": {
       "post": {
-        "description": "Understand a sentence by fixed rules (no language model). Saves nothing.",
+        "description": "Understand a sentence: fixed rules, then the language model if one is set up. Saves nothing.\n\nThe model gets only the sentence. Every number it returns must be in the sentence, or nothing is proposed.",
         "operationId": "quick_add_api_v1_assistant_quick_add_post",
         "requestBody": {
           "content": {
@@ -7166,7 +7441,7 @@
                   "mapping": {
                     "activity": "#/components/schemas/ActivityIn",
                     "energy": "#/components/schemas/EnergyIn",
-                    "exercise": "#/components/schemas/ExerciseIn",
+                    "exercise": "#/components/schemas/ExerciseIn-Input",
                     "routine": "#/components/schemas/RoutineIn",
                     "sleep": "#/components/schemas/SleepIn",
                     "steps": "#/components/schemas/StepsIn",
@@ -7184,7 +7459,7 @@
                     "$ref": "#/components/schemas/StepsIn"
                   },
                   {
-                    "$ref": "#/components/schemas/ExerciseIn"
+                    "$ref": "#/components/schemas/ExerciseIn-Input"
                   },
                   {
                     "$ref": "#/components/schemas/SleepIn"
@@ -7454,6 +7729,101 @@
         "summary": "Health",
         "tags": [
           "health"
+        ]
+      }
+    },
+    "/api/v1/health-import": {
+      "post": {
+        "description": "Save what the phone's health app holds. Sending the same records again changes nothing.",
+        "operationId": "import_samples_api_v1_health_import_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ImportIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImportOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Import Samples",
+        "tags": [
+          "health import"
         ]
       }
     },

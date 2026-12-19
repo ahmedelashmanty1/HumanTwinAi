@@ -41,6 +41,12 @@ export function recordTitle(r: Pick<DailyRecord, 'record_type' | 'label'>): stri
   return KINDS.find((k) => k.value === r.record_type)?.label ?? r.record_type;
 }
 
+/** "5 km in 1 h", "5 km, time unknown", "30 min" */
+function amountOf(km: number | null | undefined, minutes: number | null | undefined): string {
+  if (!km) return minutes ? formatMinutes(minutes) : 'Unknown';
+  return minutes ? `${number(km)} km in ${formatMinutes(minutes)}` : `${number(km)} km, time unknown`;
+}
+
 const clock = (iso: string) => localTime(new Date(iso));
 
 export function recordValue(r: DailyRecord): string {
@@ -51,7 +57,7 @@ export function recordValue(r: DailyRecord): string {
     case 'steps':
       return `${number(v ?? 0)} steps`;
     case 'exercise':
-      return formatMinutes(v ?? 0);
+      return amountOf(r.distance_km, v);
     case 'sleep':
       return r.end_time
         ? `${formatMinutes(v ?? 0)} · ${clock(r.event_time)} to ${clock(r.end_time)}`
@@ -85,7 +91,7 @@ export function describeProposal(p: DailyRecordIn, exerciseLabel: (key: string) 
     case 'activity':
       return `Activity level: ${levelLabel(p.level)}, ${dayOf(p.at)}`;
     case 'exercise':
-      return `${p.name ?? exerciseLabel(p.exercise)}: ${formatMinutes(p.minutes)}, ${dayOf(p.at)}`;
+      return `${p.name ?? exerciseLabel(p.exercise)}: ${amountOf(p.distance_km ? Number(p.distance_km) : null, p.minutes)}, ${dayOf(p.at)}`;
     case 'sleep':
       return p.start && p.end
         ? `Sleep: ${p.start.slice(11, 16)} to ${p.end.slice(11, 16)}, waking up ${dayOf(p.end)}`
@@ -107,6 +113,7 @@ export type RecordDraft = {
   time: string; // sleep: the wake-up time
   asleep: string; // sleep: the time of falling asleep
   onlyDuration: boolean;
+  distance: string; // km, exercise only
   value: string; // kg, steps, minutes, hours of sleep
   score: string | null;
   level: Level | null;
@@ -121,6 +128,7 @@ export function emptyDraft(kind: RecordKind, now: Date): RecordDraft {
     time: kind === 'sleep' ? '' : localTime(now),
     asleep: '',
     onlyDuration: false,
+    distance: '',
     value: '',
     score: null,
     level: null,
@@ -140,6 +148,7 @@ export function draftFromRecord(r: DailyRecord): RecordDraft {
     asleep: sleep && end ? localTime(at) : '',
     onlyDuration: sleep && !end,
     value: r.value === null ? '' : String(sleep ? Math.round((r.value / 60) * 100) / 100 : r.value),
+    distance: r.distance_km ? String(r.distance_km) : '',
     score: r.unit?.startsWith('0-10') && r.value !== null ? String(r.value) : null,
     level: r.record_type === 'activity' ? (r.label as Level) : null,
     exercise: r.exercise,
@@ -188,12 +197,17 @@ export function draftToBody(d: RecordDraft, now: Date, timeKnown = true): Result
     case 'exercise':
       if (!d.exercise) return fail('Choose the exercise.');
       if (d.exercise === 'other' && !d.name.trim()) return fail('Give the exercise a name.');
-      if (!(Number.isInteger(n) && n >= 1 && n <= 1440)) return fail('Enter the minutes as a whole number.');
+      const km = toNumber(d.distance);
+      if (!d.value.trim() && !d.distance.trim()) return fail('Enter how long or how far.');
+      if (d.value.trim() && !(Number.isInteger(n) && n >= 1 && n <= 1440))
+        return fail('Enter the minutes as a whole number.');
+      if (d.distance.trim() && !(km > 0 && km <= 500)) return fail('Distance in km, up to 500.');
       return done({
         record_type: 'exercise',
         exercise: d.exercise,
         name: d.exercise === 'other' ? d.name.trim() : null,
-        minutes: n,
+        minutes: d.value.trim() ? n : null,
+        distance_km: d.distance.trim() ? Math.round(km * 1000) / 1000 : null,
         at,
         time_known: timeKnown,
       });

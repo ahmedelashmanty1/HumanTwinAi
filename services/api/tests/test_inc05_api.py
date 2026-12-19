@@ -333,3 +333,91 @@ def test_a_time_with_an_offset_is_not_a_second_change(client: TestClient) -> Non
     stress, weight = client.get("/api/v1/twin/versions", headers=h).json()[:2]
     assert {c["section"] for c in stress["changes"]} == {"lifestyle"}
     assert "feedback" not in {c["section"] for c in weight["changes"]}
+
+
+def test_a_distance_without_a_time_is_saved_with_the_time_unknown(client: TestClient) -> None:  # noqa: F811
+    h = person(client)
+    r = client.post("/api/v1/assistant/quick-add", json={"text": "walked 5 km", "local_time": now()}, headers=h).json()
+    assert r["read_by"] == "rules"
+    rec = post(client, h, *r["records"])["records"][0]
+    assert rec["value"] is None and rec["distance_km"] == 5 and rec["estimate"]["kcal"] is None
+    d = next(d for d in progress(client, h)["days"] if d["exercise_km"])
+    assert d["exercise_min"] is None and d["exercise_min_complete"] is False and d["exercise_km"] == 5
+    timed = client.put(f"{URL}/{rec['record_id']}", json=r["records"][0] | {"minutes": 60}, headers=h | key()).json()
+    assert timed["records"][0]["estimate"]["kcal"] and timed["records"][0]["distance_km"] == 5
+
+
+# ---- import from the phone's health app (FR38) -----------------------------------------------------------------------
+
+
+def phone(client: TestClient, h: dict[str, str], *samples: tuple[str, dict[str, Any]]) -> dict[str, Any]:  # noqa: F811
+    body = {
+        "platform": "health_connect",
+        "samples": [{"external_id": i, "origin": "Samsung Health", "record": r} for i, r in samples],
+    }
+    r = client.post("/api/v1/health-import", json=body, headers=h | key())
+    assert r.status_code == 200, r.text
+    out: dict[str, Any] = r.json()
+    return out
+
+
+def counts(out: dict[str, Any]) -> tuple[int, int, int, int]:
+    return out["added"], out["updated"], out["unchanged"], out["kept_yours"]
+
+
+def steps_of(n: int, back: int = 1) -> tuple[str, dict[str, Any]]:
+    return f"steps:{back}", {"record_type": "steps", "steps": n, "at": day(back).isoformat()}
+
+
+def test_the_same_phone_event_counts_once_and_keeps_where_it_came_from(client: TestClient) -> None:  # noqa: F811
+    h = person(client)
+    walk = {"record_type": "exercise", "exercise": "walking", "minutes": 30, "at": day(1).isoformat()}
+    samples = (("s1", night()), ("w1", walk), steps_of(7000))
+    v = version(client, h)
+    first = phone(client, h, *samples)
+    assert counts(first) == (3, 0, 0, 0) and first["twin_version"] == v + 1
+    again = phone(client, h, *samples)
+    assert counts(again) == (0, 0, 3, 0) and again["twin_version"] is None
+    records = {r["record_type"]: r for r in client.get(URL, headers=h).json()}
+    assert records["sleep"]["basis"] == "From Health Connect (Samsung Health)" and records["sleep"]["value"] == 480
+    assert records["exercise"]["estimate"]["kcal"] == 118
+    d = next(d for d in progress(client, h)["days"] if d["steps"])
+    assert d["steps"] == 7000
+
+
+def test_a_changed_phone_value_is_a_correction_with_history(client: TestClient) -> None:  # noqa: F811
+    h = person(client)
+    phone(client, h, steps_of(4000, 0))
+    assert counts(phone(client, h, steps_of(6500, 0))) == (0, 1, 0, 0)
+    rec = next(r for r in client.get(URL, headers=h).json() if r["record_type"] == "steps")
+    history = client.get(f"{URL}/{rec['record_id']}", headers=h).json()["history"]
+    assert [(r["value"], r["status"]) for r in history] == [(6500, "current"), (4000, "replaced")]
+
+
+def test_what_the_user_typed_corrected_or_deleted_wins_over_the_phone(client: TestClient) -> None:  # noqa: F811
+    h = person(client)
+    post(client, h, steps_of(9000)[1])
+    body = night()
+    post(client, h, {"record_type": "sleep", "minutes": 400, "at": body["end"]})
+    typed = {"record_type": "exercise", "exercise": "walking", "minutes": 30, "time_known": False}
+    post(client, h, typed | {"at": day(1).isoformat()})
+    walk = {"record_type": "exercise", "exercise": "walking", "minutes": 28, "at": day(1).isoformat()}
+    assert counts(phone(client, h, steps_of(7000), ("s", body), ("w", walk))) == (0, 0, 0, 3)
+
+    weight = ("kg", {"record_type": "weight", "weight_kg": 80, "at": now()})
+    phone(client, h, weight, steps_of(3000, 3))
+    rec = {r["record_type"]: r for r in client.get(URL, headers=h).json() if r["basis"].startswith("From")}
+    client.delete(f"{URL}/{rec['weight']['record_id']}", headers=h)
+    fixed = client.put(f"{URL}/{rec['steps']['record_id']}", json=steps_of(3300, 3)[1], headers=h | key())
+    assert fixed.json()["records"][0]["basis"] == "Entered by you"
+    assert counts(phone(client, h, weight, steps_of(3100, 3))) == (0, 0, 0, 2)
+
+
+def test_an_import_takes_only_the_four_kinds_and_needs_an_account(client: TestClient) -> None:  # noqa: F811
+    h = person(client)
+    bad = {"external_id": "x", "record": {"record_type": "stress", "score": 3, "at": now()}}
+    body = {"platform": "health_connect", "samples": [bad]}
+    assert client.post("/api/v1/health-import", json=body, headers=h | key()).status_code == 422
+    assert client.post("/api/v1/health-import", json=body | {"samples": []}, headers=key()).status_code == 401
+    a, b = person(client), person(client)
+    assert counts(phone(client, a, steps_of(100)))[0] == counts(phone(client, b, steps_of(100)))[0] == 1

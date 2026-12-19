@@ -26,6 +26,7 @@ from app.progress.router import router as progress_router
 from app.recommend.feedback import router as feedback_router
 from app.recommend.router import router as recommend_router
 from app.records.daily import router as daily_router
+from app.records.health_import import router as health_import_router
 from app.records.medications import router as medications_router
 from app.twin.router import router as twin_router
 
@@ -59,6 +60,7 @@ def create_app() -> FastAPI:
     app.include_router(profile_router)
     app.include_router(medications_router)
     app.include_router(daily_router)
+    app.include_router(health_import_router)
     app.include_router(quick_add_router)
     app.include_router(progress_router)
     app.include_router(foods_router)

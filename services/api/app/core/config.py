@@ -48,7 +48,10 @@ class Settings(BaseSettings):
     analysis_timeout_s: int = Field(default=30, ge=5, le=300)  # NFR02: photo analysis budget
     recommendation_timeout_s: int = Field(default=60, ge=5, le=300)  # NFR02: recommendation budget
     draft_photo_hours: int = Field(default=24, ge=1)  # photos of abandoned drafts are deleted after this
-    llm_provider: str | None = None
+    # Reads quick-add sentences the fixed rules cannot (INC-05). It proposes; the user confirms. Never used for safety
+    llm_provider: Literal["ollama", "groq"] | None = None
+    llm_model: str | None = None  # defaults to the photo model of the same provider
+    assistant_timeout_s: int = Field(default=12, ge=2, le=60)
     llm_api_key: str | None = None
     llm_enabled: bool = False
     simulation_enabled: bool = True
@@ -64,6 +67,7 @@ class Settings(BaseSettings):
         "groq_api_key",
         "ollama_url",
         "llm_provider",
+        "llm_model",
         "llm_api_key",
         mode="before",
     )

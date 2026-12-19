@@ -47,6 +47,7 @@ export function QuickAdd() {
   const exerciseLabel = useExerciseLabel();
   const [text, setText] = useState('');
   const [busy, setBusy] = useState(false);
+  const [times, setTimes] = useState<Record<number, string>>({});
   const [found, setFound] = useState<QuickAddResult | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [version, setVersion] = useState<number | null | undefined>(undefined);
@@ -57,6 +58,7 @@ export function QuickAdd() {
     setVersion(undefined);
     try {
       setFound(await parseQuickAdd(text.trim(), localIso(new Date())));
+      setTimes({});
       idem.renew();
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Could not read this. Try again.');
@@ -64,7 +66,19 @@ export function QuickAdd() {
       setBusy(false);
     }
   };
-  const confirm = async (records: DailyRecordIn[]) => {
+  const needsTime = (r: QuickAddResult['records'][number]) =>
+    r.record_type === 'exercise' && !r.minutes && !!r.distance_km;
+  const confirm = async () => {
+    let bad = false;
+    const records = (found?.records ?? []).map((r, i) => {
+      const typed = times[i]?.trim();
+      if (!needsTime(r) || !typed) return r;
+      const minutes = Number(typed);
+      if (!(Number.isInteger(minutes) && minutes >= 1 && minutes <= 1440)) bad = true;
+      return { ...r, minutes };
+    }) as DailyRecordIn[];
+    setError(bad ? 'Enter the minutes as a whole number, or leave it empty.' : null);
+    if (bad) return;
     const saved = await save.mutateAsync({ records, key: idem.key }).catch(() => null);
     if (!saved) return; // the sentence and the proposal stay for another try
     setVersion(saved.twin_version);
@@ -95,17 +109,27 @@ export function QuickAdd() {
             Save this?
           </Txt>
           {found.records.map((r, i) => (
-            <Txt key={i} variant="body" testID={`proposal-${i}`}>
-              {describeProposal(r, exerciseLabel)}
-            </Txt>
+            <View key={i} style={{ gap: space.xs }}>
+              <Txt variant="body" testID={`proposal-${i}`}>
+                {describeProposal(r, exerciseLabel)}
+              </Txt>
+              {needsTime(r) ? (
+                <Field
+                  testID={`minutes-${i}`}
+                  label="How long did it take? Minutes (optional)"
+                  hint="Needed only to estimate the energy used."
+                  keyboardType="number-pad"
+                  value={times[i] ?? ''}
+                  onChangeText={(t) => setTimes({ ...times, [i]: t })}
+                />
+              ) : null}
+            </View>
           ))}
+          {found.read_by === 'model' ? (
+            <Txt variant="caption">Read by a language model. Check it before you save.</Txt>
+          ) : null}
           <FormError message={save.error?.message} />
-          <Button
-            testID="quick-save"
-            title="Save"
-            busy={save.isPending}
-            onPress={() => void confirm(found.records as DailyRecordIn[])}
-          />
+          <Button testID="quick-save" title="Save" busy={save.isPending} onPress={() => void confirm()} />
           <Button title="Not what I meant" kind="quiet" onPress={() => setFound(null)} />
         </Notice>
       ) : (
@@ -178,7 +202,7 @@ export function RecordForm({
           label="What do you want to record?"
           options={KINDS}
           value={k}
-          onChange={(v) => v && set({ kind: v, value: '', score: null, name: '' })}
+          onChange={(v) => v && set({ kind: v, value: '', distance: '', score: null, name: '' })}
         />
       )}
       {k === 'weight' ? (
@@ -226,9 +250,17 @@ export function RecordForm({
           <Field
             testID="value"
             label="Minutes"
+            hint="Fill in the minutes, the distance, or both."
             keyboardType="number-pad"
             value={d.value}
             onChangeText={(value) => set({ value })}
+          />
+          <Field
+            testID="distance"
+            label="Distance (km)"
+            keyboardType="decimal-pad"
+            value={d.distance}
+            onChangeText={(distance) => set({ distance })}
           />
         </>
       ) : null}

@@ -52,7 +52,14 @@ def summarise_day(records: Sequence[DailyRecord], energy: Mapping[uuid.UUID, Dai
     if by["steps"]:
         out["steps"] = _n(by["steps"][-1].value)
     if by["exercise"]:
-        out["exercise_min"] = _n(sum((r.value or Decimal(0) for r in by["exercise"]), Decimal(0)))
+        timed = [r.value for r in by["exercise"] if r.value is not None]
+        if timed:
+            out["exercise_min"] = _n(sum(timed, Decimal(0)))
+        if len(timed) < len(by["exercise"]):
+            out["exercise_min_complete"] = False  # a distance without a time: the minutes are at least this
+        km = [Decimal(str(d)) for r in by["exercise"] if (d := (r.detail or {}).get("distance_km")) is not None]
+        if km:
+            out["exercise_km"] = _n(sum(km, Decimal(0)))
         out["exercises"] = sorted({r.label or "" for r in by["exercise"]})
         known = [energy[r.record_id].value or Decimal(0) for r in by["exercise"] if r.record_id in energy]
         out["estimated"] = {

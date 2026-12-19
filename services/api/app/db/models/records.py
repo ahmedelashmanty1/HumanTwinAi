@@ -17,6 +17,7 @@ from sqlalchemy import (
     Text,
     UniqueConstraint,
     func,
+    text,
 )
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
@@ -81,6 +82,14 @@ class DailyRecord(Timestamps, Base):
         one_of("confirmation_status", CONFIRMATION_STATUSES),
         one_of("record_type", DAILY_RECORD_TYPES),
         Index("ix_daily_record_user_day", "user_id", "local_date"),
+        Index(  # one device event counts once (FR38); corrected versions keep the id
+            "uq_daily_record_external",
+            "user_id",
+            "source",
+            "external_id",
+            unique=True,
+            postgresql_where=text("external_id IS NOT NULL AND replaced_by IS NULL"),
+        ),
     )
 
     record_id: Mapped[uuid_pk]
@@ -104,6 +113,7 @@ class DailyRecord(Timestamps, Base):
     )
     detail: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
     deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))  # deletion keeps the record
+    external_id: Mapped[str | None] = mapped_column(String(200))  # the phone's id of an imported record (FR38)
 
 
 class Drug(Base):

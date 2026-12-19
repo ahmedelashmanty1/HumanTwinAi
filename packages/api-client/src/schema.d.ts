@@ -15,7 +15,9 @@ export interface paths {
         put?: never;
         /**
          * Quick Add
-         * @description Understand a sentence by fixed rules (no language model). Saves nothing.
+         * @description Understand a sentence: fixed rules, then the language model if one is set up. Saves nothing.
+         *
+         *     The model gets only the sentence. Every number it returns must be in the sentence, or nothing is proposed.
          */
         post: operations["quick_add_api_v1_assistant_quick_add_post"];
         delete?: never;
@@ -265,6 +267,26 @@ export interface paths {
         get: operations["health_api_v1_health_get"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/health-import": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Import Samples
+         * @description Save what the phone's health app holds. Sending the same records again changes nothing.
+         */
+        post: operations["import_samples_api_v1_health_import_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1280,8 +1302,18 @@ export interface components {
              * @description Estimate, kept apart from what was observed
              */
             exercise_kcal_estimated: number | null;
+            /**
+             * Exercise Km
+             * @description Distances that were given
+             */
+            exercise_km: number | null;
             /** Exercise Min */
             exercise_min: number | null;
+            /**
+             * Exercise Min Complete
+             * @description False when an exercise has a distance but no time
+             */
+            exercise_min_complete: boolean;
             /** Meals */
             meals: number;
             /** @description Null when no meal is logged: unknown, not zero */
@@ -1358,20 +1390,61 @@ export interface components {
          * ExerciseIn
          * @description `at` is the start when `time_known`, otherwise only its day counts.
          */
-        ExerciseIn: {
+        "ExerciseIn-Input": {
             /**
              * At
              * Format: date-time
              * @description When, with the phone's UTC offset; its date is the day it counts on
              */
             at: string;
+            /** Distance Km */
+            distance_km?: number | string | null;
             /**
              * Exercise
              * @description A key from /daily-records/exercises, or 'other' with a name
              */
             exercise: string;
-            /** Minutes */
-            minutes: number;
+            /**
+             * Minutes
+             * @description Null when only the distance is known
+             */
+            minutes?: number | null;
+            /** Name */
+            name?: string | null;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            record_type: "exercise";
+            /**
+             * Time Known
+             * @default true
+             */
+            time_known: boolean;
+        };
+        /**
+         * ExerciseIn
+         * @description `at` is the start when `time_known`, otherwise only its day counts.
+         */
+        "ExerciseIn-Output": {
+            /**
+             * At
+             * Format: date-time
+             * @description When, with the phone's UTC offset; its date is the day it counts on
+             */
+            at: string;
+            /** Distance Km */
+            distance_km?: string | null;
+            /**
+             * Exercise
+             * @description A key from /daily-records/exercises, or 'other' with a name
+             */
+            exercise: string;
+            /**
+             * Minutes
+             * @description Null when only the distance is known
+             */
+            minutes?: number | null;
             /** Name */
             name?: string | null;
             /**
@@ -1624,6 +1697,38 @@ export interface components {
             status: "ok" | "degraded";
             /** Version */
             version: string;
+        };
+        /** ImportIn */
+        ImportIn: {
+            /**
+             * Platform
+             * @enum {string}
+             */
+            platform: "health_connect" | "apple_health";
+            /** Samples */
+            samples: components["schemas"]["SampleIn"][];
+        };
+        /** ImportOut */
+        ImportOut: {
+            /** Added */
+            added: number;
+            /**
+             * Kept Yours
+             * @description Left out because you typed, corrected or deleted that record
+             */
+            kept_yours: number;
+            /**
+             * Twin Version
+             * @description One new version for the whole import, or null if nothing changed
+             */
+            twin_version: number | null;
+            /** Unchanged */
+            unchanged: number;
+            /**
+             * Updated
+             * @description Records whose value changed on the phone; the earlier value is kept
+             */
+            updated: number;
         };
         /** JobOut */
         JobOut: {
@@ -2448,10 +2553,16 @@ export interface components {
              */
             message: string | null;
             /**
+             * Read By
+             * @description Whether a language model read the sentence
+             * @enum {string}
+             */
+            read_by: "rules" | "model";
+            /**
              * Records
              * @description A proposal. Send it to POST /daily-records once the user agrees
              */
-            records: (components["schemas"]["ActivityIn"] | components["schemas"]["StepsIn"] | components["schemas"]["ExerciseIn"] | components["schemas"]["SleepIn"] | components["schemas"]["StressIn"] | components["schemas"]["EnergyIn"] | components["schemas"]["SymptomIn"] | components["schemas"]["RoutineIn"] | components["schemas"]["WeightIn-Output"])[];
+            records: (components["schemas"]["ActivityIn"] | components["schemas"]["StepsIn"] | components["schemas"]["ExerciseIn-Output"] | components["schemas"]["SleepIn"] | components["schemas"]["StressIn"] | components["schemas"]["EnergyIn"] | components["schemas"]["SymptomIn"] | components["schemas"]["RoutineIn"] | components["schemas"]["WeightIn-Output"])[];
         };
         /** RecommendationOut */
         RecommendationOut: {
@@ -2535,6 +2646,11 @@ export interface components {
              * @description How the value is known, for example 'Entered by you'
              */
             basis: string;
+            /**
+             * Distance Km
+             * @description Exercise only, when it was given
+             */
+            distance_km: number | null;
             /** End Time */
             end_time: string | null;
             /**
@@ -2601,6 +2717,11 @@ export interface components {
              * @description How the value is known, for example 'Entered by you'
              */
             basis: string;
+            /**
+             * Distance Km
+             * @description Exercise only, when it was given
+             */
+            distance_km: number | null;
             /** End Time */
             end_time: string | null;
             /**
@@ -2665,7 +2786,7 @@ export interface components {
         /** RecordsIn */
         RecordsIn: {
             /** Records */
-            records: (components["schemas"]["ActivityIn"] | components["schemas"]["StepsIn"] | components["schemas"]["ExerciseIn"] | components["schemas"]["SleepIn"] | components["schemas"]["StressIn"] | components["schemas"]["EnergyIn"] | components["schemas"]["SymptomIn"] | components["schemas"]["RoutineIn"] | components["schemas"]["WeightIn-Input"])[];
+            records: (components["schemas"]["ActivityIn"] | components["schemas"]["StepsIn"] | components["schemas"]["ExerciseIn-Input"] | components["schemas"]["SleepIn"] | components["schemas"]["StressIn"] | components["schemas"]["EnergyIn"] | components["schemas"]["SymptomIn"] | components["schemas"]["RoutineIn"] | components["schemas"]["WeightIn-Input"])[];
         };
         /** RecordsSavedOut */
         RecordsSavedOut: {
@@ -2736,6 +2857,21 @@ export interface components {
              * @enum {string}
              */
             record_type: "routine";
+        };
+        /** SampleIn */
+        SampleIn: {
+            /**
+             * External Id
+             * @description The phone's own ID of this record
+             */
+            external_id: string;
+            /**
+             * Origin
+             * @description The app or device that recorded it
+             */
+            origin?: string | null;
+            /** Record */
+            record: components["schemas"]["StepsIn"] | components["schemas"]["ExerciseIn-Input"] | components["schemas"]["SleepIn"] | components["schemas"]["WeightIn-Input"];
         };
         /**
          * SavedOut
@@ -3746,7 +3882,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["ActivityIn"] | components["schemas"]["StepsIn"] | components["schemas"]["ExerciseIn"] | components["schemas"]["SleepIn"] | components["schemas"]["StressIn"] | components["schemas"]["EnergyIn"] | components["schemas"]["SymptomIn"] | components["schemas"]["RoutineIn"] | components["schemas"]["WeightIn-Input"];
+                "application/json": components["schemas"]["ActivityIn"] | components["schemas"]["StepsIn"] | components["schemas"]["ExerciseIn-Input"] | components["schemas"]["SleepIn"] | components["schemas"]["StressIn"] | components["schemas"]["EnergyIn"] | components["schemas"]["SymptomIn"] | components["schemas"]["RoutineIn"] | components["schemas"]["WeightIn-Input"];
             };
         };
         responses: {
@@ -3988,6 +4124,68 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HealthOut"];
+                };
+            };
+        };
+    };
+    import_samples_api_v1_health_import_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Idempotency-Key"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ImportIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ImportOut"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
                 };
             };
         };

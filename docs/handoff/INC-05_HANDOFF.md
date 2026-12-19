@@ -9,7 +9,10 @@
 ## 1. Summary
 The twin now takes daily records (sleep, exercise, steps, activity level, stress, energy, symptoms, routines, weight),
 answers to suggestions, and one-sentence notes in English or Egyptian Arabic. Answers shape the next suggestion and never
-change an old one. A Progress screen shows what was recorded, with gaps left as gaps. No language model is used.
+change an old one. A Progress screen shows what was recorded, with gaps left as gaps.
+
+**Second round, same day**, at Rawan's request: quick add now reads free wording (section 11), and the phone's health app
+can fill in records by itself (section 12). **The phone part has never run on a real phone.**
 
 ## 2. Acceptance criteria
 | Criterion | Result | Evidence |
@@ -21,16 +24,15 @@ change an old one. A Progress screen shows what was recorded, with gaps left as 
 | Estimated energy labelled as an estimate, with its method | Met | `test_estimated_energy_is_separate_labelled_and_recalculated`; shown on the record's screen with its source |
 | No target without a source | Met | `test_every_target_has_a_source_and_none_is_invented`; app test |
 
-Checks run: 470 backend tests, 62 app tests, ruff, mypy, `alembic check`, TypeScript, ESLint and Prettier all pass. The
-migration was run down and up on a copy of the development database and kept every row.
+Checks run: 508 backend tests, 73 app tests, ruff, mypy, `alembic check`, TypeScript, ESLint and Prettier all pass. The
+migration was run down and up on a copy of the development database and kept every row (both migrations).
 
 ## 3. What was built
 - **Daily records** (`/api/v1/daily-records`): add up to 10 at once as one twin version, list, correct, delete, history.
 - **Feedback** (`POST /api/v1/recommendations/{id}/feedback`): ate it / part of it / not today, reasons, rating, comment,
   dislikes. "I ate this" can add the meal to the log, once.
 - **Progress** (`GET /api/v1/progress`): days, averages, weights, references with sources, suggestion counts, adherence.
-- **Quick add** (`POST /api/v1/assistant/quick-add`): fixed rules that propose records. Includes the sleep duration the
-  old parser missed.
+- **Quick add** (`POST /api/v1/assistant/quick-add`): reads one sentence and proposes records (section 11).
 - **App:** quick add and today's records on Today; records beside meals in the Log; record forms, detail and history; the
   Progress screen; the answer form on Suggest; "Your recent records" on each suggestion.
 
@@ -60,7 +62,10 @@ number and says why. The estimate includes resting energy and is never subtracte
 - `meal.source` also accepts `recommendation`.
 - The twin snapshot has two new sections, `lifestyle` and `feedback`. Older versions were not rewritten.
 
-Migration: `20261219_dbe0a3b2886f`. **Dependencies:** none added. **Tools installed:** none.
+- `daily_record.external_id`: the phone's own ID of an imported record.
+
+Migrations: `20261219_dbe0a3b2886f`, then `20261219_5a9bc751e96e`. **Dependencies:** see section 12. **Tools installed:**
+none.
 
 ## 7. Found and fixed on the way
 - The same moment was written with two time zones in the twin, which showed a false change in the history. Times in the
@@ -68,9 +73,9 @@ Migration: `20261219_dbe0a3b2886f`. **Dependencies:** none added. **Tools instal
 
 ## 8. Known issues and limitations
 - **An exercise saved before weight and date of birth are known keeps "no estimate"** until it is corrected.
-- **Quick add knows common wording only.** Distances ("5 km"), dates other than today and yesterday, and mixed sentences
-  it cannot fully read are refused.
-- **Watches and phone health data are not connected.** All records are typed.
+- **Quick add can still fail to read a sentence.** It then asks again or offers the form; see section 11.
+- **The health import is untested on a phone**; see section 12. Watches have no connection of their own.
+- **A distance without a time gets no energy estimate.** The app asks for the minutes, and they are optional.
 - **Progress charts** show at most the last 30 days. The server accepts up to 92.
 - On web, reloading the page signs the user out, as designed in INC-01.
 - Still open: salt is missing from catalogue recipes, 39 meals are not reviewed, the DRI values need comparing with the
@@ -86,3 +91,64 @@ cd apps/mobile && npx jest
 ## 10. For the next increment (INC-06, simulation)
 - Weight history, activity level and exercise are ready as inputs; estimated values carry `is_estimated`.
 - The Twin Lab tab is still a placeholder.
+
+## 11. Quick add in free wording
+**How it reads.** Fixed rules go first and answer at once. If they cannot account for every number in the sentence, a free
+language model fills in a small form. Fixed code then checks that each number, clock time and name is in the person's own
+sentence, and refuses anything that is not. The person still sees the result and taps Save. If something is missing, the
+app asks for it. This changes the plan, which had fixed rules only; no safety check uses the model.
+
+**Scores** on `data/eval/quick_add_sentences.csv` (175 sentences, 93 English and 82 Egyptian Arabic, all written by Claude,
+not by real users):
+
+| | Right | Wrong | Not read, asks again |
+|---|---|---|---|
+| Old reader (first 115 sentences) | 60 | 5 | 50 |
+| New reader, first time it saw the last 60 sentences | 54 | 1 | 5 |
+| New reader now, all 175 | 171 | 0 | 4 |
+| New reader now, fixed rules only | 118 | 0 | 57 |
+
+**Use 54 of 60 (90%) as the honest figure.** The 171 comes after fixing mistakes found in these same sentences. Full
+output: `docs/evaluation/quick_add_reader.txt`. A further 50 tricky sentences exposed errors the set had missed, now fixed
+and tested: a dropped "ونص", "١٢ بليل" read as noon, the wrong night for "yesterday from 11", and "500 m" read as minutes.
+Collecting real sentences from the team is the best next test.
+
+**Running it.** `.env`: `LLM_ENABLED=true`, `LLM_PROVIDER=ollama` (free, on this Mac, `qwen3.5:9b`, about 3 s a sentence;
+Ollama must be running) or `groq` (free tier, needs the team's key, **not tested**). Without a model the rules work alone.
+Only the sentence is sent, with no name, ID or profile, and it is never logged. 20 sentences a minute for each person.
+
+```bash
+cd services/api && uv run python -m app.assistant.evaluate auto all
+```
+
+## 12. Phone health apps
+**What it does.** Me > Phone health data reads steps, sleep, exercise and weight from **Health Connect** (Android) or
+**Apple Health** (iPhone), up to 30 days back. Read only. It runs when the app opens, at most once an hour, and only after
+the person connects it and allows it on the phone's own screen. They can stop it at any time.
+
+**Rules** (`POST /api/v1/health-import`, FR38):
+- The same event counts once. A value that changed on the phone is a correction, with its history.
+- What the person typed, corrected or deleted wins over the phone.
+- Each record shows its source, for example "From Health Connect (Samsung Health)". Calories are not imported.
+- One import creates one twin version, and none when nothing changed.
+
+**What was checked:** the server, live, with made-up phone data; the reading code, with a simulated phone library; the
+generated Android and iPhone projects, which ask only for the four read permissions; and the app bundle for both.
+**What was not checked:** the permission screen and real data on any phone, and the native build itself. This Mac has
+neither Xcode nor the Android tools.
+
+**To try it on a phone:** it cannot run in Expo Go. It needs our own installed build, made with the Android tools or Expo's
+cloud build (an Expo account). Publishing on Google Play also needs Google's health data declaration and a privacy policy.
+An iPhone build needs Apple signing; check Apple's current terms first.
+
+**Known gaps:** steps of 0 are left out, because the phone gives 0 both for "none" and for "not recorded". On iPhone, if a
+watch sends an earlier part of a night later, the first import of that night stays. Two apps that record the same workout
+count once, whichever comes first.
+
+**New app dependencies:**
+| Package | Why |
+|---|---|
+| `react-native-health-connect` 5.2 | Reads Health Connect. Version 6 needs a newer React Native |
+| `@kingstinct/react-native-healthkit` 16.2 | Reads Apple Health |
+| `react-native-nitro-modules` 0.37 | Required by the package above |
+| `expo-build-properties` 58.0 | Sets Android 8 as the oldest version, which Health Connect needs |
