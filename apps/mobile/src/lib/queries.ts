@@ -8,6 +8,7 @@ import {
   type PhotoConfirmIn,
   type MedicationIn,
   type ProfileIn,
+  type RecommendationAsk,
 } from '@humantwin/api-client';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
@@ -30,6 +31,7 @@ export const keys = {
   preview: (items: MealItemIn[]) => ['preview', JSON.stringify(items)] as const,
   photo: (id: string) => ['photo', id] as const,
   analyzer: ['photo', 'analyzer'] as const,
+  recommendations: ['recommendations'] as const,
 };
 
 export function useProfile() {
@@ -80,6 +82,7 @@ function useRefreshAfterChange() {
       qc.invalidateQueries({ queryKey: keys.medications }),
       qc.invalidateQueries({ queryKey: keys.meals }),
       qc.invalidateQueries({ queryKey: keys.nutrition }),
+      qc.invalidateQueries({ queryKey: keys.recommendations }), // a change can make the last one outdated
     ]);
 }
 
@@ -295,5 +298,44 @@ export function useConfirmPhotoMeal() {
         }),
       ),
     onSuccess: refresh,
+  });
+}
+
+// ---- Recommendations (INC-04) ----
+
+const working = (status: string | undefined) => status === 'REQUESTED' || status === 'CANDIDATE';
+
+/** The newest request, polled every second while the server is still checking (it ends within its 60 s budget). */
+export function useLatestRecommendation() {
+  return useQuery({
+    queryKey: keys.recommendations,
+    queryFn: async () => {
+      const list = unwrap(await api.GET('/api/v1/recommendations', { params: { query: { limit: 1 } } }));
+      return list[0] ?? null;
+    },
+    refetchInterval: (q) => (working(q.state.data?.status) ? 1000 : false),
+  });
+}
+
+export function useAskRecommendation() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ body, key }: { body: RecommendationAsk; key: string }) =>
+      unwrap(await api.POST('/api/v1/recommendations', { body, params: { header: { 'Idempotency-Key': key } } })),
+    onSuccess: (rec) => client.setQueryData(keys.recommendations, rec),
+  });
+}
+
+export function useAnotherOption() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ id, localTime, key }: { id: string; localTime: string; key: string }) =>
+      unwrap(
+        await api.POST('/api/v1/recommendations/{recommendation_id}/alternative', {
+          body: { local_time: localTime },
+          params: { path: { recommendation_id: id }, header: { 'Idempotency-Key': key } },
+        }),
+      ),
+    onSuccess: (rec) => client.setQueryData(keys.recommendations, rec),
   });
 }

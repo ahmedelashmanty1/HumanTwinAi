@@ -13,8 +13,10 @@ x-api-env: &api-env
   JWT_SECRET: ${JWT_SECRET}
   KG_PATH: /kg
   FDC_DATA_DIR: /data/fdc
+  SCIENCE_DATA_DIR: /data/science
   MEAL_ANALYZER: ${MEAL_ANALYZER:-none}
   ANALYSIS_TIMEOUT_S: ${ANALYSIS_TIMEOUT_S:-30}
+  RECOMMENDATION_TIMEOUT_S: ${RECOMMENDATION_TIMEOUT_S:-60}
   GROQ_API_KEY: ${GROQ_API_KEY:-}
   OLLAMA_URL: ${OLLAMA_URL:-http://ollama:11434}
   LLM_PROVIDER: ${LLM_PROVIDER:-}
@@ -87,6 +89,7 @@ services:
     ports: ["8000:8000"]
     volumes:
       - ./services/kg:/kg:ro
+      - ./data/science:/data/science:ro
     depends_on:
       postgres: {condition: service_healthy}
       redis: {condition: service_healthy}
@@ -104,6 +107,7 @@ services:
     environment: *api-env
     volumes:
       - ./services/kg:/kg:ro
+      - ./data/science:/data/science:ro
     depends_on:
       api: {condition: service_started}
       redis: {condition: service_healthy}

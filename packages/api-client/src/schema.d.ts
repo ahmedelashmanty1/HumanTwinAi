@@ -614,6 +614,67 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/recommendations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * History
+         * @description The user's recommendations, newest first. Outdated ones keep their date, twin version and content.
+         */
+        get: operations["history_api_v1_recommendations_get"];
+        put?: never;
+        /**
+         * Ask
+         * @description "What should I eat?" Queues the check; poll GET /recommendations/{id} until the status is final.
+         */
+        post: operations["ask_api_v1_recommendations_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/recommendations/{recommendation_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read */
+        get: operations["read_api_v1_recommendations__recommendation_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/recommendations/{recommendation_id}/alternative": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Another Option
+         * @description Another meal through the same workflow and the same checks (FR32). Meals already shown are left out.
+         */
+        post: operations["another_option_api_v1_recommendations__recommendation_id__alternative_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/twin": {
         parameters: {
             query?: never;
@@ -736,6 +797,14 @@ export interface components {
              */
             match_status: "MATCHED" | "UNSUPPORTED";
         };
+        /** AlternativeIn */
+        AlternativeIn: {
+            /**
+             * Local Time
+             * Format: date-time
+             */
+            local_time: string;
+        };
         /** AnalysisOut */
         AnalysisOut: {
             allergy: components["schemas"]["AllergyNote"] | null;
@@ -790,6 +859,17 @@ export interface components {
             model_id: string | null;
             /** Ready */
             ready: boolean;
+        };
+        /** AskIn */
+        AskIn: {
+            /**
+             * Local Time
+             * Format: date-time
+             * @description The user's clock with its UTC offset; its date selects today's meals
+             */
+            local_time: string;
+            /** Meal Type */
+            meal_type?: ("breakfast" | "lunch" | "dinner" | "snack") | null;
         };
         /** CandidateDecision */
         CandidateDecision: {
@@ -908,6 +988,42 @@ export interface components {
             /** Section */
             section: string;
         };
+        /** CheckOut */
+        CheckOut: {
+            /**
+             * Check Type
+             * @enum {string}
+             */
+            check_type: "foods_known" | "allergies" | "medicines" | "clinical_limits" | "twin_version";
+            /**
+             * Queries Run
+             * @description Graph queries stored with this check
+             */
+            queries_run: number;
+            /**
+             * Result
+             * @enum {string}
+             */
+            result: "PASSED" | "FAILED" | "UNRESOLVED" | "NOT_APPLICABLE" | "ERROR";
+            /**
+             * Rule
+             * @description Knowledge graph rule (R1-R12), when one decided
+             */
+            rule: string | null;
+            /** Rule Text */
+            rule_text: string | null;
+            /** Sources */
+            sources: components["schemas"]["CitedSourceOut"][];
+            /** Text */
+            text: string;
+        };
+        /** CitedSourceOut */
+        CitedSourceOut: {
+            /** Name */
+            name: string;
+            /** Url */
+            url: string;
+        };
         /** ConditionOut */
         ConditionOut: {
             /**
@@ -917,6 +1033,18 @@ export interface components {
             condition_id: string;
             /** Name */
             name: string;
+        };
+        /** ConsideredOut */
+        ConsideredOut: {
+            /** Meal */
+            meal: string;
+            /**
+             * Outcome
+             * @enum {string}
+             */
+            outcome: "RULE_EXCLUDED" | "REJECTED" | "RANKED_OUT" | "BLOCKED" | "NOT_CLEARED";
+            /** Reason */
+            reason: string;
         };
         /** DayOut */
         DayOut: {
@@ -1846,6 +1974,88 @@ export interface components {
             user_id: string;
             weight: components["schemas"]["WeightOut"] | null;
         };
+        /** RecommendationOut */
+        RecommendationOut: {
+            /** Alternative To */
+            alternative_to: string | null;
+            /**
+             * Checked Meal
+             * @description The meal the checks below belong to
+             */
+            checked_meal: string | null;
+            /** Checks */
+            checks: components["schemas"]["CheckOut"][];
+            /** Considered */
+            considered: components["schemas"]["ConsideredOut"][];
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Fix
+             * @description The profile section where the missing information goes
+             */
+            fix: ("about" | "allergies" | "medications" | "preferences") | null;
+            /** Limitations */
+            limitations: components["schemas"]["SentenceOut"][];
+            /**
+             * Local Date
+             * Format: date
+             */
+            local_date: string;
+            meal: components["schemas"]["SuggestedMealOut"] | null;
+            /** Meal Type */
+            meal_type: ("breakfast" | "lunch" | "dinner" | "snack") | null;
+            /**
+             * Message
+             * @description Why nothing is shown, and the next step
+             */
+            message: string | null;
+            /** Outdated Reason */
+            outdated_reason: string | null;
+            /** Reasons */
+            reasons: components["schemas"]["SentenceOut"][];
+            /**
+             * Recommendation Id
+             * Format: uuid
+             */
+            recommendation_id: string;
+            /** References */
+            references: components["schemas"]["ReferenceOut"][];
+            /** Sources */
+            sources: components["schemas"]["CitedSourceOut"][];
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "REQUESTED" | "CANDIDATE" | "RELEASED" | "WITHHELD" | "NEEDS_INFORMATION" | "INCOMPLETE" | "OUTDATED";
+            /** Timing */
+            timing: components["schemas"]["TimingOut"][];
+            /** Twin Version */
+            twin_version: number;
+        };
+        /** ReferenceOut */
+        ReferenceOut: {
+            /** Kind */
+            kind: string;
+            /** Lower */
+            lower: number | null;
+            /** Nutrient */
+            nutrient: string;
+            source: components["schemas"]["CitedSourceOut"];
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "below" | "within" | "above" | "part_of_day";
+            /** Unit */
+            unit: string;
+            /** Upper */
+            upper: number | null;
+            /** Value */
+            value: number;
+        };
         /** RefreshIn */
         RefreshIn: {
             /** Refresh Token */
@@ -1877,6 +2087,16 @@ export interface components {
              * @description New twin version, or null when nothing changed
              */
             twin_version: number | null;
+        };
+        /** SentenceOut */
+        SentenceOut: {
+            /**
+             * Basis
+             * @description The recorded input, calculation or source the sentence rests on
+             */
+            basis: string;
+            /** Text */
+            text: string;
         };
         /** ServiceStatus */
         ServiceStatus: {
@@ -1910,6 +2130,70 @@ export interface components {
              * @example user
              */
             record_type: string;
+        };
+        /** SuggestedItemOut */
+        SuggestedItemOut: {
+            /** Fdc Id */
+            fdc_id: string;
+            /**
+             * Food Id
+             * Format: uuid
+             */
+            food_id: string;
+            /** Food Name */
+            food_name: string;
+            /** Grams */
+            grams: number;
+            /** Name */
+            name: string;
+        };
+        /** SuggestedMealOut */
+        SuggestedMealOut: {
+            /**
+             * Catalogue Meal Id
+             * Format: uuid
+             */
+            catalogue_meal_id: string;
+            /** Cost Level */
+            cost_level: string | null;
+            /** Cuisine */
+            cuisine: string | null;
+            /** Items */
+            items: components["schemas"]["SuggestedItemOut"][];
+            /** Meal Types */
+            meal_types: string[];
+            /** Name */
+            name: string;
+            /** Name Ar */
+            name_ar: string | null;
+            /** Reviewed */
+            reviewed: boolean;
+            /** Source */
+            source: string | null;
+            totals: components["schemas"]["TotalsOut"];
+        };
+        /** TimingOut */
+        TimingOut: {
+            /** Medication */
+            medication: string;
+            /** Product */
+            product: string | null;
+            /** Statements */
+            statements: components["schemas"]["TimingStatementOut"][];
+        };
+        /** TimingStatementOut */
+        TimingStatementOut: {
+            /** Limits */
+            limits: string | null;
+            /** Source Url */
+            source_url: string;
+            /** Summary */
+            summary: string;
+            /**
+             * Text
+             * @description Label text exactly as in the source; not a schedule
+             */
+            text: string;
         };
         /** TokensOut */
         TokensOut: {
@@ -4312,6 +4596,284 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["LabSavedOut"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    history_api_v1_recommendations_get: {
+        parameters: {
+            query?: {
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RecommendationOut"][];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    ask_api_v1_recommendations_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Idempotency-Key"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AskIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RecommendationOut"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    read_api_v1_recommendations__recommendation_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                recommendation_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RecommendationOut"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    another_option_api_v1_recommendations__recommendation_id__alternative_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Idempotency-Key"?: string | null;
+            };
+            path: {
+                recommendation_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AlternativeIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RecommendationOut"];
                 };
             };
             /** @description Bad Request */

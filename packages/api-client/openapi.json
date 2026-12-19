@@ -136,6 +136,20 @@
         "title": "AllergyOut",
         "type": "object"
       },
+      "AlternativeIn": {
+        "properties": {
+          "local_time": {
+            "format": "date-time",
+            "title": "Local Time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "local_time"
+        ],
+        "title": "AlternativeIn",
+        "type": "object"
+      },
       "AnalysisOut": {
         "properties": {
           "allergy": {
@@ -332,6 +346,38 @@
           "message"
         ],
         "title": "AnalyzerInfo",
+        "type": "object"
+      },
+      "AskIn": {
+        "properties": {
+          "local_time": {
+            "description": "The user's clock with its UTC offset; its date selects today's meals",
+            "format": "date-time",
+            "title": "Local Time",
+            "type": "string"
+          },
+          "meal_type": {
+            "anyOf": [
+              {
+                "enum": [
+                  "breakfast",
+                  "lunch",
+                  "dinner",
+                  "snack"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Meal Type"
+          }
+        },
+        "required": [
+          "local_time"
+        ],
+        "title": "AskIn",
         "type": "object"
       },
       "CandidateDecision": {
@@ -675,6 +721,100 @@
         "title": "ChangeOut",
         "type": "object"
       },
+      "CheckOut": {
+        "properties": {
+          "check_type": {
+            "enum": [
+              "foods_known",
+              "allergies",
+              "medicines",
+              "clinical_limits",
+              "twin_version"
+            ],
+            "title": "Check Type",
+            "type": "string"
+          },
+          "queries_run": {
+            "description": "Graph queries stored with this check",
+            "title": "Queries Run",
+            "type": "integer"
+          },
+          "result": {
+            "enum": [
+              "PASSED",
+              "FAILED",
+              "UNRESOLVED",
+              "NOT_APPLICABLE",
+              "ERROR"
+            ],
+            "title": "Result",
+            "type": "string"
+          },
+          "rule": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Knowledge graph rule (R1-R12), when one decided",
+            "title": "Rule"
+          },
+          "rule_text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rule Text"
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/CitedSourceOut"
+            },
+            "title": "Sources",
+            "type": "array"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "check_type",
+          "result",
+          "text",
+          "rule",
+          "rule_text",
+          "sources",
+          "queries_run"
+        ],
+        "title": "CheckOut",
+        "type": "object"
+      },
+      "CitedSourceOut": {
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "url": {
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "url"
+        ],
+        "title": "CitedSourceOut",
+        "type": "object"
+      },
       "ConditionOut": {
         "properties": {
           "condition_id": {
@@ -692,6 +832,36 @@
           "name"
         ],
         "title": "ConditionOut",
+        "type": "object"
+      },
+      "ConsideredOut": {
+        "properties": {
+          "meal": {
+            "title": "Meal",
+            "type": "string"
+          },
+          "outcome": {
+            "enum": [
+              "RULE_EXCLUDED",
+              "REJECTED",
+              "RANKED_OUT",
+              "BLOCKED",
+              "NOT_CLEARED"
+            ],
+            "title": "Outcome",
+            "type": "string"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "meal",
+          "outcome",
+          "reason"
+        ],
+        "title": "ConsideredOut",
         "type": "object"
       },
       "DayOut": {
@@ -3421,6 +3591,273 @@
         "title": "ProfileOut",
         "type": "object"
       },
+      "RecommendationOut": {
+        "properties": {
+          "alternative_to": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Alternative To"
+          },
+          "checked_meal": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The meal the checks below belong to",
+            "title": "Checked Meal"
+          },
+          "checks": {
+            "items": {
+              "$ref": "#/components/schemas/CheckOut"
+            },
+            "title": "Checks",
+            "type": "array"
+          },
+          "considered": {
+            "items": {
+              "$ref": "#/components/schemas/ConsideredOut"
+            },
+            "title": "Considered",
+            "type": "array"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "fix": {
+            "anyOf": [
+              {
+                "enum": [
+                  "about",
+                  "allergies",
+                  "medications",
+                  "preferences"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The profile section where the missing information goes",
+            "title": "Fix"
+          },
+          "limitations": {
+            "items": {
+              "$ref": "#/components/schemas/SentenceOut"
+            },
+            "title": "Limitations",
+            "type": "array"
+          },
+          "local_date": {
+            "format": "date",
+            "title": "Local Date",
+            "type": "string"
+          },
+          "meal": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SuggestedMealOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "meal_type": {
+            "anyOf": [
+              {
+                "enum": [
+                  "breakfast",
+                  "lunch",
+                  "dinner",
+                  "snack"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Meal Type"
+          },
+          "message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Why nothing is shown, and the next step",
+            "title": "Message"
+          },
+          "outdated_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Outdated Reason"
+          },
+          "reasons": {
+            "items": {
+              "$ref": "#/components/schemas/SentenceOut"
+            },
+            "title": "Reasons",
+            "type": "array"
+          },
+          "recommendation_id": {
+            "format": "uuid",
+            "title": "Recommendation Id",
+            "type": "string"
+          },
+          "references": {
+            "items": {
+              "$ref": "#/components/schemas/ReferenceOut"
+            },
+            "title": "References",
+            "type": "array"
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/CitedSourceOut"
+            },
+            "title": "Sources",
+            "type": "array"
+          },
+          "status": {
+            "enum": [
+              "REQUESTED",
+              "CANDIDATE",
+              "RELEASED",
+              "WITHHELD",
+              "NEEDS_INFORMATION",
+              "INCOMPLETE",
+              "OUTDATED"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "timing": {
+            "items": {
+              "$ref": "#/components/schemas/TimingOut"
+            },
+            "title": "Timing",
+            "type": "array"
+          },
+          "twin_version": {
+            "title": "Twin Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "recommendation_id",
+          "status",
+          "created_at",
+          "local_date",
+          "meal_type",
+          "twin_version",
+          "message",
+          "fix",
+          "outdated_reason",
+          "alternative_to",
+          "meal",
+          "checked_meal",
+          "checks",
+          "reasons",
+          "limitations",
+          "references",
+          "timing",
+          "considered",
+          "sources"
+        ],
+        "title": "RecommendationOut",
+        "type": "object"
+      },
+      "ReferenceOut": {
+        "properties": {
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "lower": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lower"
+          },
+          "nutrient": {
+            "title": "Nutrient",
+            "type": "string"
+          },
+          "source": {
+            "$ref": "#/components/schemas/CitedSourceOut"
+          },
+          "status": {
+            "enum": [
+              "below",
+              "within",
+              "above",
+              "part_of_day"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "unit": {
+            "title": "Unit",
+            "type": "string"
+          },
+          "upper": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Upper"
+          },
+          "value": {
+            "title": "Value",
+            "type": "number"
+          }
+        },
+        "required": [
+          "nutrient",
+          "kind",
+          "value",
+          "unit",
+          "lower",
+          "upper",
+          "status",
+          "source"
+        ],
+        "title": "ReferenceOut",
+        "type": "object"
+      },
       "RefreshIn": {
         "properties": {
           "refresh_token": {
@@ -3492,6 +3929,25 @@
         "title": "SavedOut",
         "type": "object"
       },
+      "SentenceOut": {
+        "properties": {
+          "basis": {
+            "description": "The recorded input, calculation or source the sentence rests on",
+            "title": "Basis",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text",
+          "basis"
+        ],
+        "title": "SentenceOut",
+        "type": "object"
+      },
       "ServiceStatus": {
         "properties": {
           "detail": {
@@ -3540,6 +3996,201 @@
           "record_id"
         ],
         "title": "SourceOut",
+        "type": "object"
+      },
+      "SuggestedItemOut": {
+        "properties": {
+          "fdc_id": {
+            "title": "Fdc Id",
+            "type": "string"
+          },
+          "food_id": {
+            "format": "uuid",
+            "title": "Food Id",
+            "type": "string"
+          },
+          "food_name": {
+            "title": "Food Name",
+            "type": "string"
+          },
+          "grams": {
+            "title": "Grams",
+            "type": "number"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "food_id",
+          "name",
+          "grams",
+          "fdc_id",
+          "food_name"
+        ],
+        "title": "SuggestedItemOut",
+        "type": "object"
+      },
+      "SuggestedMealOut": {
+        "properties": {
+          "catalogue_meal_id": {
+            "format": "uuid",
+            "title": "Catalogue Meal Id",
+            "type": "string"
+          },
+          "cost_level": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cost Level"
+          },
+          "cuisine": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cuisine"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/SuggestedItemOut"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "meal_types": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Meal Types",
+            "type": "array"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "name_ar": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name Ar"
+          },
+          "reviewed": {
+            "title": "Reviewed",
+            "type": "boolean"
+          },
+          "source": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source"
+          },
+          "totals": {
+            "$ref": "#/components/schemas/TotalsOut"
+          }
+        },
+        "required": [
+          "catalogue_meal_id",
+          "name",
+          "name_ar",
+          "cuisine",
+          "meal_types",
+          "cost_level",
+          "reviewed",
+          "source",
+          "items",
+          "totals"
+        ],
+        "title": "SuggestedMealOut",
+        "type": "object"
+      },
+      "TimingOut": {
+        "properties": {
+          "medication": {
+            "title": "Medication",
+            "type": "string"
+          },
+          "product": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Product"
+          },
+          "statements": {
+            "items": {
+              "$ref": "#/components/schemas/TimingStatementOut"
+            },
+            "title": "Statements",
+            "type": "array"
+          }
+        },
+        "required": [
+          "medication",
+          "product",
+          "statements"
+        ],
+        "title": "TimingOut",
+        "type": "object"
+      },
+      "TimingStatementOut": {
+        "properties": {
+          "limits": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Limits"
+          },
+          "source_url": {
+            "title": "Source Url",
+            "type": "string"
+          },
+          "summary": {
+            "title": "Summary",
+            "type": "string"
+          },
+          "text": {
+            "description": "Label text exactly as in the source; not a schedule",
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "summary",
+          "limits",
+          "text",
+          "source_url"
+        ],
+        "title": "TimingStatementOut",
         "type": "object"
       },
       "TokensOut": {
@@ -7064,6 +7715,407 @@
         "summary": "Correct Lab",
         "tags": [
           "profile"
+        ]
+      }
+    },
+    "/api/v1/recommendations": {
+      "get": {
+        "description": "The user's recommendations, newest first. Outdated ones keep their date, twin version and content.",
+        "operationId": "history_api_v1_recommendations_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 10,
+              "maximum": 50,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/RecommendationOut"
+                  },
+                  "title": "Response History Api V1 Recommendations Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "History",
+        "tags": [
+          "recommendations"
+        ]
+      },
+      "post": {
+        "description": "\"What should I eat?\" Queues the check; poll GET /recommendations/{id} until the status is final.",
+        "operationId": "ask_api_v1_recommendations_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AskIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecommendationOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Ask",
+        "tags": [
+          "recommendations"
+        ]
+      }
+    },
+    "/api/v1/recommendations/{recommendation_id}": {
+      "get": {
+        "operationId": "read_api_v1_recommendations__recommendation_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "recommendation_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Recommendation Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecommendationOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Read",
+        "tags": [
+          "recommendations"
+        ]
+      }
+    },
+    "/api/v1/recommendations/{recommendation_id}/alternative": {
+      "post": {
+        "description": "Another meal through the same workflow and the same checks (FR32). Meals already shown are left out.",
+        "operationId": "another_option_api_v1_recommendations__recommendation_id__alternative_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "recommendation_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Recommendation Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AlternativeIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecommendationOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Another Option",
+        "tags": [
+          "recommendations"
         ]
       }
     },
