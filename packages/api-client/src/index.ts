@@ -50,6 +50,14 @@ export type MealPreview = S['PreviewOut'];
 export type NutritionDay = S['DayOut'];
 export type NutritionPeriod = S['PeriodOut'];
 export type CatalogueMeal = S['CatalogueMealOut'];
+export type PhotoDraft = S['PhotoDraftOut'];
+export type PhotoAnalysis = S['AnalysisOut'];
+export type Candidate = S['CandidateOut'];
+export type FoodOption = S['FoodOption'];
+export type AllergenFlag = S['AllergenFlag'];
+export type PhotoConfirmIn = S['PhotoConfirmIn'];
+export type PhotoItemIn = S['PhotoItemIn'];
+export type AnalyzerInfo = S['AnalyzerInfo'];
 
 export function createApiClient(baseUrl: string, fetchImpl?: typeof fetch) {
   return createClient<paths>({ baseUrl, ...(fetchImpl ? { fetch: fetchImpl } : {}) });

@@ -382,6 +382,114 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/photo-meals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Create Draft
+         * @description Start a photo meal: a draft and a signed upload link (5 minutes). Upload the JPEG with PUT, then analyze.
+         */
+        post: operations["create_draft_api_v1_photo_meals_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/photo-meals/analyzer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Analyzer Info
+         * @description Which photo model is configured and whether it can be reached (no photo is sent).
+         */
+        get: operations["analyzer_info_api_v1_photo_meals_analyzer_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/photo-meals/{draft_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Draft
+         * @description Poll this while the status is "analysing". Candidates are predictions until confirmed.
+         */
+        get: operations["get_draft_api_v1_photo_meals__draft_id__get"];
+        put?: never;
+        post?: never;
+        /**
+         * Abandon
+         * @description Abandon a draft: its photo is deleted now. A confirmed meal is deleted from the meal screen instead.
+         */
+        delete: operations["abandon_api_v1_photo_meals__draft_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/photo-meals/{draft_id}/analyze": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Analyze
+         * @description Check the uploaded photo (no model) and, if usable, queue the analysis. An unusable photo or a switched-off
+         *     model ends UNRESOLVED with a clear reason, and manual entry is always offered.
+         */
+        post: operations["analyze_api_v1_photo_meals__draft_id__analyze_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/photo-meals/{draft_id}/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Confirm
+         * @description Save the foods and grams the user confirmed. Only now does the meal count and the twin get a new version.
+         *     Rejected candidates are excluded. If the user has any allergy and keeps a predicted food, the request must carry
+         *     `allergy_confirmed: true`; otherwise it is refused (409 allergy_confirmation_needed) with the question to ask:
+         *     which foods may contain an allergen, and which could not be checked.
+         */
+        post: operations["confirm_api_v1_photo_meals__draft_id__confirm_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/profile": {
         parameters: {
             query?: never;
@@ -567,6 +675,18 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** AllergenFlag */
+        AllergenFlag: {
+            /** Allergen */
+            allergen: string;
+            /** Allergen Id */
+            allergen_id: string;
+            /**
+             * Via
+             * @description The predicted food or its source ingredient that maps to the allergen
+             */
+            via: string;
+        };
         /** AllergenGroupOut */
         AllergenGroupOut: {
             /**
@@ -578,6 +698,16 @@ export interface components {
             id: string;
             /** Name */
             name: string;
+        };
+        /** AllergyNote */
+        AllergyNote: {
+            /** Message */
+            message: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "please_confirm" | "not_cleared" | "allergies_unknown" | "no_allergies" | "kg_unavailable";
         };
         /** AllergyOut */
         AllergyOut: {
@@ -605,6 +735,112 @@ export interface components {
              * @enum {string}
              */
             match_status: "MATCHED" | "UNSUPPORTED";
+        };
+        /** AnalysisOut */
+        AnalysisOut: {
+            allergy: components["schemas"]["AllergyNote"] | null;
+            /**
+             * Analysis Id
+             * Format: uuid
+             */
+            analysis_id: string;
+            /** Analyzer */
+            analyzer: string | null;
+            /** Candidates */
+            candidates: components["schemas"]["CandidateOut"][];
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Dish */
+            dish?: string | null;
+            /** Finished At */
+            finished_at: string | null;
+            /** Latency Ms */
+            latency_ms: number | null;
+            /** Message */
+            message: string | null;
+            /** Model Id */
+            model_id: string | null;
+            /** Model Version */
+            model_version: string | null;
+            /** Prompt Version */
+            prompt_version: string | null;
+            /** Reason */
+            reason: string | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "queued" | "running" | "done" | "unresolved";
+            /**
+             * Uncertainty Note
+             * @default The model names what it can see, in its own words. It gives no confidence score, cannot see hidden ingredients, oil or sauces, and cannot weigh food: any grams are rough estimates. Check each food and its amount.
+             */
+            uncertainty_note: string;
+        };
+        /** AnalyzerInfo */
+        AnalyzerInfo: {
+            /** Analyzer */
+            analyzer: string;
+            /** Message */
+            message: string;
+            /** Model Id */
+            model_id: string | null;
+            /** Ready */
+            ready: boolean;
+        };
+        /** CandidateDecision */
+        CandidateDecision: {
+            /**
+             * Decision
+             * @enum {string}
+             */
+            decision: "accepted" | "rejected";
+            /** Index */
+            index: number;
+        };
+        /** CandidateOut */
+        CandidateOut: {
+            /**
+             * Allergy Flags
+             * @description Possible matches with the user's allergies: ask to confirm
+             */
+            allergy_flags: components["schemas"]["AllergenFlag"][];
+            /**
+             * Contains
+             * @description Source ingredients the catalogue declares for the selected food
+             */
+            contains: string[];
+            /**
+             * Estimate Grams
+             * @description The model's rough estimate, or null. Never a measurement
+             */
+            estimate_grams: number | null;
+            /** @description Pre-selected FDC record (alias or name match only), or null */
+            food: components["schemas"]["FoodOption"] | null;
+            /** Index */
+            index: number;
+            kg: components["schemas"]["KgEntity"] | null;
+            /**
+             * Match
+             * @enum {string}
+             */
+            match: "fdc_id" | "alias" | "name" | "similar" | "none";
+            /** Options */
+            options: components["schemas"]["FoodOption"][];
+            /**
+             * Predicted Name
+             * @description The model's words. A prediction until the user confirms it
+             */
+            predicted_name: string;
+            /**
+             * Status
+             * @default predicted
+             * @constant
+             */
+            status: "predicted";
         };
         /** CatalogueItemOut */
         CatalogueItemOut: {
@@ -749,6 +985,25 @@ export interface components {
             /** Name */
             name: string;
         };
+        /** FoodOption */
+        FoodOption: {
+            /** Energy Kcal Per 100G */
+            energy_kcal_per_100g: number | null;
+            /** Fdc Id */
+            fdc_id: string;
+            /**
+             * Food Id
+             * Format: uuid
+             */
+            food_id: string;
+            /**
+             * Match
+             * @enum {string}
+             */
+            match: "fdc_id" | "alias" | "name" | "similar";
+            /** Name */
+            name: string;
+        };
         /** FoodOut */
         FoodOut: {
             /** Aliases */
@@ -885,6 +1140,15 @@ export interface components {
              * @enum {string}
              */
             status: "queued" | "started" | "finished" | "failed" | "timeout";
+        };
+        /** KgEntity */
+        KgEntity: {
+            /** Id */
+            id: string | null;
+            /** Name */
+            name: string | null;
+            /** Status */
+            status: string | null;
         };
         /** LabIn */
         LabIn: {
@@ -1042,6 +1306,11 @@ export interface components {
             meal_time: string;
             /** Meal Type */
             meal_type: ("breakfast" | "lunch" | "dinner" | "snack") | null;
+            /**
+             * Photo Url
+             * @description Short-lived signed link to the meal photo (photo meals only)
+             */
+            photo_url?: string | null;
             /** Replaced By */
             replaced_by: string | null;
             /** Source */
@@ -1143,6 +1412,11 @@ export interface components {
             meal_time: string;
             /** Meal Type */
             meal_type: ("breakfast" | "lunch" | "dinner" | "snack") | null;
+            /**
+             * Photo Url
+             * @description Short-lived signed link to the meal photo (photo meals only)
+             */
+            photo_url?: string | null;
             /** Replaced By */
             replaced_by: string | null;
             /** Source */
@@ -1336,6 +1610,91 @@ export interface components {
             start: string;
             /** @description All meals in the period */
             totals: components["schemas"]["TotalsOut"];
+        };
+        /** PhotoConfirmIn */
+        PhotoConfirmIn: {
+            /**
+             * Allergy Confirmed
+             * @description The user has seen the allergy prompt for these foods and confirms them anyway
+             * @default false
+             */
+            allergy_confirmed: boolean;
+            /** Decisions */
+            decisions?: components["schemas"]["CandidateDecision"][];
+            /** Items */
+            items: components["schemas"]["PhotoItemIn"][];
+            /**
+             * Meal Time
+             * Format: date-time
+             * @description When it was eaten, with the time-zone offset of the phone
+             */
+            meal_time: string;
+            /** Meal Type */
+            meal_type?: ("breakfast" | "lunch" | "dinner" | "snack") | null;
+        };
+        /** PhotoDraftOut */
+        PhotoDraftOut: {
+            analysis: components["schemas"]["AnalysisOut"] | null;
+            /**
+             * Draft Id
+             * Format: uuid
+             */
+            draft_id: string;
+            /**
+             * Manual Entry Note
+             * @default You can always add the foods yourself: search each food and set the grams.
+             */
+            manual_entry_note: string;
+            /**
+             * Meal Id
+             * @description Set once confirmed: the saved meal
+             */
+            meal_id?: string | null;
+            /**
+             * Photo Url
+             * @description Short-lived signed GET link to the photo
+             */
+            photo_url: string | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "awaiting_upload" | "analysing" | "ready" | "unresolved" | "confirmed" | "abandoned";
+            /** Upload Expires In */
+            upload_expires_in: number | null;
+            /**
+             * Upload Url
+             * @description Signed PUT link (Content-Type image/jpeg) while no analysis has run
+             */
+            upload_url: string | null;
+        };
+        /** PhotoItemIn */
+        PhotoItemIn: {
+            /**
+             * Candidate Index
+             * @description The candidate this item confirms, if any
+             */
+            candidate_index?: number | null;
+            /**
+             * Food Id
+             * Format: uuid
+             */
+            food_id: string;
+            /**
+             * Grams
+             * @description Grams eaten
+             */
+            grams?: number | string | null;
+            /**
+             * Portion Id
+             * @description An FDC household portion of this food
+             */
+            portion_id?: string | null;
+            /**
+             * Quantity
+             * @description How many of the portion
+             */
+            quantity?: number | string | null;
         };
         /** PortionOut */
         PortionOut: {
@@ -3040,6 +3399,414 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PeriodOut"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    create_draft_api_v1_photo_meals_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Idempotency-Key"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PhotoDraftOut"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    analyzer_info_api_v1_photo_meals_analyzer_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AnalyzerInfo"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    get_draft_api_v1_photo_meals__draft_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                draft_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PhotoDraftOut"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    abandon_api_v1_photo_meals__draft_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                draft_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PhotoDraftOut"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    analyze_api_v1_photo_meals__draft_id__analyze_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Idempotency-Key"?: string | null;
+            };
+            path: {
+                draft_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PhotoDraftOut"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    confirm_api_v1_photo_meals__draft_id__confirm_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Idempotency-Key"?: string | null;
+            };
+            path: {
+                draft_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PhotoConfirmIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MealSavedOut"];
                 };
             };
             /** @description Bad Request */

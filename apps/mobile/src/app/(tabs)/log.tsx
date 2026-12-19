@@ -27,7 +27,8 @@ export default function LogScreen() {
 
   return (
     <Screen title="Log" subtitle="Meals you entered, with nutrients from USDA FoodData Central and their edit history.">
-      <Button testID="add-meal" title="Add a meal" onPress={() => router.push('/meals/add')} />
+      <Button testID="photo-meal" title="Photograph a meal" onPress={() => router.push('/meals/photo')} />
+      <Button testID="add-meal" title="Add a meal by hand" kind="secondary" onPress={() => router.push('/meals/add')} />
       {meals.isLoading ? <Txt variant="bodySmall">Loading…</Txt> : null}
       {meals.error ? <Txt variant="bodySmall">{meals.error.message}</Txt> : null}
       {meals.data && meals.data.length === 0 ? (
@@ -50,7 +51,6 @@ export default function LogScreen() {
             ))}
         </Card>
       ))}
-      <ComingSoon what="Meals by photo" increment="Increment 3" />
       <ComingSoon what="Activity, sleep and weight" increment="Increment 5" />
     </Screen>
   );

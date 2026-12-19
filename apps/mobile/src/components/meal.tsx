@@ -4,7 +4,7 @@
  */
 import type { FoodHit, Meal, MealIn, Nutrient, Totals } from '@humantwin/api-client';
 import { Minus, Plus, X } from 'lucide-react-native';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Linking, Pressable, StyleSheet, TextInput, View } from 'react-native';
 
 import { Button, Choice, Field, FormError, Notice, Pill } from '@/components/form';
@@ -190,17 +190,21 @@ export function FoodSearch({ onPick }: { onPick: (hit: FoodHit) => void }) {
   );
 }
 
-/** One food in the meal: grams stepper or a household portion from FDC, and remove. */
-function ItemRow({
+/** One food in the meal: grams stepper or a household portion from FDC, and remove. `children` adds notes. */
+export function ItemRow({
   item,
   index,
   onChange,
   onRemove,
+  removeLabel,
+  children,
 }: {
   item: DraftItem;
   index: number;
   onChange: (item: DraftItem) => void;
   onRemove: () => void;
+  removeLabel?: string;
+  children?: ReactNode;
 }) {
   const food = useFood(item.food_id);
   const portions = food.data?.portions.slice(0, 4) ?? [];
@@ -217,12 +221,13 @@ function ItemRow({
         </Txt>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={`Remove ${item.name}`}
+          accessibilityLabel={removeLabel ?? `Remove ${item.name}`}
           onPress={onRemove}
           style={styles.iconButton}>
           <X color={colors.inkSoft} size={18} />
         </Pressable>
       </View>
+      {children}
       <View style={styles.stepper}>
         <Pressable
           testID={`minus-${index}`}

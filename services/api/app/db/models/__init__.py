@@ -21,7 +21,7 @@ from app.db.models.recommend import (
     SafetyCheck,
     SharingPermission,
 )
-from app.db.models.records import DailyRecord, Drug, FoodItem, Meal, Medication
+from app.db.models.records import DailyRecord, Drug, FoodItem, Meal, MealAnalysis, Medication
 from app.db.models.reference import (
     CatalogueMeal,
     CatalogueMealItem,
@@ -45,14 +45,23 @@ ERD1_TABLES = frozenset(
     }
 )  # fmt: skip
 EXTENSION_TABLES = frozenset(
-    {"simulation_run", "job", "audit_event", "idempotency_key", "session", "food_portion", "food_alias"}
+    {
+        "simulation_run",
+        "job",
+        "audit_event",
+        "idempotency_key",
+        "session",
+        "food_portion",
+        "food_alias",
+        "meal_analysis",
+    }
 )
 
 __all__ = [
     "ERD1_TABLES", "EXTENSION_TABLES",
     "AgentResult", "Allergy", "AuditEvent", "CatalogueMeal", "CatalogueMealItem", "DailyRecord", "Dietitian",
     "DigitalTwin", "Drug", "Evidence", "Feedback", "Food", "FoodAlias", "FoodItem", "FoodNutrient", "FoodPortion",
-    "Goal", "HealthCondition",
+    "Goal", "HealthCondition", "MealAnalysis",
     "HealthProfile", "IdempotencyKey", "Job", "LabResult", "Meal", "MealComparison", "Medication", "Preference",
     "ProfessionalReview", "Recommendation", "RecommendationEvidence", "RecommendedItem", "SafetyCheck",
     "Session", "SharingPermission", "SimulationRun", "TwinState", "TwinStateSource", "User",

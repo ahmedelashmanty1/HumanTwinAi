@@ -3,12 +3,15 @@
 import uuid
 from datetime import date, datetime
 from decimal import Decimal
+from typing import Any
 
 from sqlalchemy import Boolean, Date, DateTime, ForeignKey, Integer, Numeric, String, Text, UniqueConstraint, func
+from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db.base import Base, Timestamps, uuid_pk
 from app.db.models.enums import (
+    ANALYSIS_STATUSES,
     CONFIRMATION_STATUSES,
     MEAL_SOURCES,
     MEAL_TYPES,
@@ -107,3 +110,34 @@ class Medication(Timestamps, Base):
     product_title: Mapped[str | None] = mapped_column(Text)
     replaced_by: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("medication.medication_id"))
     route: Mapped[str] = mapped_column(String(20), default="oral", server_default="oral")  # INC-01 ext. (R12)
+
+
+class MealAnalysis(Base):
+    """INC-03: one photo analysis of a draft meal: model identity, raw reply, candidates and the user's decisions.
+
+    NFR11: every analysis records the analyzer, model id and version and the prompt version it used. The photo itself
+    stays in object storage (meal.photo_key); only food names and numbers are stored here.
+    """
+
+    __tablename__ = "meal_analysis"
+    __table_args__ = (one_of("status", ANALYSIS_STATUSES),)
+
+    analysis_id: Mapped[uuid_pk]
+    meal_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("meal.meal_id", ondelete="CASCADE"), index=True)
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("user.user_id", ondelete="CASCADE"), index=True)
+    status: Mapped[str] = mapped_column(String(20), default="queued")
+    reason: Mapped[str | None] = mapped_column(String(40))  # quality code, timeout, unavailable, no_food …
+    message: Mapped[str | None] = mapped_column(Text)
+    quality: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
+    analyzer: Mapped[str | None] = mapped_column(String(20))
+    model_id: Mapped[str | None] = mapped_column(String(100))
+    model_version: Mapped[str | None] = mapped_column(String(100))
+    prompt_version: Mapped[str | None] = mapped_column(String(40))
+    dish: Mapped[str | None] = mapped_column(String(80))  # the model's dish name, a prediction
+    raw_reply: Mapped[str | None] = mapped_column(Text)
+    candidates: Mapped[list[dict[str, Any]] | None] = mapped_column(JSONB)
+    decisions: Mapped[dict[str, Any] | None] = mapped_column(JSONB)  # what the user accepted / rejected at Confirm
+    latency_ms: Mapped[int | None] = mapped_column(Integer)
+    usage: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))

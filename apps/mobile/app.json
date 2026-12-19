@@ -35,7 +35,14 @@
           "imageWidth": 76
         }
       ],
-      "expo-secure-store"
+      "expo-secure-store",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "HumanTwin uses a photo of your meal to suggest the foods in it. You confirm every food before anything is saved.",
+          "cameraPermission": "HumanTwin uses the camera to photograph your meal. You confirm every food before anything is saved."
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,

@@ -1,6 +1,5 @@
 # Latest handoff
 
-Latest: [INC-02 Meals by hand, nutrients and the meal catalogue](INC-02_HANDOFF.md) (2026-12-17). Read it before
-starting INC-03. **From INC-03 on, work on the `RAWAN` fork and open a pull request; never push to `main`.**
+Latest: [INC-03 Meals by photo](INC-03_HANDOFF.md) (2026-12-19). Read it before starting INC-04. **From INC-03 on, work on the `RAWAN` fork and open a pull request; never push to `main`.**
 
-Earlier: [INC-01 Accounts, profile and the versioned twin](INC-01_HANDOFF.md), [INC-00 Foundation](INC-00_HANDOFF.md).
+Earlier: [INC-02 Meals by hand, nutrients and the meal catalogue](INC-02_HANDOFF.md), [INC-01 Accounts, profile and the versioned twin](INC-01_HANDOFF.md), [INC-00 Foundation](INC-00_HANDOFF.md).
