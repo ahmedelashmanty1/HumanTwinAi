@@ -2,9 +2,8 @@
 
 - **Date:** 2026-12-19
 - **Author:** Claude Code session for Rawan
-- **Branch / remote:** committed locally on branch `inc-03-meals-by-photo` of `~/Projects/humantwin`. The fork
-  `rawanalalfy/HumanTwinAi` exists (remote `origin`; the team repository is `upstream`). **Nothing is pushed yet**:
-  the push and the pull request wait for Rawan's approval.
+- **Branch / remote:** `inc-03-meals-by-photo` on the fork `rawanalalfy/HumanTwinAi`, with a pull request to `main` of
+  the team repository `gradproject183-svg/HumanTwinAi`. The team merges it.
 - **Status:** Built, tested and evaluated on 1,936 real food photos from four public datasets.
 
 ## 1. Summary
