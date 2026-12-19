@@ -2,8 +2,8 @@
 
 - **Date:** 2026-12-19
 - **Author:** Claude Code session for Rawan
-- **Branch / remote:** `inc-05`, built on `inc-04` (pull request 2), which is built on INC-03 (pull request 1). Committed
-  on this Mac only; not pushed.
+- **Branch / remote:** `inc-05` on the `rawanalalfy` fork, with a pull request to the team's `main`. Built on `inc-04`
+  (pull request 2), which is built on INC-03 (pull request 1): merge in that order.
 - **Status:** Built and tested; checked live through the API, the worker and the app in a browser. Not seen on a phone.
 
 ## 1. Summary
