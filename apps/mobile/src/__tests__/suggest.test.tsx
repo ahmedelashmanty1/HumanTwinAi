@@ -7,6 +7,7 @@ import SuggestScreen from '@/app/(tabs)/suggest';
 const mockPush = jest.fn();
 const mockAsk = jest.fn();
 const mockOther = jest.fn();
+const mockFeedback = jest.fn(async (_v: unknown) => ({ twin_version: 8 }));
 let mockRec: Recommendation | null = null;
 let mockAskError: (Error & { code?: string }) | null = null;
 
@@ -18,6 +19,7 @@ jest.mock('@/lib/queries', () => ({
   useLatestRecommendation: () => ({ data: mockRec, isLoading: false, isError: false, refetch: jest.fn() }),
   useAskRecommendation: () => ({ mutate: mockAsk, isPending: false, error: mockAskError, reset: jest.fn() }),
   useAnotherOption: () => ({ mutate: mockOther, isPending: false, error: null, reset: jest.fn() }),
+  useSendFeedback: () => ({ mutateAsync: mockFeedback, isPending: false, error: null }),
   useIdempotencyKey: () => ({ key: 'k', renew: jest.fn() }),
   useFoodSearch: () => ({ data: undefined }),
   useFood: () => ({ data: undefined }),
@@ -84,6 +86,14 @@ const released = {
     { meal: 'Peanut salad', outcome: 'BLOCKED', reason: 'Peanut dressing is linked to your peanut allergy.' },
   ],
   sources: [src],
+  feedback: null,
+  lifestyle: {
+    used: [
+      { kind: 'activity level', text: 'Active', date: '2026-12-19', use: 'It narrows your estimated energy need.' },
+    ],
+    recorded_not_used: [{ kind: 'sleep', text: '8 h', date: '2026-12-19', use: null }],
+    unavailable: ['steps', 'stress'],
+  },
 } as unknown as Recommendation;
 const ended = (over: object) => ({ ...released, meal: null, timing: [], ...over }) as unknown as Recommendation;
 
@@ -118,6 +128,49 @@ describe('Suggest screen', () => {
     await fireEvent.press(screen.getByTestId('another'));
     expect(mockOther.mock.calls[0][0]).toMatchObject({ id: 'r1', key: 'k' });
     expect(JSON.stringify(screen.toJSON())).not.toMatch(/\b(un)?safe\b/i);
+  });
+
+  it('shows which records were used and which were not recorded', async () => {
+    mockRec = released;
+    await render(<SuggestScreen />);
+    await fireEvent.press(screen.getByTestId('lifestyle'));
+    expect(screen.getByText(/Activity level: Active .*Used\. It narrows/)).toBeTruthy();
+    expect(screen.getByText(/Sleep: 8 h .*did not change the choice/)).toBeTruthy();
+    expect(screen.getByText('Not recorded: steps, stress.')).toBeTruthy();
+  });
+
+  it('sends a decline with its reason and a new dislike', async () => {
+    mockRec = released;
+    await render(<SuggestScreen />);
+    await fireEvent.press(screen.getByTestId('answer-declined'));
+    await fireEvent.press(screen.getByText('I don’t like it'));
+    await fireEvent.press(screen.getByRole('checkbox', { name: 'Lentils' }));
+    await fireEvent.press(screen.getByTestId('send-feedback'));
+    expect(mockFeedback.mock.calls[0][0]).toMatchObject({
+      id: 'r1',
+      key: 'k',
+      body: { answer: 'declined', reasons: ['dont_like'], dislikes: ['Lentils'], rating: null, add_to_log: false },
+    });
+    expect(await screen.findByTestId('answer-declined')).toBeTruthy();
+  });
+
+  it('offers to log an eaten meal, and only once', async () => {
+    mockRec = released;
+    const view = await render(<SuggestScreen />);
+    await fireEvent.press(screen.getByTestId('answer-followed'));
+    await fireEvent.press(screen.getByTestId('send-feedback'));
+    expect(mockFeedback.mock.calls[0][0]).toMatchObject({ body: { answer: 'followed', add_to_log: true } });
+    await view.unmount();
+    mockRec = {
+      ...released,
+      feedback: { feedback_id: 'f1', answer: 'followed', reasons: [], rating: 4, comment: null, meal_id: 'm9' },
+    } as unknown as Recommendation;
+    await render(<SuggestScreen />);
+    expect(screen.getByText('Your answer: I ate this')).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('answer-followed'));
+    expect(screen.queryByText('Yes, add it')).toBeNull();
+    await fireEvent.press(screen.getByTestId('send-feedback'));
+    expect(mockFeedback.mock.calls[1][0]).toMatchObject({ body: { add_to_log: false, rating: 4 } });
   });
 
   it('offers the place to add what is missing', async () => {

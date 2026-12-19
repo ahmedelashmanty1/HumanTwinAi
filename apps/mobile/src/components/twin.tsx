@@ -3,8 +3,10 @@ import type { TwinChange, TwinVersion } from '@humantwin/api-client';
 import { useRouter, type Href } from 'expo-router';
 import { Pressable, StyleSheet, View } from 'react-native';
 
+import { ANSWER_LABEL } from '@/components/feedback';
 import { goalLabel } from '@/components/profile';
 import { Card, Txt } from '@/components/ui';
+import { formatMinutes, levelLabel } from '@/lib/records';
 import { colors, minTouch, radius, space } from '@/theme/tokens';
 
 const SECTION: Record<string, string> = {
@@ -17,12 +19,14 @@ const SECTION: Record<string, string> = {
   labs: 'Lab results',
   medications: 'Medicines',
   intake: 'Meals',
+  lifestyle: 'Daily records',
+  feedback: 'Your answers',
 };
 
 const SOURCE: Record<string, { label: string; href: (id: string) => Href }> = {
   user: { label: 'Profile', href: () => '/profile/about' },
   health_profile: { label: 'Profile', href: () => '/profile/about' },
-  daily_record: { label: 'Weight', href: () => '/profile/about' },
+  daily_record: { label: 'Record', href: (id) => ({ pathname: '/records/[id]', params: { id } }) },
   allergy: { label: 'Allergy', href: () => '/profile/allergies' },
   health_condition: { label: 'Condition', href: () => '/profile/conditions' },
   preference: { label: 'Preference', href: () => '/profile/preferences' },
@@ -50,7 +54,44 @@ function intakeDay(v: unknown): string {
   return `${meals}, ${d.complete ? '' : 'at least '}${kcal}`;
 }
 
+type Lifestyle = {
+  activity_level?: string;
+  steps?: string;
+  exercise_min?: string;
+  sleep_min?: string;
+  stress?: string;
+  energy?: string;
+  symptoms?: { name: string }[];
+  routines?: string[];
+};
+
+/** One day of daily records in the twin: "slept 8 h, 30 min exercise". Only what was recorded is named. */
+function lifestyleDay(v: unknown): string {
+  const d = (v ?? {}) as Lifestyle;
+  const parts = [
+    d.sleep_min && `slept ${formatMinutes(Number(d.sleep_min))}`,
+    d.exercise_min && `${formatMinutes(Number(d.exercise_min))} exercise`,
+    d.steps && `${Number(d.steps).toLocaleString('en-US')} steps`,
+    d.activity_level && levelLabel(d.activity_level).toLowerCase(),
+    d.stress && `stress ${d.stress} of 10`,
+    d.energy && `energy ${d.energy} of 10`,
+    ...(d.symptoms ?? []).map((s) => s.name),
+    ...(d.routines ?? []),
+  ].filter(Boolean);
+  return parts.length ? parts.join(', ') : 'no records';
+}
+
 export function describeChange(c: TwinChange): string {
+  if (c.section === 'lifestyle') {
+    const day = new Date(`${c.label}T12:00:00`).toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
+    return c.change === 'added'
+      ? `${day}: ${lifestyleDay(c.after)}`
+      : `${day}: ${lifestyleDay(c.before)} → ${lifestyleDay(c.after)}`;
+  }
+  if (c.section === 'feedback') {
+    const { answer } = (c.after ?? {}) as { answer?: keyof typeof ANSWER_LABEL };
+    return `${c.label}: ${answer ? ANSWER_LABEL[answer] : 'answered'}`;
+  }
   if (c.section === 'intake') {
     const day = new Date(`${c.label}T12:00:00`).toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
     if (c.change === 'removed') return `${day}: no meals`;
@@ -73,10 +114,13 @@ export function VersionCard({ version, current }: { version: TwinVersion; curren
   for (const s of version.sources) {
     const src = SOURCE[s.record_type];
     if (src)
-      links.set(['medication', 'meal'].includes(s.record_type) ? `${s.record_type}:${s.record_id}` : src.label, {
-        label: src.label,
-        href: src.href(s.record_id),
-      });
+      links.set(
+        ['medication', 'meal', 'daily_record'].includes(s.record_type) ? `${s.record_type}:${s.record_id}` : src.label,
+        {
+          label: src.label,
+          href: src.href(s.record_id),
+        },
+      );
   }
   return (
     <Card testID={`version-${version.version}`}>

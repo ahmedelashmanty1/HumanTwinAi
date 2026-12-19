@@ -331,6 +331,7 @@ async def save_profile(body: ProfileIn, me: Me, db: DB) -> SavedOut:
                 value=body.weight_kg,
                 unit="kg",
                 event_time=measured,
+                local_date=measured.date(),
                 source="manual",
                 confirmation_status="confirmed",
             )

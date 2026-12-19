@@ -433,7 +433,7 @@ def test_ranking_is_deterministic_and_explained() -> None:
 
 def choose(snapshot: dict[str, Any], evidence: KnowledgeEvidence, meals: list[Candidate], **kw: Any) -> Any:
     dri = get_dri()
-    c = Coordinator(RuleSafetyChecker(evidence, dri), PreferenceRules(dri), LifestyleContext())
+    c = Coordinator(RuleSafetyChecker(evidence, dri), PreferenceRules(dri), LifestyleContext(get_dri()))
     out = c.select(meals, context(snapshot, **kw))
     assert not SAFE_WORD.search(out.message)
     return out
@@ -488,7 +488,7 @@ def test_every_explanation_sentence_has_a_basis(evidence: KnowledgeEvidence) -> 
     ctx = context(snapshot)
     out = choose(snapshot, evidence, [RICE])
     sentences = explain.reasons(out.run, out.reasons) + explain.limitations(
-        RICE, out.run, ctx, LifestyleContext().context(ctx)
+        RICE, out.run, ctx, LifestyleContext(get_dri()).context(ctx)
     )
     assert len(sentences) >= 6
     for s in sentences:

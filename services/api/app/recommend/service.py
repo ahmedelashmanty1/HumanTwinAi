@@ -5,13 +5,13 @@ import uuid
 from datetime import UTC, date, datetime, timedelta
 from typing import Any
 
-from sqlalchemy import func, select
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.db.models import (
     AgentResult,
-    DailyRecord,
     Evidence,
+    Feedback,
     Meal,
     ProfessionalReview,
     Recommendation,
@@ -72,21 +72,11 @@ async def load_context(db: AsyncSession, user_id: uuid.UUID, request: dict[str, 
     recent = items.where(
         Recommendation.user_id == user_id, Recommendation.created_at > datetime.now(UTC) - timedelta(days=RECENT_DAYS)
     )
-    records = await db.execute(
-        select(DailyRecord.record_type, func.count())
-        .where(
-            DailyRecord.user_id == user_id,
-            DailyRecord.replaced_by.is_(None),
-            DailyRecord.event_time > datetime.now(UTC) - timedelta(days=7),
-        )
-        .group_by(DailyRecord.record_type)
-    )
     return Context(
         user_id=user_id, state_id=state.state_id, version=state.version, snapshot=state.snapshot, local_date=day,
         meal_type=request.get("meal_type"), today=today, today_meals=count,
         rejected=await _meal_ids(db, rejected), recent=await _meal_ids(db, recent),
         offered=frozenset(uuid.UUID(x) for x in request.get("offered", [])),
-        lifestyle_records={kind: n for kind, n in records.all()},
     )  # fmt: skip
 
 
@@ -100,7 +90,7 @@ async def generate(db: AsyncSession, recommendation_id: uuid.UUID) -> str:
     request = dict((rec.model_config_used or {})["request"])
     evidence, dri = KnowledgeEvidence(get_kg()), get_dri()
     checker = RuleSafetyChecker(evidence, dri)
-    coordinator = Coordinator(checker, PreferenceRules(dri), LifestyleContext())
+    coordinator = Coordinator(checker, PreferenceRules(dri), LifestyleContext(dri))
     candidates = await CataloguePlanner().candidates(db)
     rechecks: list[Check] = []
 
@@ -171,7 +161,7 @@ async def _store(
         srcs = explain.sources(c, out.run, refs)
         result |= {
             "reasons": [r.as_dict() for r in why], "limitations": [r.as_dict() for r in limits],
-            "references": refs, "sources": srcs,
+            "references": refs, "sources": srcs, "lifestyle": lifestyle,
             "meal": {
                 "catalogue_meal_id": str(c.meal_id), "name": c.name, "name_ar": c.name_ar, "cuisine": c.cuisine,
                 "meal_types": list(c.meal_types), "cost_level": c.cost_level, "reviewed": c.reviewed,
@@ -248,6 +238,11 @@ async def mark_outdated(db: AsyncSession, user_id: uuid.UUID, state: TwinState) 
             )
         ).all()
     }
+    answered = set(
+        await db.scalars(
+            select(Feedback.recommendation_id).where(Feedback.user_id == user_id, Feedback.replaced_by.is_(None))
+        )
+    )
     count = 0
     for rec, used in rows:
         meal = meals.get(picks.get(rec.recommendation_id, uuid.UUID(int=0)))
@@ -255,6 +250,10 @@ async def mark_outdated(db: AsyncSession, user_id: uuid.UUID, state: TwinState) 
         reason = None
         if parts:
             reason = f"This changed after the suggestion was made: {', '.join(parts)}."
+        elif rec.recommendation_id in answered:
+            # The user already acted on it. A new dislike, or this very meal now being in the day's totals, belongs to
+            # the next request. A changed allergy, medicine, condition, goal or rule is still reported above.
+            continue
         elif meal is not None and (hit := dislike_hit(meal, state.snapshot)):
             reason = f"You added {hit} to the foods you do not like, and this meal has it."
         elif meal is not None:

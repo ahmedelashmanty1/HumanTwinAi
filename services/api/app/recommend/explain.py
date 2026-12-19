@@ -56,8 +56,19 @@ def limitations(c: Candidate, run: CheckRun, ctx: Context, lifestyle: dict[str, 
             Reason("Halal excludes pork and alcohol here. How the meat was slaughtered cannot be confirmed.",
                    "twin:preferences.dietary_rule")
         )  # fmt: skip
+    if lifestyle["recorded_not_used"]:
+        kinds = ", ".join(r["kind"] for r in lifestyle["recorded_not_used"])
+        out.append(
+            Reason(f"Recorded, but not used to choose the meal: {kinds}. No source on file makes them a meal rule.",
+                   "twin:lifestyle")
+        )  # fmt: skip
     if lifestyle["unavailable"]:
-        out.append(Reason(f"Not recorded, so not considered: {', '.join(lifestyle['unavailable'])}.", "twin:lifestyle"))
+        out.append(
+            Reason(
+                f"Not recorded in the last 7 days, so not considered: {', '.join(lifestyle['unavailable'])}.",
+                "twin:lifestyle",
+            )
+        )
     return out
 
 

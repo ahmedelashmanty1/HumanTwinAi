@@ -4,6 +4,7 @@ import re
 import uuid
 from collections import defaultdict
 from collections.abc import Mapping, Sequence
+from datetime import date, datetime, timedelta
 from decimal import Decimal
 from typing import Any
 
@@ -30,7 +31,9 @@ from app.safety.checks import Check, Ingredient, Verdict
 from app.safety.dri import Dri, age_on
 from app.safety.signature import mentions, version_check
 
-RANKING_VERSION = "ranking-1"
+RANKING_VERSION = "ranking-2"  # 2: the user's answers on earlier suggestions (INC-05)
+DECLINED_DAYS = 30
+PASSING_REASONS = {"not_hungry", "no_time", "ate_something_else"}  # about that day, not about the meal
 COST = {"low": 1, "medium": 2, "high": 3}
 _BUDGET_WORDS = {
     "low": ("low", "cheap", "tight", "small", "student"),
@@ -185,18 +188,60 @@ class TwinVersionGuard:
 
 
 class LifestyleContext:
-    """ILifestyleAdvisor: says which lifestyle records exist. Nothing is assumed for the ones that do not (FR27)."""
+    """ILifestyleAdvisor: which lifestyle records of the last 7 days were used, and which are missing (FR27).
 
-    KINDS = ("activity", "exercise", "steps", "sleep")
+    Everything is read from the twin version the request runs on. Only the activity level has a sourced use: it selects
+    the energy equation shown beside the meal. No source on file turns steps, exercise, sleep, stress or a routine into
+    a meal rule, so those are shown as recorded but not used. Nothing is assumed for a missing kind.
+    """
+
+    DAYS = 7
+    KINDS = (
+        ("activity_level", "activity level"),
+        ("exercise_min", "exercise"),
+        ("steps", "steps"),
+        ("sleep_min", "sleep"),
+        ("stress", "stress"),
+        ("routines", "routine"),
+    )
 
     def context(self, ctx: Context) -> dict[str, Any]:
-        used = [k for k in self.KINDS if ctx.lifestyle_records.get(k)]
-        return {
-            "available": used,
-            "unavailable": [k for k in self.KINDS if k not in used],
-            "used_in_ranking": [],
-            "note": "Recorded activity and sleep do not change the ranking yet.",
-        }
+        days = recent_lifestyle_days(ctx.snapshot, ctx.local_date, self.DAYS)
+        used, recorded, missing = [], [], []
+        for key, label in self.KINDS:
+            latest = next(((d, day[key]) for d, day in days if day.get(key) is not None), None)
+            if latest is None:
+                missing.append(label)
+                continue
+            row = {"kind": label, "date": latest[0], "text": _lifestyle_text(key, latest[1])}
+            if key == "activity_level" and checks.energy_need(ctx.snapshot, ctx.local_date, self.dri) is not None:
+                used.append(row | {"use": "It selects the equation for your estimated daily energy need."})
+            else:
+                recorded.append(row)
+        return {"used": used, "recorded_not_used": recorded, "unavailable": missing}
+
+    def __init__(self, dri: Dri) -> None:
+        self.dri = dri
+
+
+def recent_lifestyle_days(snapshot: Mapping[str, Any], day: date, window: int) -> list[tuple[str, dict[str, Any]]]:
+    """The twin's lifestyle days inside the window that ends on `day`, newest first."""
+    first = (day - timedelta(days=window - 1)).isoformat()
+    days = snapshot.get("lifestyle", {}).get("days", {})
+    return [(d, days[d]) for d in sorted(days, reverse=True) if first <= d <= day.isoformat()]
+
+
+def _lifestyle_text(key: str, value: Any) -> str:
+    if key == "activity_level":
+        return str(value).replace("_", " ")
+    if key in ("exercise_min", "sleep_min"):
+        hours, minutes = divmod(round(float(value)), 60)
+        return " ".join(p for p in (f"{hours} h" if hours else "", f"{minutes} min" if minutes else "") if p) or "0 min"
+    if key == "steps":
+        return f"{float(value):,.0f} steps"
+    if key == "stress":
+        return f"{value} of 10"
+    return ", ".join(value)
 
 
 def budget_level(text: str | None) -> str | None:
@@ -291,7 +336,27 @@ class PreferenceRules:
         points += 0.5 * sum(1 for s in shares if s["kind"] == "AMDR" and s["status"] == "within")
         if c.meal_id in ctx.recent:
             points -= 2.0  # variety
+        answer, liked_it = self._feedback(c, ctx)
+        points += answer
+        if liked_it:
+            why.append(liked_it)
         return round(points, 3), tuple(why)
+
+    def _feedback(self, c: Candidate, ctx: Context) -> tuple[float, Reason | None]:
+        """The user's newest answer on this meal. It orders meals; it never allows or blocks one."""
+        mine = [f for f in ctx.snapshot.get("feedback", []) if f["catalogue_meal_id"] == str(c.meal_id)]
+        if not mine:
+            return 0.0, None
+        last = mine[0]  # newest first
+        if last["rating"] is not None and last["rating"] >= 4:
+            return 1.5, Reason(f"You rated this meal {last['rating']} of 5.", "twin:feedback")
+        if last["rating"] is not None and last["rating"] <= 2:
+            return -3.0, None
+        on = datetime.fromisoformat(last["event_time"]).date()
+        about_the_meal = not last["reasons"] or not set(last["reasons"]) <= PASSING_REASONS
+        if last["answer"] == "declined" and about_the_meal and (ctx.local_date - on).days <= DECLINED_DAYS:
+            return -3.0, None
+        return 0.0, None
 
     def _goal(self, c: Candidate, pool: Sequence[Candidate], ctx: Context) -> tuple[float, Reason | None]:
         goals = [g["goal_type"] for g in ctx.snapshot.get("goals", [])]

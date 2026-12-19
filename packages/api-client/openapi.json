@@ -1,6 +1,67 @@
 {
   "components": {
     "schemas": {
+      "ActivityIn": {
+        "properties": {
+          "at": {
+            "description": "When, with the phone's UTC offset; its date is the day it counts on",
+            "format": "date-time",
+            "title": "At",
+            "type": "string"
+          },
+          "level": {
+            "enum": [
+              "inactive",
+              "low_active",
+              "active",
+              "very_active"
+            ],
+            "title": "Level",
+            "type": "string"
+          },
+          "record_type": {
+            "const": "activity",
+            "title": "Record Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "at",
+          "record_type",
+          "level"
+        ],
+        "title": "ActivityIn",
+        "type": "object"
+      },
+      "AdherenceOut": {
+        "properties": {
+          "declined": {
+            "title": "Declined",
+            "type": "integer"
+          },
+          "followed": {
+            "title": "Followed",
+            "type": "integer"
+          },
+          "partly": {
+            "title": "Partly",
+            "type": "integer"
+          },
+          "unanswered": {
+            "description": "No answer: unknown, never counted as followed",
+            "title": "Unanswered",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "followed",
+          "partly",
+          "declined",
+          "unanswered"
+        ],
+        "title": "AdherenceOut",
+        "type": "object"
+      },
       "AllergenFlag": {
         "properties": {
           "allergen": {
@@ -378,6 +439,53 @@
           "local_time"
         ],
         "title": "AskIn",
+        "type": "object"
+      },
+      "AverageOut": {
+        "properties": {
+          "average": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Average"
+          },
+          "days_counted": {
+            "description": "Days with a complete value",
+            "title": "Days Counted",
+            "type": "integer"
+          },
+          "days_left_out": {
+            "description": "Days with meals whose total is incomplete, so not averaged",
+            "title": "Days Left Out",
+            "type": "integer"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "unit": {
+            "title": "Unit",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "label",
+          "unit",
+          "average",
+          "days_counted",
+          "days_left_out"
+        ],
+        "title": "AverageOut",
         "type": "object"
       },
       "CandidateDecision": {
@@ -864,6 +972,40 @@
         "title": "ConsideredOut",
         "type": "object"
       },
+      "CountsOut": {
+        "properties": {
+          "incomplete": {
+            "title": "Incomplete",
+            "type": "integer"
+          },
+          "needs_information": {
+            "title": "Needs Information",
+            "type": "integer"
+          },
+          "outdated": {
+            "title": "Outdated",
+            "type": "integer"
+          },
+          "released": {
+            "description": "Requests that ended with a meal, including the ones now outdated",
+            "title": "Released",
+            "type": "integer"
+          },
+          "withheld": {
+            "title": "Withheld",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "released",
+          "outdated",
+          "withheld",
+          "needs_information",
+          "incomplete"
+        ],
+        "title": "CountsOut",
+        "type": "object"
+      },
       "DayOut": {
         "properties": {
           "date": {
@@ -885,6 +1027,128 @@
           "totals"
         ],
         "title": "DayOut",
+        "type": "object"
+      },
+      "DayProgressOut": {
+        "properties": {
+          "activity_level": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Activity Level"
+          },
+          "date": {
+            "format": "date",
+            "title": "Date",
+            "type": "string"
+          },
+          "energy": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Energy"
+          },
+          "exercise_kcal_complete": {
+            "description": "False when an exercise of the day could not be estimated",
+            "title": "Exercise Kcal Complete",
+            "type": "boolean"
+          },
+          "exercise_kcal_estimated": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Estimate, kept apart from what was observed",
+            "title": "Exercise Kcal Estimated"
+          },
+          "exercise_min": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Exercise Min"
+          },
+          "meals": {
+            "title": "Meals",
+            "type": "integer"
+          },
+          "nutrition": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TotalsOut"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null when no meal is logged: unknown, not zero"
+          },
+          "sleep_min": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sleep Min"
+          },
+          "steps": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Steps"
+          },
+          "stress": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stress"
+          }
+        },
+        "required": [
+          "date",
+          "meals",
+          "nutrition",
+          "steps",
+          "activity_level",
+          "exercise_min",
+          "exercise_kcal_estimated",
+          "exercise_kcal_complete",
+          "sleep_min",
+          "stress",
+          "energy"
+        ],
+        "title": "DayProgressOut",
         "type": "object"
       },
       "DeclaredList": {
@@ -933,6 +1197,35 @@
         "title": "DrugRef",
         "type": "object"
       },
+      "EnergyIn": {
+        "properties": {
+          "at": {
+            "description": "When, with the phone's UTC offset; its date is the day it counts on",
+            "format": "date-time",
+            "title": "At",
+            "type": "string"
+          },
+          "record_type": {
+            "const": "energy",
+            "title": "Record Type",
+            "type": "string"
+          },
+          "score": {
+            "description": "0 (none) to 10 (highest), as the user feels it",
+            "maximum": 10.0,
+            "minimum": 0.0,
+            "title": "Score",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "at",
+          "record_type",
+          "score"
+        ],
+        "title": "EnergyIn",
+        "type": "object"
+      },
       "ErrorBody": {
         "properties": {
           "code": {
@@ -971,6 +1264,333 @@
           "message"
         ],
         "title": "ErrorBody",
+        "type": "object"
+      },
+      "EstimateOut": {
+        "properties": {
+          "kcal": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null when it cannot be estimated; `method` says why",
+            "title": "Kcal"
+          },
+          "method": {
+            "title": "Method",
+            "type": "string"
+          },
+          "source": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RecordSourceOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "kcal",
+          "method",
+          "source"
+        ],
+        "title": "EstimateOut",
+        "type": "object"
+      },
+      "ExerciseIn": {
+        "description": "`at` is the start when `time_known`, otherwise only its day counts.",
+        "properties": {
+          "at": {
+            "description": "When, with the phone's UTC offset; its date is the day it counts on",
+            "format": "date-time",
+            "title": "At",
+            "type": "string"
+          },
+          "exercise": {
+            "description": "A key from /daily-records/exercises, or 'other' with a name",
+            "maxLength": 40,
+            "title": "Exercise",
+            "type": "string"
+          },
+          "minutes": {
+            "maximum": 1440.0,
+            "minimum": 1.0,
+            "title": "Minutes",
+            "type": "integer"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "record_type": {
+            "const": "exercise",
+            "title": "Record Type",
+            "type": "string"
+          },
+          "time_known": {
+            "default": true,
+            "title": "Time Known",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "at",
+          "record_type",
+          "exercise",
+          "minutes"
+        ],
+        "title": "ExerciseIn",
+        "type": "object"
+      },
+      "ExerciseOut": {
+        "properties": {
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "met": {
+            "title": "Met",
+            "type": "number"
+          },
+          "source": {
+            "$ref": "#/components/schemas/RecordSourceOut"
+          }
+        },
+        "required": [
+          "key",
+          "label",
+          "met",
+          "description",
+          "source"
+        ],
+        "title": "ExerciseOut",
+        "type": "object"
+      },
+      "FeedbackIn": {
+        "properties": {
+          "add_to_log": {
+            "default": false,
+            "description": "Also log the meal with the portions shown (followed only)",
+            "title": "Add To Log",
+            "type": "boolean"
+          },
+          "answer": {
+            "enum": [
+              "followed",
+              "partly",
+              "declined"
+            ],
+            "title": "Answer",
+            "type": "string"
+          },
+          "at": {
+            "description": "When, with the phone's UTC offset",
+            "format": "date-time",
+            "title": "At",
+            "type": "string"
+          },
+          "comment": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Comment"
+          },
+          "dislikes": {
+            "default": [],
+            "description": "Foods of this meal to add to dislikes",
+            "items": {
+              "maxLength": 100,
+              "minLength": 2,
+              "type": "string"
+            },
+            "maxItems": 10,
+            "title": "Dislikes",
+            "type": "array"
+          },
+          "rating": {
+            "anyOf": [
+              {
+                "maximum": 5.0,
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Left out = not rated",
+            "title": "Rating"
+          },
+          "reasons": {
+            "default": [],
+            "items": {
+              "enum": [
+                "not_hungry",
+                "no_time",
+                "ate_something_else",
+                "no_ingredients",
+                "too_expensive",
+                "dont_like",
+                "other"
+              ],
+              "type": "string"
+            },
+            "maxItems": 7,
+            "title": "Reasons",
+            "type": "array"
+          }
+        },
+        "required": [
+          "answer",
+          "at"
+        ],
+        "title": "FeedbackIn",
+        "type": "object"
+      },
+      "FeedbackOut": {
+        "properties": {
+          "answer": {
+            "enum": [
+              "followed",
+              "partly",
+              "declined"
+            ],
+            "title": "Answer",
+            "type": "string"
+          },
+          "comment": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Comment"
+          },
+          "event_time": {
+            "format": "date-time",
+            "title": "Event Time",
+            "type": "string"
+          },
+          "feedback_id": {
+            "format": "uuid",
+            "title": "Feedback Id",
+            "type": "string"
+          },
+          "meal_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The meal logged with this answer",
+            "title": "Meal Id"
+          },
+          "rating": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rating"
+          },
+          "reasons": {
+            "items": {
+              "enum": [
+                "not_hungry",
+                "no_time",
+                "ate_something_else",
+                "no_ingredients",
+                "too_expensive",
+                "dont_like",
+                "other"
+              ],
+              "type": "string"
+            },
+            "title": "Reasons",
+            "type": "array"
+          }
+        },
+        "required": [
+          "feedback_id",
+          "answer",
+          "reasons",
+          "rating",
+          "comment",
+          "event_time",
+          "meal_id"
+        ],
+        "title": "FeedbackOut",
+        "type": "object"
+      },
+      "FeedbackSavedOut": {
+        "properties": {
+          "dislikes_added": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Dislikes Added",
+            "type": "array"
+          },
+          "feedback": {
+            "$ref": "#/components/schemas/FeedbackOut"
+          },
+          "twin_version": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Twin Version"
+          }
+        },
+        "required": [
+          "twin_version",
+          "feedback",
+          "dislikes_added"
+        ],
+        "title": "FeedbackSavedOut",
         "type": "object"
       },
       "FoodHit": {
@@ -1739,6 +2359,73 @@
           "label_date"
         ],
         "title": "LabelStatement",
+        "type": "object"
+      },
+      "LifestyleOut": {
+        "properties": {
+          "recorded_not_used": {
+            "items": {
+              "$ref": "#/components/schemas/LifestyleRecordOut"
+            },
+            "title": "Recorded Not Used",
+            "type": "array"
+          },
+          "unavailable": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Unavailable",
+            "type": "array"
+          },
+          "used": {
+            "items": {
+              "$ref": "#/components/schemas/LifestyleRecordOut"
+            },
+            "title": "Used",
+            "type": "array"
+          }
+        },
+        "required": [
+          "used",
+          "recorded_not_used",
+          "unavailable"
+        ],
+        "title": "LifestyleOut",
+        "type": "object"
+      },
+      "LifestyleRecordOut": {
+        "properties": {
+          "date": {
+            "format": "date",
+            "title": "Date",
+            "type": "string"
+          },
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "use": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Use"
+          }
+        },
+        "required": [
+          "kind",
+          "date",
+          "text"
+        ],
+        "title": "LifestyleRecordOut",
         "type": "object"
       },
       "LoginIn": {
@@ -3591,6 +4278,221 @@
         "title": "ProfileOut",
         "type": "object"
       },
+      "ProgressOut": {
+        "properties": {
+          "adherence": {
+            "$ref": "#/components/schemas/AdherenceOut"
+          },
+          "averages": {
+            "items": {
+              "$ref": "#/components/schemas/AverageOut"
+            },
+            "title": "Averages",
+            "type": "array"
+          },
+          "days": {
+            "description": "Every day of the period, oldest first",
+            "items": {
+              "$ref": "#/components/schemas/DayProgressOut"
+            },
+            "title": "Days",
+            "type": "array"
+          },
+          "days_with_meals": {
+            "title": "Days With Meals",
+            "type": "integer"
+          },
+          "end": {
+            "format": "date",
+            "title": "End",
+            "type": "string"
+          },
+          "nutrition_total": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TotalsOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "recommendations": {
+            "$ref": "#/components/schemas/CountsOut"
+          },
+          "start": {
+            "format": "date",
+            "title": "Start",
+            "type": "string"
+          },
+          "targets": {
+            "items": {
+              "$ref": "#/components/schemas/TargetOut"
+            },
+            "title": "Targets",
+            "type": "array"
+          },
+          "targets_missing": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Why some references are not shown",
+            "title": "Targets Missing"
+          },
+          "weights": {
+            "items": {
+              "$ref": "#/components/schemas/WeightPointOut"
+            },
+            "title": "Weights",
+            "type": "array"
+          }
+        },
+        "required": [
+          "start",
+          "end",
+          "days",
+          "days_with_meals",
+          "nutrition_total",
+          "averages",
+          "weights",
+          "targets",
+          "targets_missing",
+          "recommendations",
+          "adherence"
+        ],
+        "title": "ProgressOut",
+        "type": "object"
+      },
+      "QuickAddIn": {
+        "properties": {
+          "local_time": {
+            "description": "The phone's clock with its UTC offset",
+            "format": "date-time",
+            "title": "Local Time",
+            "type": "string"
+          },
+          "text": {
+            "examples": [
+              "I slept 6 hours",
+              "\u0645\u0634\u064a\u062a \u0663\u0660 \u062f\u0642\u064a\u0642\u0629"
+            ],
+            "maxLength": 300,
+            "minLength": 1,
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text",
+          "local_time"
+        ],
+        "title": "QuickAddIn",
+        "type": "object"
+      },
+      "QuickAddOut": {
+        "properties": {
+          "hint": {
+            "anyOf": [
+              {
+                "enum": [
+                  "meal",
+                  "allergy",
+                  "medicine"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The screen this belongs to instead",
+            "title": "Hint"
+          },
+          "language": {
+            "enum": [
+              "en",
+              "ar"
+            ],
+            "title": "Language",
+            "type": "string"
+          },
+          "message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Why nothing is proposed, in the language of the sentence",
+            "title": "Message"
+          },
+          "records": {
+            "description": "A proposal. Send it to POST /daily-records once the user agrees",
+            "items": {
+              "discriminator": {
+                "mapping": {
+                  "activity": "#/components/schemas/ActivityIn",
+                  "energy": "#/components/schemas/EnergyIn",
+                  "exercise": "#/components/schemas/ExerciseIn",
+                  "routine": "#/components/schemas/RoutineIn",
+                  "sleep": "#/components/schemas/SleepIn",
+                  "steps": "#/components/schemas/StepsIn",
+                  "stress": "#/components/schemas/StressIn",
+                  "symptom": "#/components/schemas/SymptomIn",
+                  "weight": "#/components/schemas/WeightIn-Output"
+                },
+                "propertyName": "record_type"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/ActivityIn"
+                },
+                {
+                  "$ref": "#/components/schemas/StepsIn"
+                },
+                {
+                  "$ref": "#/components/schemas/ExerciseIn"
+                },
+                {
+                  "$ref": "#/components/schemas/SleepIn"
+                },
+                {
+                  "$ref": "#/components/schemas/StressIn"
+                },
+                {
+                  "$ref": "#/components/schemas/EnergyIn"
+                },
+                {
+                  "$ref": "#/components/schemas/SymptomIn"
+                },
+                {
+                  "$ref": "#/components/schemas/RoutineIn"
+                },
+                {
+                  "$ref": "#/components/schemas/WeightIn-Output"
+                }
+              ]
+            },
+            "title": "Records",
+            "type": "array"
+          }
+        },
+        "required": [
+          "language",
+          "records",
+          "hint",
+          "message"
+        ],
+        "title": "QuickAddOut",
+        "type": "object"
+      },
       "RecommendationOut": {
         "properties": {
           "alternative_to": {
@@ -3636,6 +4538,17 @@
             "title": "Created At",
             "type": "string"
           },
+          "feedback": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FeedbackOut"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The user's current answer"
+          },
           "fix": {
             "anyOf": [
               {
@@ -3653,6 +4566,17 @@
             ],
             "description": "The profile section where the missing information goes",
             "title": "Fix"
+          },
+          "lifestyle": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LifestyleOut"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Lifestyle records of the last 7 days (FR27)"
           },
           "limitations": {
             "items": {
@@ -3786,9 +4710,445 @@
           "references",
           "timing",
           "considered",
+          "lifestyle",
+          "feedback",
           "sources"
         ],
         "title": "RecommendationOut",
+        "type": "object"
+      },
+      "RecordDeletedOut": {
+        "properties": {
+          "record_id": {
+            "format": "uuid",
+            "title": "Record Id",
+            "type": "string"
+          },
+          "twin_version": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Twin Version"
+          }
+        },
+        "required": [
+          "twin_version",
+          "record_id"
+        ],
+        "title": "RecordDeletedOut",
+        "type": "object"
+      },
+      "RecordDetailOut": {
+        "properties": {
+          "basis": {
+            "description": "How the value is known, for example 'Entered by you'",
+            "title": "Basis",
+            "type": "string"
+          },
+          "end_time": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "End Time"
+          },
+          "entry_time": {
+            "format": "date-time",
+            "title": "Entry Time",
+            "type": "string"
+          },
+          "estimate": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EstimateOut"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Exercise only: energy, estimated and kept apart"
+          },
+          "event_time": {
+            "format": "date-time",
+            "title": "Event Time",
+            "type": "string"
+          },
+          "exercise": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The exercise key, for editing",
+            "title": "Exercise"
+          },
+          "history": {
+            "description": "Earlier and later versions of this record, newest first",
+            "items": {
+              "$ref": "#/components/schemas/RecordOut"
+            },
+            "title": "History",
+            "type": "array"
+          },
+          "label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Exercise, symptom or routine name; activity level key",
+            "title": "Label"
+          },
+          "local_date": {
+            "format": "date",
+            "title": "Local Date",
+            "type": "string"
+          },
+          "record_id": {
+            "format": "uuid",
+            "title": "Record Id",
+            "type": "string"
+          },
+          "record_type": {
+            "enum": [
+              "activity",
+              "steps",
+              "exercise",
+              "energy_expenditure",
+              "sleep",
+              "stress",
+              "energy",
+              "symptom",
+              "routine",
+              "weight"
+            ],
+            "title": "Record Type",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "current",
+              "replaced",
+              "deleted"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "time_known": {
+            "title": "Time Known",
+            "type": "boolean"
+          },
+          "unit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "steps, min, kg or the 0-10 scale",
+            "title": "Unit"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          }
+        },
+        "required": [
+          "record_id",
+          "record_type",
+          "label",
+          "value",
+          "unit",
+          "event_time",
+          "end_time",
+          "local_date",
+          "time_known",
+          "entry_time",
+          "basis",
+          "status",
+          "exercise",
+          "estimate",
+          "history"
+        ],
+        "title": "RecordDetailOut",
+        "type": "object"
+      },
+      "RecordOut": {
+        "properties": {
+          "basis": {
+            "description": "How the value is known, for example 'Entered by you'",
+            "title": "Basis",
+            "type": "string"
+          },
+          "end_time": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "End Time"
+          },
+          "entry_time": {
+            "format": "date-time",
+            "title": "Entry Time",
+            "type": "string"
+          },
+          "estimate": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EstimateOut"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Exercise only: energy, estimated and kept apart"
+          },
+          "event_time": {
+            "format": "date-time",
+            "title": "Event Time",
+            "type": "string"
+          },
+          "exercise": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The exercise key, for editing",
+            "title": "Exercise"
+          },
+          "label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Exercise, symptom or routine name; activity level key",
+            "title": "Label"
+          },
+          "local_date": {
+            "format": "date",
+            "title": "Local Date",
+            "type": "string"
+          },
+          "record_id": {
+            "format": "uuid",
+            "title": "Record Id",
+            "type": "string"
+          },
+          "record_type": {
+            "enum": [
+              "activity",
+              "steps",
+              "exercise",
+              "energy_expenditure",
+              "sleep",
+              "stress",
+              "energy",
+              "symptom",
+              "routine",
+              "weight"
+            ],
+            "title": "Record Type",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "current",
+              "replaced",
+              "deleted"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "time_known": {
+            "title": "Time Known",
+            "type": "boolean"
+          },
+          "unit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "steps, min, kg or the 0-10 scale",
+            "title": "Unit"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          }
+        },
+        "required": [
+          "record_id",
+          "record_type",
+          "label",
+          "value",
+          "unit",
+          "event_time",
+          "end_time",
+          "local_date",
+          "time_known",
+          "entry_time",
+          "basis",
+          "status",
+          "exercise",
+          "estimate"
+        ],
+        "title": "RecordOut",
+        "type": "object"
+      },
+      "RecordSourceOut": {
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "url": {
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "url"
+        ],
+        "title": "RecordSourceOut",
+        "type": "object"
+      },
+      "RecordsIn": {
+        "properties": {
+          "records": {
+            "items": {
+              "discriminator": {
+                "mapping": {
+                  "activity": "#/components/schemas/ActivityIn",
+                  "energy": "#/components/schemas/EnergyIn",
+                  "exercise": "#/components/schemas/ExerciseIn",
+                  "routine": "#/components/schemas/RoutineIn",
+                  "sleep": "#/components/schemas/SleepIn",
+                  "steps": "#/components/schemas/StepsIn",
+                  "stress": "#/components/schemas/StressIn",
+                  "symptom": "#/components/schemas/SymptomIn",
+                  "weight": "#/components/schemas/WeightIn-Input"
+                },
+                "propertyName": "record_type"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/ActivityIn"
+                },
+                {
+                  "$ref": "#/components/schemas/StepsIn"
+                },
+                {
+                  "$ref": "#/components/schemas/ExerciseIn"
+                },
+                {
+                  "$ref": "#/components/schemas/SleepIn"
+                },
+                {
+                  "$ref": "#/components/schemas/StressIn"
+                },
+                {
+                  "$ref": "#/components/schemas/EnergyIn"
+                },
+                {
+                  "$ref": "#/components/schemas/SymptomIn"
+                },
+                {
+                  "$ref": "#/components/schemas/RoutineIn"
+                },
+                {
+                  "$ref": "#/components/schemas/WeightIn-Input"
+                }
+              ]
+            },
+            "maxItems": 10,
+            "minItems": 1,
+            "title": "Records",
+            "type": "array"
+          }
+        },
+        "required": [
+          "records"
+        ],
+        "title": "RecordsIn",
+        "type": "object"
+      },
+      "RecordsSavedOut": {
+        "properties": {
+          "records": {
+            "items": {
+              "$ref": "#/components/schemas/RecordOut"
+            },
+            "title": "Records",
+            "type": "array"
+          },
+          "twin_version": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "One new version for the whole request, or null if nothing changed",
+            "title": "Twin Version"
+          }
+        },
+        "required": [
+          "twin_version",
+          "records"
+        ],
+        "title": "RecordsSavedOut",
         "type": "object"
       },
       "ReferenceOut": {
@@ -3903,6 +5263,35 @@
         "title": "RegisterIn",
         "type": "object"
       },
+      "RoutineIn": {
+        "properties": {
+          "at": {
+            "description": "When, with the phone's UTC offset; its date is the day it counts on",
+            "format": "date-time",
+            "title": "At",
+            "type": "string"
+          },
+          "name": {
+            "description": "A habit or routine of the day, for example 'fasting' or 'night shift'",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "record_type": {
+            "const": "routine",
+            "title": "Record Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "at",
+          "record_type",
+          "name"
+        ],
+        "title": "RoutineIn",
+        "type": "object"
+      },
       "SavedOut": {
         "description": "Result of a change: the saved record (if any), the profile and the twin version it created (or null).",
         "properties": {
@@ -3971,6 +5360,71 @@
         "title": "ServiceStatus",
         "type": "object"
       },
+      "SleepIn": {
+        "description": "A start and an end, or only how long. A night counts on the day the user woke up.",
+        "properties": {
+          "at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "With `minutes`: any time on the wake-up day",
+            "title": "At"
+          },
+          "end": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "End"
+          },
+          "minutes": {
+            "anyOf": [
+              {
+                "maximum": 1440.0,
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Minutes"
+          },
+          "record_type": {
+            "const": "sleep",
+            "title": "Record Type",
+            "type": "string"
+          },
+          "start": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Start"
+          }
+        },
+        "required": [
+          "record_type"
+        ],
+        "title": "SleepIn",
+        "type": "object"
+      },
       "SourceOut": {
         "properties": {
           "record_id": {
@@ -3996,6 +5450,64 @@
           "record_id"
         ],
         "title": "SourceOut",
+        "type": "object"
+      },
+      "StepsIn": {
+        "properties": {
+          "at": {
+            "description": "When, with the phone's UTC offset; its date is the day it counts on",
+            "format": "date-time",
+            "title": "At",
+            "type": "string"
+          },
+          "record_type": {
+            "const": "steps",
+            "title": "Record Type",
+            "type": "string"
+          },
+          "steps": {
+            "description": "The day's total so far",
+            "maximum": 200000.0,
+            "minimum": 0.0,
+            "title": "Steps",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "at",
+          "record_type",
+          "steps"
+        ],
+        "title": "StepsIn",
+        "type": "object"
+      },
+      "StressIn": {
+        "properties": {
+          "at": {
+            "description": "When, with the phone's UTC offset; its date is the day it counts on",
+            "format": "date-time",
+            "title": "At",
+            "type": "string"
+          },
+          "record_type": {
+            "const": "stress",
+            "title": "Record Type",
+            "type": "string"
+          },
+          "score": {
+            "description": "0 (none) to 10 (highest), as the user feels it",
+            "maximum": 10.0,
+            "minimum": 0.0,
+            "title": "Score",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "at",
+          "record_type",
+          "score"
+        ],
+        "title": "StressIn",
         "type": "object"
       },
       "SuggestedItemOut": {
@@ -4122,6 +5634,131 @@
           "totals"
         ],
         "title": "SuggestedMealOut",
+        "type": "object"
+      },
+      "SymptomIn": {
+        "properties": {
+          "at": {
+            "description": "When, with the phone's UTC offset; its date is the day it counts on",
+            "format": "date-time",
+            "title": "At",
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "record_type": {
+            "const": "symptom",
+            "title": "Record Type",
+            "type": "string"
+          },
+          "severity": {
+            "anyOf": [
+              {
+                "description": "0 (none) to 10 (highest), as the user feels it",
+                "maximum": 10.0,
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Left out = unknown",
+            "title": "Severity"
+          }
+        },
+        "required": [
+          "at",
+          "record_type",
+          "name"
+        ],
+        "title": "SymptomIn",
+        "type": "object"
+      },
+      "TargetOut": {
+        "properties": {
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "lower": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lower"
+          },
+          "note": {
+            "title": "Note",
+            "type": "string"
+          },
+          "source": {
+            "$ref": "#/components/schemas/TargetSourceOut"
+          },
+          "unit": {
+            "title": "Unit",
+            "type": "string"
+          },
+          "upper": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Upper"
+          }
+        },
+        "required": [
+          "key",
+          "label",
+          "lower",
+          "upper",
+          "unit",
+          "note",
+          "source"
+        ],
+        "title": "TargetOut",
+        "type": "object"
+      },
+      "TargetSourceOut": {
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null for the user's own goal",
+            "title": "Url"
+          }
+        },
+        "required": [
+          "name",
+          "url"
+        ],
+        "title": "TargetSourceOut",
         "type": "object"
       },
       "TimingOut": {
@@ -4512,6 +6149,67 @@
         "title": "VersionOut",
         "type": "object"
       },
+      "WeightIn-Input": {
+        "properties": {
+          "at": {
+            "description": "When, with the phone's UTC offset; its date is the day it counts on",
+            "format": "date-time",
+            "title": "At",
+            "type": "string"
+          },
+          "record_type": {
+            "const": "weight",
+            "title": "Record Type",
+            "type": "string"
+          },
+          "weight_kg": {
+            "anyOf": [
+              {
+                "maximum": 400.0,
+                "minimum": 20.0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Weight Kg"
+          }
+        },
+        "required": [
+          "at",
+          "record_type",
+          "weight_kg"
+        ],
+        "title": "WeightIn",
+        "type": "object"
+      },
+      "WeightIn-Output": {
+        "properties": {
+          "at": {
+            "description": "When, with the phone's UTC offset; its date is the day it counts on",
+            "format": "date-time",
+            "title": "At",
+            "type": "string"
+          },
+          "record_type": {
+            "const": "weight",
+            "title": "Record Type",
+            "type": "string"
+          },
+          "weight_kg": {
+            "title": "Weight Kg",
+            "type": "string"
+          }
+        },
+        "required": [
+          "at",
+          "record_type",
+          "weight_kg"
+        ],
+        "title": "WeightIn",
+        "type": "object"
+      },
       "WeightOut": {
         "properties": {
           "measured_at": {
@@ -4536,6 +6234,37 @@
         ],
         "title": "WeightOut",
         "type": "object"
+      },
+      "WeightPointOut": {
+        "properties": {
+          "local_date": {
+            "format": "date",
+            "title": "Local Date",
+            "type": "string"
+          },
+          "measured_at": {
+            "format": "date-time",
+            "title": "Measured At",
+            "type": "string"
+          },
+          "record_id": {
+            "format": "uuid",
+            "title": "Record Id",
+            "type": "string"
+          },
+          "value_kg": {
+            "title": "Value Kg",
+            "type": "number"
+          }
+        },
+        "required": [
+          "record_id",
+          "measured_at",
+          "local_date",
+          "value_kg"
+        ],
+        "title": "WeightPointOut",
+        "type": "object"
       }
     },
     "securitySchemes": {
@@ -4553,6 +6282,63 @@
   },
   "openapi": "3.1.0",
   "paths": {
+    "/api/v1/assistant/quick-add": {
+      "post": {
+        "description": "Understand a sentence by fixed rules (no language model). Saves nothing.",
+        "operationId": "quick_add_api_v1_assistant_quick_add_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QuickAddIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuickAddOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Quick Add",
+        "tags": [
+          "assistant"
+        ]
+      }
+    },
     "/api/v1/auth/login": {
       "post": {
         "operationId": "login_api_v1_auth_login_post",
@@ -4902,6 +6688,599 @@
         "summary": "List Catalogue",
         "tags": [
           "catalogue"
+        ]
+      }
+    },
+    "/api/v1/daily-records": {
+      "get": {
+        "description": "Current records of a period, newest first, by the user's own days.",
+        "operationId": "list_records_api_v1_daily_records_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "start",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Start"
+            }
+          },
+          {
+            "in": "query",
+            "name": "end",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "End"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/RecordOut"
+                  },
+                  "title": "Response List Records Api V1 Daily Records Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "List Records",
+        "tags": [
+          "daily records"
+        ]
+      },
+      "post": {
+        "description": "Save one or more records. One request makes at most one twin version; a retry creates nothing.",
+        "operationId": "add_records_api_v1_daily_records_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecordsIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecordsSavedOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Add Records",
+        "tags": [
+          "daily records"
+        ]
+      }
+    },
+    "/api/v1/daily-records/exercises": {
+      "get": {
+        "description": "Exercises with a published energy value. Any other exercise can be saved, without an estimate.",
+        "operationId": "exercises_api_v1_daily_records_exercises_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ExerciseOut"
+                  },
+                  "title": "Response Exercises Api V1 Daily Records Exercises Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Exercises",
+        "tags": [
+          "daily records"
+        ]
+      }
+    },
+    "/api/v1/daily-records/{record_id}": {
+      "delete": {
+        "description": "Delete a record. It is kept, marked deleted, and no longer counts. Deleting again changes nothing.",
+        "operationId": "delete_record_api_v1_daily_records__record_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "record_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Record Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecordDeletedOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Delete Record",
+        "tags": [
+          "daily records"
+        ]
+      },
+      "get": {
+        "description": "One record with every version of it. Corrected and deleted values stay readable.",
+        "operationId": "get_record_api_v1_daily_records__record_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "record_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Record Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecordDetailOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Record",
+        "tags": [
+          "daily records"
+        ]
+      },
+      "put": {
+        "description": "Correct a record: a new one replaces it and the old one is kept. An energy estimate is made again.",
+        "operationId": "correct_record_api_v1_daily_records__record_id__put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "record_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Record Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "discriminator": {
+                  "mapping": {
+                    "activity": "#/components/schemas/ActivityIn",
+                    "energy": "#/components/schemas/EnergyIn",
+                    "exercise": "#/components/schemas/ExerciseIn",
+                    "routine": "#/components/schemas/RoutineIn",
+                    "sleep": "#/components/schemas/SleepIn",
+                    "steps": "#/components/schemas/StepsIn",
+                    "stress": "#/components/schemas/StressIn",
+                    "symptom": "#/components/schemas/SymptomIn",
+                    "weight": "#/components/schemas/WeightIn-Input"
+                  },
+                  "propertyName": "record_type"
+                },
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/ActivityIn"
+                  },
+                  {
+                    "$ref": "#/components/schemas/StepsIn"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ExerciseIn"
+                  },
+                  {
+                    "$ref": "#/components/schemas/SleepIn"
+                  },
+                  {
+                    "$ref": "#/components/schemas/StressIn"
+                  },
+                  {
+                    "$ref": "#/components/schemas/EnergyIn"
+                  },
+                  {
+                    "$ref": "#/components/schemas/SymptomIn"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RoutineIn"
+                  },
+                  {
+                    "$ref": "#/components/schemas/WeightIn-Input"
+                  }
+                ],
+                "title": "Body"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecordsSavedOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Correct Record",
+        "tags": [
+          "daily records"
         ]
       }
     },
@@ -7718,6 +10097,89 @@
         ]
       }
     },
+    "/api/v1/progress": {
+      "get": {
+        "description": "A period of the user's own days (the last 7 by default).",
+        "operationId": "progress_api_v1_progress_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "start",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Start"
+            }
+          },
+          {
+            "in": "query",
+            "name": "end",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "End"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProgressOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Progress",
+        "tags": [
+          "progress"
+        ]
+      }
+    },
     "/api/v1/recommendations": {
       "get": {
         "description": "The user's recommendations, newest first. Outdated ones keep their date, twin version and content.",
@@ -8114,6 +10576,121 @@
           }
         ],
         "summary": "Another Option",
+        "tags": [
+          "recommendations"
+        ]
+      }
+    },
+    "/api/v1/recommendations/{recommendation_id}/feedback": {
+      "post": {
+        "description": "Say whether a suggestion was followed. Answering again replaces the earlier answer, which is kept.",
+        "operationId": "give_feedback_api_v1_recommendations__recommendation_id__feedback_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "recommendation_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Recommendation Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FeedbackIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedbackSavedOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Give Feedback",
         "tags": [
           "recommendations"
         ]
