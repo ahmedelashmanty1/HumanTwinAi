@@ -19,7 +19,7 @@ import {
   type DraftItem,
   type MealType,
 } from '@/lib/meals';
-import { allergensToConfirm, confirmBody, REASON_TITLE, reviewFromCandidates, type ReviewItem } from '@/lib/photo';
+import { allergyQuestion, confirmBody, REASON_TITLE, reviewFromCandidates, type ReviewItem } from '@/lib/photo';
 import { pickPhoto, preparePhoto, uploadPhoto } from '@/lib/photoUpload';
 import {
   abandonPhotoDraft,
@@ -57,7 +57,7 @@ export default function PhotoMealScreen() {
   const [mealType, setMealType] = useState<MealType | null>(guessMealType(openedAt.getHours()));
   const [date, setDate] = useState(localDate(openedAt));
   const [time, setTime] = useState(localTime(openedAt));
-  const [askAllergy, setAskAllergy] = useState(false);
+  const [askAllergy, setAskAllergy] = useState<string | null>(null);
   const [saved, setSaved] = useState<{ id: string; version: number | null } | null>(null);
   const confirm = useConfirmPhotoMeal();
 
@@ -76,7 +76,6 @@ export default function PhotoMealScreen() {
   const body = useMemo(() => kept.map(itemToBody), [kept]);
   const preview = usePreview(body, validItems(kept));
   const when = parseLocal(date, time);
-  const allergens = allergensToConfirm(review ?? []);
 
   // with the model off or no food found, retaking won't help: open manual entry straight away
   const manualFirst =
@@ -112,9 +111,12 @@ export default function PhotoMealScreen() {
 
   async function save(allergyConfirmed: boolean) {
     if (!draftId || !when) return;
-    setAskAllergy(false);
+    setAskAllergy(null);
     const req = confirmBody(review ?? [], added, localIso(when), mealType, allergyConfirmed);
-    const r = await confirm.mutateAsync({ id: draftId, body: req, key: confirmKey.key }).catch(() => null);
+    const r = await confirm.mutateAsync({ id: draftId, body: req, key: confirmKey.key }).catch((e) => {
+      setAskAllergy(allergyQuestion(e));
+      return null;
+    });
     if (r) setSaved({ id: r.meal.meal_id, version: r.twin_version });
   }
 
@@ -214,7 +216,7 @@ export default function PhotoMealScreen() {
           ) : null}
           <ModelNote analysis={a} />
           {a.allergy ? (
-            <Notice tone={a.allergy.status === 'please_confirm' ? 'warn' : 'info'}>
+            <Notice tone={a.allergy.status === 'no_allergies' ? 'info' : 'warn'}>
               <Txt variant="bodySmall" testID="allergy-note">
                 {a.allergy.message}
               </Txt>
@@ -224,7 +226,10 @@ export default function PhotoMealScreen() {
             <CandidateCard
               key={item.candidateIndex}
               item={item}
-              onChange={(next) => setReview((review ?? []).map((x, j) => (j === i ? next : x)))}
+              onChange={(next) => {
+                setAskAllergy(null); // a changed food needs the question again
+                setReview((review ?? []).map((x, j) => (j === i ? next : x)));
+              }}
             />
           ))}
         </Card>
@@ -270,10 +275,10 @@ export default function PhotoMealScreen() {
       {askAllergy ? (
         <Notice tone="warn">
           <Txt variant="bodySmall" testID="allergy-confirm">
-            You are keeping foods that may contain {allergens.join(', ')}. Is that really what you ate?
+            {askAllergy}
           </Txt>
-          <Button testID="allergy-yes" title="Yes, save the meal" onPress={() => save(true)} />
-          <Button title="Let me check the foods" kind="quiet" onPress={() => setAskAllergy(false)} />
+          <Button testID="allergy-yes" title="Yes, I checked. Save the meal" onPress={() => save(true)} />
+          <Button title="Let me check the foods" kind="quiet" onPress={() => setAskAllergy(null)} />
         </Notice>
       ) : (
         <Button
@@ -281,10 +286,10 @@ export default function PhotoMealScreen() {
           title="Confirm meal"
           busy={confirm.isPending}
           disabled={!kept.length || !validItems(kept) || !when}
-          onPress={() => (allergens.length ? setAskAllergy(true) : save(false))}
+          onPress={() => save(false)}
         />
       )}
-      <FormError message={confirm.error?.message} />
+      <FormError message={askAllergy || allergyQuestion(confirm.error) ? undefined : confirm.error?.message} />
       <Button title="Discard this photo" kind="quiet" onPress={discard} />
     </Page>
   );

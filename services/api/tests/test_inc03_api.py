@@ -249,7 +249,8 @@ def test_predicted_tahini_with_sesame_allergy_asks_to_confirm(
     assert "Sesame" in refused.json()["message"]
     assert client.get("/api/v1/meals", headers=user["headers"]).json() == []  # not a silent pass
     only_rice = client.post(url, json=confirm_body(out, keep=[0]), headers=user["headers"] | key())
-    assert only_rice.status_code == 200, only_rice.text  # the flagged foods were rejected: nothing to confirm
+    assert only_rice.status_code == 409  # no match is not a clearance: rice is named as not checked, not as a match
+    assert "may contain" not in only_rice.json()["message"] and "white rice" in only_rice.json()["message"]
 
 
 def test_confirm_rechecks_the_food_the_user_picked(
@@ -269,6 +270,30 @@ def test_confirm_rechecks_the_food_the_user_picked(
     assert "Wheat" in r.json()["message"]
     body["allergy_confirmed"] = True
     ok = client.post(f"/api/v1/photo-meals/{draft['draft_id']}/confirm", json=body, headers=user["headers"] | key())
+    assert ok.status_code == 200, ok.text
+
+
+@pytest.mark.parametrize("allergy", ["wheat", "kiwi"])  # kiwi: an allergy the graph does not cover at all
+def test_foods_the_graph_cannot_clear_are_never_saved_silently(
+    client: TestClient, user: dict[str, Any], fake: tuple[FakeAnalyzer, Queue], allergy: str
+) -> None:
+    """Spaghetti and bulgur are wheat, but the graph maps only raw foods: the user must be asked, not passed."""
+    model, _ = fake
+    model.names = [("spaghetti", 200.0), ("bulgur wheat", 80.0)]
+    set_allergies(client, user, [allergy])
+    draft = start(client, user, jpeg())
+    out = analyze(client, user, draft["draft_id"])
+    note = out["analysis"]["allergy"]
+    assert note["status"] == "not_cleared" and allergy in note["message"].lower()
+    for c in out["analysis"]["candidates"]:  # the small test catalogue has neither food: pick any record
+        c["food"] = client.get("/api/v1/foods/search", params={"q": "rice"}, headers=user["headers"]).json()["results"][
+            0
+        ]
+    body, url, h = confirm_body(out, keep=[0, 1]), f"/api/v1/photo-meals/{draft['draft_id']}/confirm", key()
+    r = client.post(url, json=body, headers=user["headers"] | h)
+    assert (r.status_code, r.json()["code"]) == (409, "allergy_confirmation_needed"), r.text
+    assert "spaghetti" in r.json()["message"] and "bulgur wheat" in r.json()["message"]
+    ok = client.post(url, json=body | {"allergy_confirmed": True}, headers=user["headers"] | h)  # same key, as the app
     assert ok.status_code == 200, ok.text
 
 

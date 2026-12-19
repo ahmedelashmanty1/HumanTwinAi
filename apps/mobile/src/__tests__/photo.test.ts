@@ -1,14 +1,7 @@
 import { describe, expect, it } from '@jest/globals';
 import type { Candidate, FoodOption } from '@humantwin/api-client';
 
-import {
-  allergensToConfirm,
-  chooseOption,
-  confirmBody,
-  gramsLabel,
-  reviewFromCandidates,
-  setAccepted,
-} from '@/lib/photo';
+import { allergyQuestion, chooseOption, confirmBody, gramsLabel, reviewFromCandidates, setAccepted } from '@/lib/photo';
 
 const rice = {
   food_id: 'f-rice',
@@ -89,10 +82,13 @@ describe('photo review', () => {
     expect(gramsLabel({ ...r, draft: { ...r.draft!, grams: 180 } })).toBeNull();
   });
 
-  it('asks about allergens only for foods the user keeps', () => {
-    const r = reviewFromCandidates(candidates);
-    expect(allergensToConfirm(r)).toEqual(['sesame']);
-    expect(allergensToConfirm([r[0], setAccepted(r[1], false), r[2]])).toEqual([]);
+  it('turns only the allergy refusal into a question', () => {
+    const refusal = Object.assign(new Error('Not checked for wheat: spaghetti.'), {
+      code: 'allergy_confirmation_needed',
+    });
+    expect(allergyQuestion(refusal)).toBe('Not checked for wheat: spaghetti.');
+    expect(allergyQuestion(Object.assign(new Error('x'), { code: 'not_a_draft' }))).toBeNull();
+    expect(allergyQuestion(null)).toBeNull();
   });
 
   it('sends every decision and only the kept foods', () => {

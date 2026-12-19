@@ -55,10 +55,13 @@ export function setAccepted(item: ReviewItem, accepted: boolean): ReviewItem {
   return { ...item, accepted: accepted && item.draft !== null };
 }
 
-/** Allergen names among the foods the user is keeping: these need an explicit "yes, this is in my meal". */
-export function allergensToConfirm(review: ReviewItem[]): string[] {
-  const names = review.filter((r) => r.accepted).flatMap((r) => r.flags.map((f) => f.allergen));
-  return [...new Set(names)].sort();
+/**
+ * The allergy question the server wants answered before saving, or null for any other failure. The server decides
+ * when to ask: it checks the foods the user finally chose, and asks too when a food could not be checked.
+ */
+export function allergyQuestion(error: unknown): string | null {
+  const e = error as { code?: string; message?: string } | null;
+  return e?.code === 'allergy_confirmation_needed' ? (e.message ?? 'Check these foods against your allergies.') : null;
 }
 
 /** Grams label: "estimate" only while the value is still the model's own guess. */

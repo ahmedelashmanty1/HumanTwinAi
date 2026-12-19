@@ -21,9 +21,9 @@ computer for analysis.
 ## 2. Acceptance criteria
 | Criterion | Result | Evidence |
 |---|---|---|
-| Photo → candidates within the timeout on the chosen adapter; an unusable photo gives a clear reason and manual entry | Met | **Live run** through API, worker, MinIO and native Ollama (`qwen3.5:9b`): a canteen photo ready in 9 s, a koshari photo in 5 s (dish "koshari", 7 foods). This run was made before the last change to food matching; the recheck with the final code is pending (Docker was off). Evaluation: 1 of 1,936 photos failed, p95 11.5 s (budget 30 s, NFR02). Tests: `test_photo_to_candidates_and_only_confirm_changes_the_twin`, `test_unusable_photo_gets_a_clear_reason` (empty, not an image, too small, too dark, blurred), `test_model_timeout_ends_unresolved_and_manual_entry_still_works`, `test_lost_job_becomes_a_timeout`, `test_analysis_switched_off_offers_manual_entry`; app `photoScreens.test.tsx` |
+| Photo → candidates within the timeout on the chosen adapter; an unusable photo gives a clear reason and manual entry | Met | **Live run** through API, worker, MinIO and native Ollama (`qwen3.5:9b`): a canteen photo ready in 4-9 s, a koshari photo in 5 s (dish "koshari", 7 foods). Repeated on 2026-12-19 with the final code, through to Confirm: both meals saved, one twin version each. Evaluation: 1 of 1,936 photos failed, p95 11.5 s (budget 30 s, NFR02). Tests: `test_photo_to_candidates_and_only_confirm_changes_the_twin`, `test_unusable_photo_gets_a_clear_reason` (empty, not an image, too small, too dark, blurred), `test_model_timeout_ends_unresolved_and_manual_entry_still_works`, `test_lost_job_becomes_a_timeout`, `test_analysis_switched_off_offers_manual_entry`; app `photoScreens.test.tsx` |
 | Rejected candidates are excluded; nothing changes the twin until Confirm | Met | `test_photo_to_candidates_and_only_confirm_changes_the_twin` (twin version unchanged through upload and analysis, +1 on Confirm; the rejected food is not in the meal; every decision is stored); app `photo.test.ts` "sends every decision and only the kept foods" |
-| A predicted "tahini" with a sesame allergy produces "please confirm" (R9), not a silent pass | Met | `test_predicted_tahini_with_sesame_allergy_asks_to_confirm`: `please_confirm` with the sesame flag on tahini and the wheat flag on pita; Confirm without `allergy_confirmed` is **409 `allergy_confirmation_needed`**. New: `test_confirm_rechecks_the_food_the_user_picked` (the user swaps a food for pita with a wheat allergy → 409 until confirmed). Blank allergies give "allergies unknown" (`test_allergies_unknown_are_not_treated_as_none`) |
+| A predicted "tahini" with a sesame allergy produces "please confirm" (R9), not a silent pass | Met | `test_predicted_tahini_with_sesame_allergy_asks_to_confirm`: `please_confirm` with the sesame flag on tahini and the wheat flag on pita; Confirm without `allergy_confirmed` is **409 `allergy_confirmation_needed`**. New: `test_confirm_rechecks_the_food_the_user_picked` (the user swaps a food for pita with a wheat allergy → 409 until confirmed) and `test_foods_the_graph_cannot_clear_are_never_saved_silently` (spaghetti and bulgur, with a wheat or a kiwi allergy). Blank allergies give "allergies unknown" (`test_allergies_unknown_are_not_treated_as_none`) |
 | Evaluation report with all photos counted; both adapters compared | **Partly met** | Every photo is counted: `docs/evaluation/analyzer_full.md` (1,936 photos, the failure listed). **The Groq adapter was not evaluated** (no key in `.env`), so the two adapters are not compared. Instead, three local models were compared through the Ollama adapter: `docs/evaluation/analyzer_compare.md` (two models, the same 200 photos) and the pilot in §10. To close this: add `GROQ_API_KEY` and run the same command with `--adapters groq` |
 | Photos are private (signed URLs), never in PostgreSQL, never in logs | Met | `test_photos_are_private_and_owned`; only the object key is in PostgreSQL; the API never receives the photo bytes; the job logs ids and numbers only. The model gets a 1024 px copy without EXIF and no user data, and with Ollama the photo never leaves the computer. Abandoned and 24 h-old drafts are deleted (`test_abandon_deletes_the_photo`, `test_cleanup_removes_old_draft_photos_only`) |
 
@@ -121,7 +121,11 @@ All logged in `~/Downloads/digital twin environment/INSTALL_LOG.md`:
 - **Only reviewed matches are pre-selected.** The live run showed plain name hits picking wrong forms (spaghetti →
   "Spaghetti, spinach, dry", chickpeas → "Chickpeas, puffed"). Picking is one tap; a wrong pre-selection is a silent
   nutrient error.
-- **Allergens are checked again at Confirm** on the records the user chose, since the user can pick a different food.
+- **Anyone with an allergy is always asked before a photo meal is saved.** The live check found a real gap: with a wheat
+  allergy, spaghetti and bulgur were saved without a question. The graph maps only raw foods to allergens and answers
+  `UNABLE_TO_CLEAR_ALLERGEN_RISK` for the rest; our code ignored that answer. Now Confirm returns 409 with a question
+  that names the foods that may contain the allergen and the foods that could not be checked, and the app shows it.
+  The check uses the records the user finally chose, and covers allergies the graph does not know (e.g. kiwi).
 - **The predicted dish name is shown** ("Looks like: koshari (predicted)") but is never used for nutrients: only the
   foods and grams the user confirms are.
 - **Analysis is a worker job** with a 30 s budget (NFR02); the phone uploads straight to storage.
@@ -144,12 +148,17 @@ All logged in `~/Downloads/digital twin environment/INSTALL_LOG.md`:
 - **The 30 s limit is not exact.** It limits each network wait, not the whole call: the one time-out ended after 47.8 s.
   The draft is still closed as `timeout` when read after 50 s.
 - **The model misses what is hard to see:** it found olive oil in 4 of 141 photos. Oils and sauces must be added by hand.
+- **The graph's allergen list is thin.** It recognises wheat, milk, egg, shrimp and tahini, but not pasta, bread,
+  couscous, cheese, yogurt, tofu, soy sauce or peanut butter (bread and pita are caught through the meal catalogue).
+  The app now says so instead of staying silent, but cannot name the risk. A reviewed "made from" list with a cited
+  source, as a new KG release, would fix it and **matters for the INC-04 safety gate**.
+- **Meals typed by hand are not allergy-checked** (INC-02 behaviour), nor are foods added by hand to a photo meal.
 - **Grams are rough** (mean error 38.8 g per food where grams are known). No model beats the typical serving on
   grams (Marchetti et al. 2026), so the app always asks the user to check them.
 - The blur check is a simple edge measure tuned on synthetic images (`MIN_SHARPNESS` in `app/media/quality.py`).
 
 ## 10. Metrics and evaluation
-**Tests:** backend 147 passed; app 40 passed. ruff, mypy strict, tsc, ESLint, Prettier, `alembic check` clean.
+**Tests:** backend 149 passed; app 40 passed. ruff, mypy strict, tsc, ESLint, Prettier, `alembic check` clean.
 
 **Photo sets** (combined into one set by `app/analyzer/datasets.py`; licences allow this use with attribution):
 | Set | Photos | What it checks | Licence and source |
@@ -204,7 +213,8 @@ On the January photos alone `qwen2.5vl:7b` was slightly ahead (F1 0.716 against 
 
 ## 11. Next increment: what the next person needs to know
 Photo meals are ordinary confirmed meals (`source = photo`) once confirmed; the recommendation and safety gate (INC-04)
-should treat them exactly like manual meals and read `meal_analysis` only for traceability.
+should treat them exactly like manual meals and read `meal_analysis` only for traceability. **Read the allergen limits in
+§9 first:** a graph answer with no match is "unable to clear", never PASSED.
 
 ## 12. Questions for the team
 1. The app now needs Ollama running on the computer that hosts the API. Fine for the demo, or should a hosted demo

@@ -81,7 +81,7 @@ class CandidateOut(BaseModel):
 
 
 class AllergyNote(BaseModel):
-    status: Literal["please_confirm", "no_predicted_match", "allergies_unknown", "no_allergies", "kg_unavailable"]
+    status: Literal["please_confirm", "not_cleared", "allergies_unknown", "no_allergies", "kg_unavailable"]
     message: str
 
 
@@ -164,16 +164,17 @@ async def _latest(db: AsyncSession, meal_id: uuid.UUID) -> MealAnalysis | None:
     return a
 
 
-async def _allergy_groups(db: AsyncSession, user_id: uuid.UUID) -> tuple[str, list[str]]:
+async def _allergies(db: AsyncSession, user_id: uuid.UUID) -> tuple[str, list[str], list[str]]:
+    """(declared status, KG allergen groups, the names the user wrote, including ones the graph does not cover)."""
     profile = await health_profile(db, user_id)
     rows = (
-        await db.scalars(
-            select(Allergy.kg_group).where(
-                Allergy.profile_id == profile.profile_id, Allergy.valid_to.is_(None), Allergy.kg_group.is_not(None)
-            )
-        )
+        await db.scalars(select(Allergy).where(Allergy.profile_id == profile.profile_id, Allergy.valid_to.is_(None)))
     ).all()
-    return profile.allergies_declared, sorted({g for g in rows if g})
+    return (
+        profile.allergies_declared,
+        sorted({a.kg_group for a in rows if a.kg_group}),
+        sorted({a.allergen for a in rows}),
+    )
 
 
 async def _expire_lost_job(db: AsyncSession, a: MealAnalysis) -> None:
@@ -195,15 +196,15 @@ async def _analysis_out(db: AsyncSession, user_id: uuid.UUID, a: MealAnalysis) -
     allergy: AllergyNote | None = None
     flags: dict[int, list[dict[str, Any]]] = {}
     if a.status == "done" and candidates:
-        declared, groups = await _allergy_groups(db, user_id)
+        declared, groups, allergens = await _allergies(db, user_id)
         kg = get_kg()
         if declared == "unknown":
             allergy = AllergyNote(
                 status="allergies_unknown",
                 message="Your allergies are not recorded, so these foods cannot be checked against them.",
             )
-        elif not groups:
-            allergy = AllergyNote(status="no_allergies", message="You have no allergies the graph can check.")
+        elif not allergens:
+            allergy = AllergyNote(status="no_allergies", message="You recorded that you have no allergies.")
         elif not kg.ok:
             allergy = AllergyNote(
                 status="kg_unavailable", message="Allergy matching is unavailable right now. Check each food yourself."
@@ -220,9 +221,9 @@ async def _analysis_out(db: AsyncSession, user_id: uuid.UUID, a: MealAnalysis) -
                 )
             else:
                 allergy = AllergyNote(
-                    status="no_predicted_match",
-                    message="No predicted food maps to your allergies. Predictions cannot clear an allergy: "
-                    "hidden ingredients are not visible in a photo.",
+                    status="not_cleared",
+                    message=f"These foods could not be checked for {', '.join(allergens)}. The allergen list covers "
+                    "raw foods, not what is made from them (pasta, cheese, sauces). Check each food yourself.",
                 )
     return AnalysisOut(
         analysis_id=a.analysis_id,
@@ -385,8 +386,9 @@ async def confirm(
     draft_id: uuid.UUID, body: PhotoConfirmIn, me: Me, db: DB, key: str = Depends(require_idempotency_key)
 ) -> MealSavedOut:
     """Save the foods and grams the user confirmed. Only now does the meal count and the twin get a new version.
-    Rejected candidates are excluded. If an accepted candidate may contain an allergen of the user, the request must
-    carry `allergy_confirmed: true` (the app asks first); otherwise it is refused (409 allergy_confirmation_needed).
+    Rejected candidates are excluded. If the user has any allergy and keeps a predicted food, the request must carry
+    `allergy_confirmed: true`; otherwise it is refused (409 allergy_confirmation_needed) with the question to ask:
+    which foods may contain an allergen, and which could not be checked.
     """
 
     async def work() -> MealSavedOut:
@@ -401,19 +403,27 @@ async def confirm(
             raise ApiError(422, "unknown_candidate", "An item refers to a candidate that this analysis did not list.")
         accepted = linked | {d.index for d in body.decisions if d.decision == "accepted"}
         if a is not None and accepted and not body.allergy_confirmed:
-            # checked again on the records the user chose (a food picked from the options can add an allergen)
-            _, groups = await _allergy_groups(db, me.user_id)
-            ids = [i.food_id for i in body.items if i.candidate_index is not None]
-            fdc = {f.food_id: f.source_id for f in (await db.scalars(select(Food).where(Food.food_id.in_(ids)))).all()}
-            chosen = {i.candidate_index: fdc.get(i.food_id, "") for i in body.items if i.candidate_index is not None}
-            checked = with_chosen(candidates, chosen, await catalogue_contains(db))
-            flags = allergy_flags(get_kg(), checked, groups) if groups else {}
-            names = ", ".join(sorted({f["allergen"] for i, fl in flags.items() if i in accepted for f in fl}))
-            if names:
+            # Asked whenever the user has an allergy, not only on a match: the graph never clears a predicted food
+            # (UNABLE_TO_CLEAR_ALLERGEN_RISK). Matches are checked again on the records the user chose.
+            _, groups, allergens = await _allergies(db, me.user_id)
+            if allergens:
+                kg = get_kg()
+                ids = [i.food_id for i in body.items if i.candidate_index is not None]
+                foods = (await db.scalars(select(Food).where(Food.food_id.in_(ids)))).all()
+                fdc = {f.food_id: f.source_id for f in foods}
+                chosen = {
+                    i.candidate_index: fdc.get(i.food_id, "") for i in body.items if i.candidate_index is not None
+                }
+                checked = with_chosen(candidates, chosen, await catalogue_contains(db))
+                flags = await asyncio.to_thread(allergy_flags, kg, checked, groups) if groups and kg.ok else {}
+                found = sorted({f["allergen"] for i, fl in flags.items() if i in accepted for f in fl})
+                rest = ", ".join(c["predicted_name"] for c in candidates if c["index"] in accepted - flags.keys())
+                message = f"Foods you kept may contain {', '.join(found)}. " if found else ""
+                if rest:
+                    message += f"Not checked for {', '.join(allergens)}: {rest}. "
                 raise ApiError(
-                    409, "allergy_confirmation_needed",
-                    f"Some foods you kept may contain {names}. Confirm them in the app before saving.",
-                )  # fmt: skip
+                    409, "allergy_confirmation_needed", message + "Have you checked that this is what you ate?"
+                )
         resolved = await _resolve_items(db, body)
         meal.meal_time, meal.local_date, meal.meal_type = body.meal_time, body.meal_time.date(), body.meal_type
         meal.entry_time, meal.confirmation_status = datetime.now(UTC), "confirmed"

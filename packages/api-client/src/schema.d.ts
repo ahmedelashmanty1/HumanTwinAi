@@ -479,8 +479,9 @@ export interface paths {
         /**
          * Confirm
          * @description Save the foods and grams the user confirmed. Only now does the meal count and the twin get a new version.
-         *     Rejected candidates are excluded. If an accepted candidate may contain an allergen of the user, the request must
-         *     carry `allergy_confirmed: true` (the app asks first); otherwise it is refused (409 allergy_confirmation_needed).
+         *     Rejected candidates are excluded. If the user has any allergy and keeps a predicted food, the request must carry
+         *     `allergy_confirmed: true`; otherwise it is refused (409 allergy_confirmation_needed) with the question to ask:
+         *     which foods may contain an allergen, and which could not be checked.
          */
         post: operations["confirm_api_v1_photo_meals__draft_id__confirm_post"];
         delete?: never;
@@ -706,7 +707,7 @@ export interface components {
              * Status
              * @enum {string}
              */
-            status: "please_confirm" | "no_predicted_match" | "allergies_unknown" | "no_allergies" | "kg_unavailable";
+            status: "please_confirm" | "not_cleared" | "allergies_unknown" | "no_allergies" | "kg_unavailable";
         };
         /** AllergyOut */
         AllergyOut: {

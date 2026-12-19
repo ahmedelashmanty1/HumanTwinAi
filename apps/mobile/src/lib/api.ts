@@ -32,13 +32,14 @@ export function errorMessage(error: unknown, fallback = 'Something went wrong. T
   return fallback;
 }
 
-export type ApiFailure = Error & { status?: number; field?: string };
+export type ApiFailure = Error & { status?: number; code?: string; field?: string };
 
 /** Turn an openapi-fetch result into data or a thrown Error that carries the API's message and field. */
 export function unwrap<T>(result: { data?: T; error?: unknown; response: Response }): T {
   if (result.error !== undefined || result.data === undefined) {
     const err: ApiFailure = new Error(errorMessage(result.error));
     err.status = result.response.status;
+    err.code = (result.error as ApiErrorBody | undefined)?.code ?? undefined;
     err.field = (result.error as ApiErrorBody | undefined)?.field ?? undefined;
     throw err;
   }
