@@ -32,7 +32,7 @@ from app.catalogue.files import (
     read_meals,
     read_reviews,
 )
-from app.catalogue.salt import SALT_FDC
+from app.catalogue.salt import SALT_FDC, Part, plan
 from app.nutrition.fdc_load import SUBSET_DIR
 
 NUTRIENTS = {"1008": "Energy (kcal)", "1003": "Protein (g)", "1005": "Carbohydrate (g)", "1004": "Fat (g)",
@@ -64,7 +64,7 @@ def _per_100g() -> dict[tuple[str, str], float]:
     return out
 
 
-def _row(e: CatalogueEntry, per: dict[tuple[str, str], float]) -> dict[str, str | float | None]:
+def _row(e: CatalogueEntry, per: dict[tuple[str, str], float], salt: list[Part]) -> dict[str, str | float | None]:
     def total(nutrient: str) -> float | None:
         values = [per.get((str(i.fdc_id), nutrient)) for i in e.ingredients]
         if any(v is None for v in values):
@@ -72,13 +72,15 @@ def _row(e: CatalogueEntry, per: dict[tuple[str, str], float]) -> dict[str, str 
         return round(sum(v * i.grams / 100 for v, i in zip(values, e.ingredients, strict=True) if v is not None), 1)
 
     foods = [i for i in e.ingredients if i.fdc_id != SALT_FDC]
+    notes = [i.note for i in foods if i.note]
+    notes += [f"Salt is an estimate from: {p.basis.description}" for p in salt]
     return {
         "Recipe id": e.id, "Meal": e.name, "Cuisine": e.cuisine, "Eaten at": ", ".join(e.meal_types),
         "Ingredients (g, as eaten)": "\n".join(f"{i.grams:g} g  {i.name}" for i in foods),
         "Added salt (g)": round(sum(i.grams for i in e.ingredients if i.fdc_id == SALT_FDC), 1),
         **{label: total(n) for n, label in NUTRIENTS.items()},
         "Allergens the app finds": ", ".join(sorted(_allergens(e))) or "none found",
-        "Assumptions": "\n".join(dict.fromkeys(i.note for i in e.ingredients if i.note)), "Code": fingerprint(e),
+        "Assumptions": "\n".join(dict.fromkeys(notes)), "Code": fingerprint(e),
     }  # fmt: skip
 
 
@@ -97,7 +99,7 @@ def _allergens(e: CatalogueEntry) -> set[str]:
 
 def write_sheet(path: Path) -> int:
     entries = [e for e in read_meals()[0] if not e.reviewed and not e.fixture]
-    per = _per_100g()
+    per, salt = _per_100g(), plan(read_meals()[0])
     book = Workbook()
     about = book.active
     assert about is not None
@@ -115,7 +117,7 @@ def write_sheet(path: Path) -> int:
         cell.alignment = Alignment(wrap_text=True, vertical="center")
         sheet.column_dimensions[cell.column_letter].width = width
     for r, entry in enumerate(entries, start=2):
-        values = _row(entry, per)
+        values = _row(entry, per, salt.get(entry.id, []))
         for c, title in enumerate(COLUMNS, start=1):
             cell = sheet.cell(r, c, values.get(title))
             cell.alignment = Alignment(wrap_text=True, vertical="top")
