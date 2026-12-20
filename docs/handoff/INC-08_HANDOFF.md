@@ -2,17 +2,17 @@
 
 - **Date:** 2026-12-20
 - **Author:** Claude Code session for Ahmed
-- **Branch / remote:** `ahmed-work`, local only; not pushed, no pull request yet
+- **Branch / remote:** Ahmed's fork, branch `inc-08-quality`, pull request to `main`
 - **Status:** Done with open issues. It covers P8A (data and science) and P8B (quality and evidence). UI polish, usability tasks, simulation validation and the demo kit belong to other tracks.
 
 ## 1. Summary
-The catalogue holds 111 meals from many countries, each with salt from a written source and checked allergens. A dietitian can review it in one Excel sheet. The reference values agree with the National Academies' tables. The safety set runs 52 documented cases and every recipe against every allergy, with no release that should not happen. Account deletion, the privacy notice and the allergy question for typed meals are in. Response times and the Groq model still have to be measured on the laptop.
+The catalogue holds 111 meals from many countries, each with salt from a written source and checked allergens. A dietitian can review it in one Excel sheet. The reference values agree with the National Academies' tables. The safety set runs 52 documented cases and every recipe against every allergy, with no release that should not happen. Account deletion, the privacy notice and the allergy question for typed meals are in. Saving and suggesting are measured on Ahmed's laptop; food analysis and the Groq model are still open.
 
 ## 2. Acceptance criteria
 | Criterion (INC-08) | Result | Evidence |
 |---|---|---|
 | Safety set for every rule and status, report published | Done | `data/eval/safety_cases.yaml`, `docs/evaluation/safety_report.md`, `test_inc08_safety_set.py` |
-| p95 of record save and food analysis | Script ready, not yet measured on the team's hardware | `scripts/measure_speed.py` writes `docs/evaluation/speed.md` |
+| p95 of record save and food analysis | Save: met (0.13 s). Food analysis: not yet measured | `docs/evaluation/speed.md`, written by `scripts/measure_speed.py` |
 | Photo model, final run (Groq) | Open: needs a key | section 4 |
 | Privacy notice; account and data deletion | Done; the contact address is missing | `test_inc08_account.py`, `privacy.test.tsx` |
 | End-to-end test of the main journey | Done in the browser (11 steps). Android, iPhone and Maestro are open | `scripts/e2e_journey.py`, `docs/evaluation/e2e_journey.md` |
@@ -70,12 +70,13 @@ None in the product. The journey script uses Playwright, installed by whoever ru
 | The levothyroxine label names soybean flour, walnuts and fibre; the graph has no study of them | Same as the first issue | Same | Medium |
 | `test_a_changed_phone_value_is_a_correction_with_history` fails in the first hours after midnight UTC, on `main` too | A red test run at night | Use a time in the past in that test (INC-05) | Low |
 | 86 of the USDA foods came from a copy of SR Legacy, because the USDA site was not reachable here | 1,509 of 1,509 values that could be compared were equal; household portions ("1 cup") are missing for the new foods, so they are logged in grams | Run `python -m app.nutrition.fdc_load subset` where the USDA files are | Low |
+| A suggestion takes about 10 s on Ahmed's laptop (p95 10.7 s; the limit is 60 s) | Slow for a demo. Every meal is checked against the allergies one at a time, and there are now 111 | Find the cause, for example keep the graph's answers per recipe | Medium |
 | `PRIVACY_CONTACT` is empty | The notice says that no contact is set | The team chooses an address | Medium |
 
 ## 10. Metrics
 - Tests: backend 723 passed, 1 failed (the night-time test above); app 82 passed. `ruff`, `mypy`, `alembic check`, ESLint, TypeScript and Prettier are clean.
 - Safety: 52 of 52 cases; 0 of 136 recipe and allergy pairs released with the allergen in the food.
-- On a small cloud machine, not the documented hardware: p95 of 0.03 s to save a meal and 1.9 s for a suggestion. With 111 meals a suggestion takes longer than with 39, because every meal is checked against the allergies first.
+- On Ahmed's laptop (`docs/evaluation/speed.md`): p95 of 0.13 s to save a meal, 0.11 s for a daily record and 10.7 s for a suggestion. On a small cloud machine a suggestion took 1.9 s.
 
 ## 11. Next increment: what the next person needs to know
 - **Lina (sharing):** `POST /api/v1/account/delete` must also end dietitian access. When that code is in, call `end_access_for_account` there and update the privacy notice and its test.
