@@ -128,8 +128,10 @@ def test_fdc_parse_prefers_ids_keeps_absent_values_absent(tmp_path: Path) -> Non
 def test_catalogue_file_is_valid_and_large_enough() -> None:
     entries, problems = read_meals()
     assert problems == []
-    assert len(entries) >= 30
-    assert sum(e.cuisine == "Egyptian" for e in entries) >= 15
+    assert len(entries) >= 100  # docs/plan/02: 100 to 200 meals
+    ids = {e.id for e in entries}  # the dishes the scope names (docs/plan/02)
+    assert {"eg-koshari", "eg-ful-medames", "eg-molokhia-chicken-rice", "eg-tameya-sandwich", "eg-mahshi-kousa",
+            "eg-fatta"} <= ids  # fmt: skip
     legacy = [e for e in entries if e.id.startswith("legacy-")]
     assert len(legacy) == 4 and [e.fixture for e in legacy] == [True, False, False, False]
     assert all(not e.reviewed for e in entries if e.curator.startswith("Claude Code"))  # drafts until reviewed

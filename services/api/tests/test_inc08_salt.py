@@ -26,11 +26,14 @@ def test_hand_calculations() -> None:
 
 def test_meals_without_added_salt() -> None:
     unsalted = {i for i, e in ENTRIES.items() if salt.in_recipe(e) == 0}
-    assert unsalted == {
-        "legacy-a-chicken-salad-peanut",  # the fixture with hand-calculated nutrients stays as it is
-        "eg-roz-bel-laban", "oatmeal-milk-banana", "yogurt-apple-almonds", "fruit-plate", "peanut-butter-toast-banana",
-        "eg-cheese-tomato-sandwich",  # bread and white cheese are salted already
-    }  # fmt: skip
+    for i in unsalted:
+        e = ENTRIES[i]
+        names = " ".join(x.name.casefold() for x in e.ingredients)
+        sweet = not {"lunch", "dinner"} & set(e.meal_types)  # porridge, fruit, yogurt, smoothies
+        salted_already = any(w in names for w in ("soy sauce", "miso", "feta", "mozzarella", "cheddar"))
+        fixture = i == "legacy-a-chicken-salad-peanut"  # its nutrients are calculated by hand
+        assert sweet or salted_already or fixture, i
+    assert {"oatmeal-milk-banana", "fruit-plate", "tofu-broccoli-rice", "greek-salad-bread"} <= unsalted
 
 
 def test_levels_have_a_source_and_measured_ones_a_range() -> None:

@@ -22,7 +22,7 @@ from app.common.errors import ApiError
 from app.db.models import Allergy, CatalogueMeal, Food
 from app.kg.bridge import AllergenTable, get_allergens, get_kg
 from app.profile.router import health_profile
-from app.safety.signature import mentions
+from app.safety.signature import mentions, without_plant_milk
 
 CODE = "allergy_confirmation_needed"
 CONFIRMED = "allergy question answered"  # added to the twin version's reason, so the answer can be traced (NFR11)
@@ -72,7 +72,7 @@ def name_parts(food_name: str) -> list[str]:
 
 def allergens_in_name(table: AllergenTable, text: str, groups: list[str]) -> list[str]:
     """The user's allergen groups named by a word or a pair of words in the text."""
-    words = re.findall(r"[^\W\d_]+", text.lower())
+    words = re.findall(r"[^\W\d_]+", without_plant_milk(text).lower())
     terms = words + [" ".join(pair) for pair in zip(words, words[1:], strict=False)]
     return sorted({g for t in terms if (g := table.match(t)) in groups and g is not None})
 
