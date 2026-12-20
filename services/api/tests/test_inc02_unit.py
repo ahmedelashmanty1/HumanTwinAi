@@ -7,7 +7,7 @@ from pathlib import Path
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
-from app.catalogue.files import read_meals
+from app.catalogue.files import read_meals, read_reviews
 from app.nutrition.calculator import Item, rounded, summary, totals
 from app.nutrition.fdc_load import Release, parse
 from app.nutrition.names import normalize_name
@@ -134,4 +134,5 @@ def test_catalogue_file_is_valid_and_large_enough() -> None:
             "eg-fatta"} <= ids  # fmt: skip
     legacy = [e for e in entries if e.id.startswith("legacy-")]
     assert len(legacy) == 4 and [e.fixture for e in legacy] == [True, False, False, False]
-    assert all(not e.reviewed for e in entries if e.curator.startswith("Claude Code"))  # drafts until reviewed
+    approved = {r.meal_id for r in read_reviews() if r.decision == "approve"}
+    assert {e.id for e in entries if e.reviewed} <= approved  # nothing is reviewed without a recorded person

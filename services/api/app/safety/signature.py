@@ -59,7 +59,7 @@ _PLANT_MILK = re.compile(r"\b(coconut|soy|soya|almond|oat|rice)\s*milk\b(?!\s+ch
 
 
 def without_plant_milk(name: str) -> str:
-    """ "Coconut milk" holds no milk, and the "grated meat" in its USDA name is coconut. Almond milk chocolate is milk."""
+    """Coconut milk holds no milk, and the "grated meat" in its USDA name is coconut. Almond milk chocolate is milk."""
     name = _PLANT_MILK.sub(r"\1", name)
     return re.sub(r"\bgrated meat\b", "", name) if re.search(r"\bcoconut\b", name, re.IGNORECASE) else name
 

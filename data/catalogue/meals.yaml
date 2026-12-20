@@ -1,4 +1,4 @@
-# HumanTwin meal catalogue v0 (INC-02). Recommendations come only from meals in this file (SDD design rule).
+# HumanTwin meal catalogue (INC-02, extended in INC-08: food from many countries, no pork and no alcohol). Recommendations come only from meals in this file (SDD design rule).
 #
 # Each ingredient names ONE FoodData Central record (fdc_id, nutrients per 100 g) and ONE knowledge-graph entity
 # (`kg`: a name the graph resolves exactly, or a graph id such as FOODON_03316347 when the name is ambiguous).
@@ -8,7 +8,8 @@
 # Status: the grams below are typical home portions drafted by Claude Code for the team to review; they are not taken
 # from a published recipe. Salt is estimated from measured dishes and USDA values: see salt_plan.csv, salt_basis.csv
 # and docs/evaluation/recipe_salt.md (after a change run `python -m app.catalogue.salt`).
-# `reviewed: false` until a team member (or the dietitian) checks the meal and sets it to true.
+# `reviewed` stays false here. A person approves a recipe with `python -m app.catalogue.review`, which records who did
+# it in reviews.csv; the approval ends when the recipe changes. A meal removed from this file is retired, not deleted.
 version: 1
 defaults:
   curator: Claude Code (draft for team review)

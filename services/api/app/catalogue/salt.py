@@ -9,7 +9,7 @@ foods of a meal are salted and on what basis; `salt_basis.csv` gives the sodium 
   usda      the same food in the USDA tables, cooked with salt or canned with salt: brought to that level
   rate      USDA's own assumption for salted cooking, added to foods without such a record
 Salt = the missing sodium / the sodium in table salt, rounded to 0.1 g. A reviewer who changes an amount in meals.yaml
-changes the plan or the basis too, or marks the meal `reviewed: true` (a reviewed amount is never compared).
+changes the plan or the basis too. The amount of an approved recipe (app.catalogue.review) is never compared.
 """
 
 import csv
