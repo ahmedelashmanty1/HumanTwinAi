@@ -99,6 +99,9 @@ class Feedback(Timestamps, Base):
     rating: Mapped[int | None] = mapped_column(Integer)
     comment: Mapped[str | None] = mapped_column(Text)
     event_time: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    # INC-05: a changed answer keeps the old one; the meal logged with "I ate this"
+    replaced_by: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("feedback.feedback_id"))
+    meal_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("meal.meal_id", ondelete="SET NULL"))
 
 
 class Dietitian(Timestamps, Base):

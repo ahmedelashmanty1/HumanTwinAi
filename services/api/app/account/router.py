@@ -26,7 +26,7 @@ from app.jobs import queue
 
 router = APIRouter(prefix="/api/v1", tags=["account"])
 log = logging.getLogger("humantwin.account")
-NOTICE_DATE = "2026-12-19"  # change it whenever the notice in the app or a fact below changes
+NOTICE_DATE = "2026-12-20"  # change it whenever the notice in the app or a fact below changes
 ERRORS: dict[int | str, dict[str, Any]] = {c: {"model": ErrorBody} for c in (401, 403, 429, 503)}
 
 
@@ -34,6 +34,10 @@ class PrivacyOut(BaseModel):
     updated: str = Field(description="Date of this version of the notice")
     photo_analysis: Literal["off", "own_server", "cloud"] = Field(description="Where a meal photo is analysed")
     photo_provider: str | None = Field(description="The outside company that receives photos, if any")
+    sentence_reading: Literal["off", "own_server", "cloud"] = Field(
+        description="Where a quick-add sentence goes when the fixed rules cannot read it"
+    )
+    sentence_provider: str | None = Field(description="The outside company that receives such sentences, if any")
     draft_photo_hours: int = Field(description="Photos of meals never confirmed are deleted after this")
     contact: str | None = Field(description="Who to ask about personal data, or null when the team has not set it")
 
@@ -47,10 +51,13 @@ async def privacy() -> PrivacyOut:
     """The facts of the privacy notice that depend on this server's settings. No sign-in needed."""
     s = get_settings()
     where: dict[str, Literal["off", "own_server", "cloud"]] = {"none": "off", "ollama": "own_server", "groq": "cloud"}
+    reader = s.llm_provider or "none" if s.llm_enabled else "none"
     return PrivacyOut(
         updated=NOTICE_DATE,
         photo_analysis=where[s.meal_analyzer],
         photo_provider="Groq" if s.meal_analyzer == "groq" else None,
+        sentence_reading=where[reader],
+        sentence_provider="Groq" if reader == "groq" else None,
         draft_photo_hours=s.draft_photo_hours,
         contact=s.privacy_contact,
     )

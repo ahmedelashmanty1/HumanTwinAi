@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { Button, Field, FormError, Notice } from '@/components/form';
 import { Card, Page, Txt } from '@/components/ui';
 import { useAuth } from '@/lib/auth';
+import { forgetHealth } from '@/lib/health/sync';
 
 /** Password, then one last question. After it succeeds the app returns to sign-in by itself. */
 export default function DeleteAccountScreen() {
@@ -19,6 +20,7 @@ export default function DeleteAccountScreen() {
     setError(null);
     try {
       await deleteAccount(password);
+      if (user) await forgetHealth(user.user_id).catch(() => {});
     } catch (e) {
       setError(e instanceof Error ? e.message : 'The account could not be deleted.');
       setAsking(false);
@@ -31,8 +33,8 @@ export default function DeleteAccountScreen() {
       <Card>
         <Txt variant="heading">This deletes everything in {user?.email ?? 'your account'}</Txt>
         <Txt variant="bodySmall">
-          Your profile, allergies, conditions, medicines, lab results, goals, meals, photos, twin history and
-          suggestions. It happens at once and nobody can bring it back.
+          Your profile, allergies, conditions, medicines, lab results, goals, meals, photos, daily records, twin history
+          and suggestions. It happens at once and nobody can bring it back.
         </Txt>
       </Card>
       <Field

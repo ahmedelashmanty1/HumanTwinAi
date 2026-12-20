@@ -22,6 +22,7 @@ from app.common.errors import ApiError
 from app.db.models import Allergy, CatalogueMeal, Food
 from app.kg.bridge import AllergenTable, get_allergens, get_kg
 from app.profile.router import health_profile
+from app.safety.signature import mentions
 
 CODE = "allergy_confirmation_needed"
 CONFIRMED = "allergy question answered"  # added to the twin version's reason, so the answer can be traced (NFR11)
@@ -82,6 +83,44 @@ def typed_food(food: Food, links: dict[str, dict[str, str]]) -> ToCheck:
     return ToCheck(food.food_name, [*known, *parts], [*known.values(), *parts], food.food_name)
 
 
+async def _matches(foods: list[ToCheck], groups: list[str], own_words: list[str]) -> dict[int, set[str]]:
+    """Index of each food that may contain an allergen -> the names shown. `own_words` are the allergies as the user
+    wrote them, so "shrimp", which is not a group the graph knows, is still found in "Crustaceans, shrimp"."""
+    kg, table = get_kg(), get_allergens()
+    candidates: list[dict[str, Any]] = [
+        {"predicted_name": f.label, "contains_kg": f.contains_kg, "contains": f.contains} for f in foods
+    ]
+    flags = await asyncio.to_thread(allergy_flags, kg, candidates, groups) if groups and kg.ok else {}
+    hits: dict[int, set[str]] = {}
+    for i, f in enumerate(foods):
+        ids = {x["allergen_id"] for x in flags.get(i, [])} | set(allergens_in_name(table, f.words, groups))
+        names = {table.groups.get(g, g) for g in ids}
+        names |= {w for w in own_words if table.match(w) is None and mentions(w, [f.words])}
+        if names:
+            hits[i] = names
+    return hits
+
+
+async def refuse_new_allergen(db: AsyncSession, user_id: uuid.UUID, food_ids: set[uuid.UUID]) -> None:
+    """For "I ate this" on a suggestion that is out of date: it was checked against the allergies of that moment, and
+    one may have been added since. That form has no allergy question, so the user is sent to the one that has."""
+    _, groups, allergens = await user_allergies(db, user_id)
+    if not allergens:
+        return
+    advice = "If you did eat it, choose not to add it here and enter it in the Log, where the foods are checked first."
+    uncovered = [a for a in allergens if get_allergens().match(a) is None]
+    links = await catalogue_links(db)
+    foods = [typed_food(f, links) for f in (await db.scalars(select(Food).where(Food.food_id.in_(food_ids)))).all()]
+    if hits := await _matches(foods, groups, allergens):
+        found = "; ".join(f"{foods[i].label} ({', '.join(sorted(names))})" for i, names in hits.items())
+        text = f"You have an allergy on file, and this meal may contain it: {found}. "
+    elif uncovered:  # no suggestion is ever released with such an allergy, so it was added later
+        text = f"This meal was not checked for {', '.join(uncovered)}. "
+    else:
+        return
+    raise ApiError(409, "allergen_in_meal", text + advice, "add_to_log")
+
+
 async def require_confirmation(db: AsyncSession, user_id: uuid.UUID, foods: list[ToCheck], confirmed: bool) -> bool:
     """Raise 409 with the question when the user has an allergy and has not answered it for these foods.
 
@@ -94,16 +133,7 @@ async def require_confirmation(db: AsyncSession, user_id: uuid.UUID, foods: list
         return False
     if confirmed:
         return True
-    kg, table = get_kg(), get_allergens()
-    candidates: list[dict[str, Any]] = [
-        {"predicted_name": f.label, "contains_kg": f.contains_kg, "contains": f.contains} for f in foods
-    ]
-    flags = await asyncio.to_thread(allergy_flags, kg, candidates, groups) if groups and kg.ok else {}
-    hits: dict[int, set[str]] = {}
-    for i, f in enumerate(foods):
-        ids = {x["allergen_id"] for x in flags.get(i, [])} | set(allergens_in_name(table, f.words, groups))
-        if ids:
-            hits[i] = {table.groups.get(g, g) for g in ids}
+    hits = await _matches(foods, groups, allergens)
     message = ""
     if hits:
         found = "; ".join(f"{foods[i].label} ({', '.join(sorted(names))})" for i, names in hits.items())

@@ -33,7 +33,16 @@ from app.db.models import Food, FoodItem, Meal, MealAnalysis
 from app.jobs import queue
 from app.kg.bridge import get_allergens, get_kg
 from app.meals.allergy import CONFIRMED, ToCheck, catalogue_links, require_confirmation, typed_food, user_allergies
-from app.meals.router import ERRORS, MealIn, MealItemIn, MealSavedOut, _food_items, _meal_out, _resolve_items
+from app.meals.router import (
+    ERRORS,
+    MealIn,
+    MealItemIn,
+    MealSavedOut,
+    _food_items,
+    _meal_out,
+    _resolve_items,
+    refuse_duplicate,
+)
 from app.media.quality import MAX_BYTES, check_photo
 from app.media.storage import StorageService
 from app.twin.service import Source, record_change
@@ -413,6 +422,8 @@ async def confirm(
         by_hand = {f.food_id: f for i, f, _, _ in _photo_items(resolved) if i.candidate_index is None}
         foods += [typed_food(f, links) for f in by_hand.values()]
         asked = await require_confirmation(db, me.user_id, foods, body.allergy_confirmed)
+        if not body.confirm_new:
+            await refuse_duplicate(db, me.user_id, body.meal_time, {i.food_id for i in body.items})
         meal.meal_time, meal.local_date, meal.meal_type = body.meal_time, body.meal_time.date(), body.meal_type
         meal.entry_time, meal.confirmation_status = datetime.now(UTC), "confirmed"
         food_items: list[FoodItem] = _food_items(meal, resolved)

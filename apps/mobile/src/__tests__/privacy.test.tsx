@@ -8,6 +8,7 @@ import { privacySections } from '@/lib/privacy';
 
 const mockDelete = jest.fn<(password: string) => Promise<void>>();
 jest.mock('expo-router', () => ({ useRouter: () => ({ back: jest.fn() }) }));
+jest.mock('@/lib/health/sync', () => ({ forgetHealth: jest.fn(async () => undefined) }));
 jest.mock('@/lib/auth', () => ({
   useAuth: () => ({ user: { email: 'sara@example.com' }, deleteAccount: mockDelete }),
 }));
@@ -16,6 +17,8 @@ const facts: Privacy = {
   updated: '2026-12-19',
   photo_analysis: 'own_server',
   photo_provider: null,
+  sentence_reading: 'off',
+  sentence_provider: null,
   draft_photo_hours: 24,
   contact: null,
 };
@@ -31,6 +34,11 @@ describe('privacy notice', () => {
     const cloud = text({ ...facts, photo_analysis: 'cloud', photo_provider: 'Groq' });
     expect(cloud).toContain('sent to Groq');
     expect(cloud).not.toContain('not sent to another company');
+  });
+
+  it('says where quick-add sentences go', () => {
+    expect(text(facts)).toContain('read by fixed rules');
+    expect(text({ ...facts, sentence_reading: 'cloud', sentence_provider: 'Groq' })).toContain('is sent to Groq');
   });
 
   it('shows the contact, or says that it is missing', () => {

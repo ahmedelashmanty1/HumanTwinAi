@@ -14,6 +14,14 @@ const PHOTO_ANALYSIS: Record<Privacy['photo_analysis'], (p: Privacy) => string> 
     `To suggest foods, a smaller copy of your photo is sent to ${p.photo_provider ?? 'an outside company'}, which may process it outside Egypt under its own terms. Your name, email and health records are not sent with it.`,
 };
 
+const SENTENCES: Record<Privacy['sentence_reading'], (p: Privacy) => string> = {
+  off: () => 'Sentences you type in quick add are read by fixed rules on the team’s server.',
+  own_server: () =>
+    'Sentences you type in quick add are read on the team’s own server, by fixed rules or a language model. They are not sent to another company.',
+  cloud: (p) =>
+    `A quick-add sentence that the fixed rules cannot read is sent to ${p.sentence_provider ?? 'an outside company'}, which may process it outside Egypt under its own terms. Only the sentence is sent, so do not write names in it.`,
+};
+
 export function privacySections(p: Privacy): PrivacySection[] {
   return [
     {
@@ -21,6 +29,7 @@ export function privacySections(p: Privacy): PrivacySection[] {
       lines: [
         'Your account: name, email and a protected form of your password. Nobody can read the password itself.',
         'What you enter: date of birth, height, weight, allergies, health conditions, medicines, lab results, goals, food preferences and meals.',
+        'Daily records you add: sleep, steps, exercise, weight, stress, energy, symptoms and routines, and your answers to suggestions.',
         'What the app makes from it: the versions of your twin, meal suggestions and the checks behind them.',
         'Technical records: when you signed in or out, and for about a minute your network address, to stop password guessing.',
       ],
@@ -41,6 +50,13 @@ export function privacySections(p: Privacy): PrivacySection[] {
       ],
     },
     {
+      title: 'Quick add and phone health data',
+      lines: [
+        SENTENCES[p.sentence_reading](p),
+        'Steps, sleep, exercise and weight are read from your phone’s health app only if you connect it. You can stop it at any time, and the app never writes to it.',
+      ],
+    },
+    {
       title: 'How long it is kept',
       lines: [
         'Until you delete your account.',
@@ -51,6 +67,7 @@ export function privacySections(p: Privacy): PrivacySection[] {
       title: 'Deleting your data',
       lines: [
         'Deleting your account removes your records, photos, twin history and suggestions at once. It cannot be undone.',
+        'Data in your phone’s own health app is not touched.',
         'What stays is one entry saying that an account was deleted, without your name, email or any ID.',
         'The app makes no backups in this version, so there are no older copies to clear.',
       ],

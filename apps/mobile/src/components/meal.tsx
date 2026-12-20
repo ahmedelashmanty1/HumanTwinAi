@@ -356,6 +356,7 @@ export function MealForm({
       meal_type: mealType,
       items: body,
       allergy_confirmed: allergyConfirmed,
+      confirm_new: false,
     });
   };
 

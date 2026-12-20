@@ -5,7 +5,20 @@ from datetime import date, datetime
 from decimal import Decimal
 from typing import Any
 
-from sqlalchemy import Boolean, Date, DateTime, ForeignKey, Integer, Numeric, String, Text, UniqueConstraint, func
+from sqlalchemy import (
+    Boolean,
+    Date,
+    DateTime,
+    ForeignKey,
+    Index,
+    Integer,
+    Numeric,
+    String,
+    Text,
+    UniqueConstraint,
+    func,
+    text,
+)
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -13,6 +26,7 @@ from app.db.base import Base, Timestamps, uuid_pk
 from app.db.models.enums import (
     ANALYSIS_STATUSES,
     CONFIRMATION_STATUSES,
+    DAILY_RECORD_TYPES,
     MEAL_SOURCES,
     MEAL_TYPES,
     MEDICATION_MATCH,
@@ -64,7 +78,19 @@ class FoodItem(Timestamps, Base):
 
 class DailyRecord(Timestamps, Base):
     __tablename__ = "daily_record"
-    __table_args__ = (one_of("confirmation_status", CONFIRMATION_STATUSES),)
+    __table_args__ = (
+        one_of("confirmation_status", CONFIRMATION_STATUSES),
+        one_of("record_type", DAILY_RECORD_TYPES),
+        Index("ix_daily_record_user_day", "user_id", "local_date"),
+        Index(  # one device event counts once (FR38); corrected versions keep the id
+            "uq_daily_record_external",
+            "user_id",
+            "source",
+            "external_id",
+            unique=True,
+            postgresql_where=text("external_id IS NOT NULL AND replaced_by IS NULL"),
+        ),
+    )
 
     record_id: Mapped[uuid_pk]
     user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("user.user_id", ondelete="CASCADE"), index=True)
@@ -78,6 +104,16 @@ class DailyRecord(Timestamps, Base):
     is_estimated: Mapped[bool] = mapped_column(Boolean, default=False)
     estimation_method: Mapped[str | None] = mapped_column(Text)
     replaced_by: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("daily_record.record_id"))  # MVP ext.
+    # INC-05
+    label: Mapped[str | None] = mapped_column(String(100))  # exercise, symptom or routine name; activity level
+    end_time: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))  # sleep and timed exercise
+    local_date: Mapped[date | None] = mapped_column(Date)  # the day it counts on; a night counts on the wake-up day
+    parent_id: Mapped[uuid.UUID | None] = mapped_column(  # an estimate points to the record it was made from
+        ForeignKey("daily_record.record_id", ondelete="CASCADE")
+    )
+    detail: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
+    deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))  # deletion keeps the record
+    external_id: Mapped[str | None] = mapped_column(String(200))  # the phone's id of an imported record (FR38)
 
 
 class Drug(Base):

@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { View } from 'react-native';
 
 import { Button, FormError, Pill, SavedNote } from '@/components/form';
-import { DeclaredEditor } from '@/components/profile';
+import { Conflicts, DeclaredEditor } from '@/components/profile';
 import { Card, Page, Txt } from '@/components/ui';
 import { useProfile, useSaveProfile } from '@/lib/queries';
 import { space } from '@/theme/tokens';
@@ -23,6 +23,7 @@ function AllergiesEditor({ saved }: { saved: Profile }) {
 
   return (
     <Page>
+      <Conflicts profile={saved} />
       <Card testID="allergy-status">
         <Txt variant="heading">Saved now</Txt>
         {saved.allergies_declared === 'unknown' ? <Pill text="Unknown: not answered yet" tone="warn" /> : null}

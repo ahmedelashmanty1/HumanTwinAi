@@ -61,6 +61,9 @@ export default function MealScreen() {
         <Txt variant="caption">{m.local_date}</Txt>
         <StatusPill status={m.status} />
         {m.source === 'photo' ? <Txt variant="caption">From a photo; foods and grams confirmed by you.</Txt> : null}
+        {m.source === 'recommendation' ? (
+          <Txt variant="caption">From a suggestion you said you ate, with the portions it showed.</Txt>
+        ) : null}
         <TotalsSummary totals={m.totals} testID="meal-totals" />
       </Card>
       <Card>

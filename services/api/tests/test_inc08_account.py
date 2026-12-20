@@ -152,7 +152,7 @@ def full_account(client: TestClient) -> dict[str, Any]:
     meal = ok(client.post("/api/v1/meals", headers=h | key(), json=body))["meal"]["meal_id"]
     ok(client.put(f"/api/v1/meals/{meal}", headers=h | key(), json=body))  # history: a replaced record
     confirmed, draft = (ok(client.post("/api/v1/photo-meals", headers=h | key()))["draft_id"] for _ in range(2))
-    ok(client.post(f"/api/v1/photo-meals/{confirmed}/confirm", headers=h | key(), json=body))
+    ok(client.post(f"/api/v1/photo-meals/{confirmed}/confirm", headers=h | key(), json=body | {"confirm_new": True}))
     rec = ok(client.post("/api/v1/recommendations", headers=h | key(), json={
         "meal_type": "lunch", "local_time": datetime.now(UTC).isoformat()}))["recommendation_id"]  # fmt: skip
     ok(client.post("/api/v1/medications", headers=h | key(), json={"name": "marker-medicine"}))
@@ -284,3 +284,16 @@ def test_privacy_facts_follow_the_settings(
     assert (facts["photo_analysis"], facts["photo_provider"]) == (where, provider)
     assert facts["draft_photo_hours"] == get_settings().draft_photo_hours
     assert date.fromisoformat(facts["updated"])
+
+
+@pytest.mark.parametrize(
+    ("enabled", "provider", "where", "company"),
+    [(False, "groq", "off", None), (True, "ollama", "own_server", None), (True, "groq", "cloud", "Groq")],
+)
+def test_privacy_facts_say_where_quick_add_sentences_go(
+    client: TestClient, monkeypatch: pytest.MonkeyPatch, enabled: bool, provider: str, where: str, company: str | None
+) -> None:
+    monkeypatch.setattr(get_settings(), "llm_enabled", enabled)
+    monkeypatch.setattr(get_settings(), "llm_provider", provider)
+    facts = client.get("/api/v1/privacy").json()
+    assert (facts["sentence_reading"], facts["sentence_provider"]) == (where, company)

@@ -18,6 +18,7 @@ from app.core.config import get_settings
 from app.db.models import AgentResult, Recommendation, RecommendedItem, TwinState
 from app.jobs import queue
 from app.nutrition.schemas import TotalsOut
+from app.recommend.feedback import FeedbackOut, current_feedback, feedback_out
 from app.recommend.service import finish_incomplete
 from app.twin.service import get_twin, latest_state
 
@@ -112,6 +113,19 @@ class ConsideredOut(BaseModel):
     reason: str
 
 
+class LifestyleRecordOut(BaseModel):
+    kind: str
+    date: date
+    text: str
+    use: str | None = None
+
+
+class LifestyleOut(BaseModel):
+    used: list[LifestyleRecordOut]
+    recorded_not_used: list[LifestyleRecordOut]
+    unavailable: list[str]
+
+
 class RecommendationOut(BaseModel):
     recommendation_id: uuid.UUID
     status: Status
@@ -131,6 +145,8 @@ class RecommendationOut(BaseModel):
     references: list[ReferenceOut]
     timing: list[TimingOut]
     considered: list[ConsideredOut]
+    lifestyle: LifestyleOut | None = Field(description="Lifestyle records of the last 7 days (FR27)")
+    feedback: FeedbackOut | None = Field(description="The user's current answer")
     sources: list[CitedSourceOut]
 
 
@@ -160,6 +176,7 @@ async def _out(db: AsyncSession, rec: Recommendation) -> RecommendationOut:
         )
         or {}
     )
+    answer = await current_feedback(db, rec.recommendation_id)
     used = rec.model_config_used or {}
     request = used["request"]
     return RecommendationOut(
@@ -174,7 +191,8 @@ async def _out(db: AsyncSession, rec: Recommendation) -> RecommendationOut:
         ],
         reasons=result.get("reasons", []), limitations=result.get("limitations", []),
         references=result.get("references", []), timing=result.get("timing", []),
-        considered=result.get("considered", []), sources=result.get("sources", []),
+        considered=result.get("considered", []), lifestyle=result.get("lifestyle"),
+        feedback=feedback_out(answer) if answer else None, sources=result.get("sources", []),
     )  # fmt: skip
 
 

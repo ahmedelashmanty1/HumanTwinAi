@@ -62,6 +62,17 @@ export type Recommendation = S["RecommendationOut"];
 export type RecommendationCheck = S["CheckOut"];
 export type Privacy = S["PrivacyOut"];
 export type RecommendationAsk = S["AskIn"];
+export type DailyRecord = S["RecordOut"];
+export type DailyRecordDetail = S["RecordDetailOut"];
+export type DailyRecordIn = S["RecordsIn"]["records"][number];
+export type Exercise = S["ExerciseOut"];
+export type Feedback = S["FeedbackOut"];
+export type FeedbackIn = S["FeedbackIn"];
+export type Progress = S["ProgressOut"];
+export type ProgressDay = S["DayProgressOut"];
+export type QuickAdd = S["QuickAddOut"];
+export type HealthImport = S["ImportIn"];
+export type HealthImportResult = S["ImportOut"];
 
 export function createApiClient(baseUrl: string, fetchImpl?: typeof fetch) {
   return createClient<paths>({

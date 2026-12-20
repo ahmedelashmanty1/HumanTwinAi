@@ -4,11 +4,12 @@ import { Pressable } from 'react-native';
 import { ApiStatusCard } from '@/components/ApiStatusCard';
 import { Button, Pill } from '@/components/form';
 import { TotalsSummary } from '@/components/meal';
+import { QuickAdd, RecordRow } from '@/components/records';
 import { Card, Screen, Txt } from '@/components/ui';
 import { useHealth } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
 import { localDate } from '@/lib/meals';
-import { useNutritionDays, useProfile } from '@/lib/queries';
+import { useDailyRecords, useNutritionDays, useProfile } from '@/lib/queries';
 import { colors, minTouch } from '@/theme/tokens';
 
 function TwinCard() {
@@ -74,6 +75,32 @@ function TodayTotals() {
   );
 }
 
+function TodayRecords() {
+  const router = useRouter();
+  const today = localDate(new Date());
+  const records = useDailyRecords(today, today);
+  return (
+    <Card testID="today-records">
+      <Txt variant="heading">Today’s records</Txt>
+      {records.error ? <Txt variant="bodySmall">{records.error.message}</Txt> : null}
+      {records.data?.length === 0 ? <Txt variant="bodySmall">No sleep, activity or weight recorded today.</Txt> : null}
+      {records.data?.map((r) => (
+        <RecordRow
+          key={r.record_id}
+          record={r}
+          onPress={() => router.push({ pathname: '/records/[id]', params: { id: r.record_id } })}
+        />
+      ))}
+      <Button
+        testID="open-progress"
+        title="See your progress"
+        kind="secondary"
+        onPress={() => router.push('/progress')}
+      />
+    </Card>
+  );
+}
+
 export default function TodayScreen() {
   const health = useHealth();
   const { user } = useAuth();
@@ -82,7 +109,9 @@ export default function TodayScreen() {
       title={user ? `Hello, ${user.name.split(' ')[0]}` : 'Today'}
       subtitle="Your twin, today's totals and your next meal.">
       <TwinCard />
+      <QuickAdd />
       <TodayTotals />
+      <TodayRecords />
       <ApiStatusCard
         health={health.data}
         isLoading={health.isLoading}

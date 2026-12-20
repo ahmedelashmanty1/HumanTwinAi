@@ -75,12 +75,28 @@ class Dri:
     def highest_energy_need(
         self, age: int | None, sex: str | None, height_cm: float | None, weight_kg: float | None
     ) -> tuple[float, EnergyEquation] | None:
-        """The largest Estimated Energy Requirement over every activity level (activity is not recorded yet), and over
-        both equations when sex is not recorded as male or female. Adults only."""
+        """The largest Estimated Energy Requirement over every activity level (one recorded day is not a usual
+        level), and over both equations when sex is not recorded as male or female. Adults only."""
         if age is None or age < EER_MIN_AGE or height_cm is None or weight_kg is None:
             return None
         usable = [e for e in self.equations if sex not in ("male", "female") or e.sex == sex]
         return max(((e.kcal(age, height_cm, weight_kg), e) for e in usable), key=lambda x: x[0])
+
+    def energy_need_range(
+        self, age: int | None, sex: str | None, height_cm: float | None, weight_kg: float | None, level: str | None
+    ) -> tuple[float, float, EnergyEquation] | None:
+        """Lowest and highest Estimated Energy Requirement for this person at one activity level, or over all levels
+        when none is recorded; over both equations when sex is not recorded as male or female. Adults only."""
+        if age is None or age < EER_MIN_AGE or height_cm is None or weight_kg is None:
+            return None
+        usable = [
+            e for e in self.equations
+            if (sex not in ("male", "female") or e.sex == sex) and (level is None or e.activity == level)
+        ]  # fmt: skip
+        if not usable:
+            return None
+        needs = [e.kcal(age, height_cm, weight_kg) for e in usable]
+        return min(needs), max(needs), usable[0]
 
 
 def _num(raw: str) -> float | None:

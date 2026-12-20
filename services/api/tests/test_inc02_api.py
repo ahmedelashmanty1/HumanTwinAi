@@ -425,3 +425,19 @@ meals:
     assert any("'dragon fruit pie' does not resolve" in r for r in unresolved)
     assert any("'onion' is ambiguous" in r and "FOODON_" in r for r in unresolved)
     assert any("meal_types" in r for r in reasons["test-bad-type"])
+
+
+def test_the_same_meal_at_the_same_time_is_saved_twice_only_after_the_user_confirms(
+    client: TestClient, user: dict[str, Any]
+) -> None:
+    body = {"items": items(client, user, (RICE, 150), (LENTILS, 100)), "meal_time": when(minutes_ago=200)}
+    assert add(client, user, body).status_code == 201
+    version = twin_version(client, user)
+    again = body | {"items": items(client, user, (LENTILS, 120), (RICE, 150)), "meal_time": when(minutes_ago=190)}
+    k = key()
+    r = add(client, user, again, k)
+    assert (r.status_code, r.json()["code"]) == (409, "duplicate_meal")
+    assert twin_version(client, user) == version
+    assert add(client, user, again | {"confirm_new": True}, k).status_code == 201  # the same form, now answered
+    assert add(client, user, body | {"items": items(client, user, (RICE, 150))}).status_code == 201  # other foods
+    assert add(client, user, body | {"meal_time": when(minutes_ago=300)}).status_code == 201  # another time

@@ -3,6 +3,7 @@
 import os
 import subprocess
 import sys
+import threading
 from collections.abc import Iterator
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -65,7 +66,7 @@ def saved_meals(client: TestClient, user: dict[str, Any]) -> list[Any]:
 
 @pytest.mark.parametrize(
     ("allergy", "fdc", "shown"),
-    [("peanut", PEANUT_BUTTER, "Peanut"), ("wheat", PITA, "Wheat"), ("egg", EGGS, "Egg")],
+    [("peanut", PEANUT_BUTTER, "Peanut"), ("wheat", PITA, "Wheat"), ("egg", EGGS, "Egg"), ("pita", PITA, "pita")],
 )
 def test_a_typed_food_with_the_allergen_is_named_and_not_saved(
     client: TestClient, user: dict[str, Any], allergy: str, fdc: str, shown: str
@@ -143,3 +144,46 @@ def test_a_food_added_by_hand_to_a_photo_meal_is_asked_about(client: TestClient,
     assert "(Peanut)" in r.json()["message"]
     ok = client.post(url, json=body | {"allergy_confirmed": True}, headers=user["headers"] | key())
     assert ok.status_code == 200, ok.text
+
+
+def test_the_allergy_question_comes_before_the_duplicate_question(client: TestClient, user: dict[str, Any]) -> None:
+    allergic_to(client, user, "peanut")
+    body = meal(client, user, PEANUT_BUTTER)
+    assert post(client, user, body | {"allergy_confirmed": True}).status_code == 201
+    k = key()  # the same plate again: both questions apply, one after the other, with one key
+    assert post(client, user, body, k).json()["code"] == "allergy_confirmation_needed"
+    assert post(client, user, body | {"allergy_confirmed": True}, k).json()["code"] == "duplicate_meal"
+    assert post(client, user, body | {"confirm_new": True}, k).json()["code"] == "allergy_confirmation_needed"
+    assert post(client, user, body | {"allergy_confirmed": True, "confirm_new": True}, k).status_code == 201
+    assert len(saved_meals(client, user)) == 2
+
+
+@pytest.mark.parametrize("allergy", ["crustacean shellfish", "shrimp", "kiwi"])  # a group, own words, not covered
+def test_an_old_suggestion_with_a_new_allergen_is_not_logged(
+    client: TestClient, user: dict[str, Any], monkeypatch: pytest.MonkeyPatch, allergy: str
+) -> None:
+    from app.jobs import queue
+    from app.recommend import job
+
+    def now(func_path: str, job_id: str, timeout_s: int, **kwargs: Any) -> None:
+        t = threading.Thread(target=job.run_recommendation, kwargs=kwargs)
+        t.start()
+        t.join()
+
+    monkeypatch.setattr(queue, "enqueue", now)
+    h = user["headers"]
+    profile = {"date_of_birth": "1996-05-01", "sex": "female", "allergies": {"declared": "none"},
+               "preferences": {"like": ["shrimp"]}}  # fmt: skip
+    assert client.put("/api/v1/profile", json=profile, headers=h).status_code == 200
+    at = datetime.now(UTC).isoformat()
+    ask = {"meal_type": "lunch", "local_time": at}
+    rec = client.post("/api/v1/recommendations", json=ask, headers=h | key()).json()["recommendation_id"]
+    shown = client.get(f"/api/v1/recommendations/{rec}", headers=h).json()
+    assert shown["status"] == "RELEASED" and "shrimp" in shown["meal"]["name"].lower(), shown["message"]
+
+    allergic_to(client, user, allergy)
+    url, answer = f"/api/v1/recommendations/{rec}/feedback", {"answer": "followed", "at": at, "add_to_log": True}
+    r = client.post(url, json=answer, headers=h | key())
+    assert (r.status_code, r.json()["code"]) == (409, "allergen_in_meal"), r.text
+    assert saved_meals(client, user) == []
+    assert client.post(url, json=answer | {"add_to_log": False}, headers=h | key()).status_code == 201

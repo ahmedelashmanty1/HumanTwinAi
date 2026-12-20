@@ -67,7 +67,6 @@ class Context:
     rejected: frozenset[uuid.UUID] = frozenset()  # rejected by a dietitian
     offered: frozenset[uuid.UUID] = frozenset()  # already shown in this "another option" chain
     recent: frozenset[uuid.UUID] = frozenset()  # suggested in the last days
-    lifestyle_records: Mapping[str, int] = field(default_factory=dict)
 
 
 @dataclass

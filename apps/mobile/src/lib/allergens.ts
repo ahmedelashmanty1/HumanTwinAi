@@ -23,3 +23,10 @@ export function classifyAllergy(name: string, groups: AllergenGroup[]): AllergyP
   const group = groups.find((g) => g.aliases.includes(key)) ?? null;
   return { name, group };
 }
+
+/** A group whose name contains what was typed ("shellfish", "nuts"): offered as a question, never applied. */
+export function nearGroup(name: string, groups: AllergenGroup[]): AllergenGroup | null {
+  const key = normalizeName(name);
+  if (key.length < 3) return null;
+  return groups.find((g) => normalizeName(g.name).split(' ').includes(key)) ?? null;
+}

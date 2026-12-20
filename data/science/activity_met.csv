@@ -1,0 +1,17 @@
+key,label,code,met,description,age_min,age_max,report,doi,verified_at,verified_on
+walking_slow,"Walking, slow",17152,2.8,"Walking, 2.0 to 2.4 mph, level, slow pace, firm surface",19,59,2024 Adult Compendium of Physical Activities,10.1016/j.jshs.2023.10.010,https://pacompendium.com/walking/,2026-12-19
+walking,Walking,17190,3.8,"Walking, 2.8 to 3.4 mph, level, moderate pace, firm surface",19,59,2024 Adult Compendium of Physical Activities,10.1016/j.jshs.2023.10.010,https://pacompendium.com/walking/,2026-12-19
+walking_brisk,"Walking, brisk",17200,4.8,"Walking, 3.5 to 3.9 mph, level, brisk, firm surface, walking for exercise",19,59,2024 Adult Compendium of Physical Activities,10.1016/j.jshs.2023.10.010,https://pacompendium.com/walking/,2026-12-19
+jogging,Jogging,12020,7.5,"Jogging, general, self-selected pace",19,59,2024 Adult Compendium of Physical Activities,10.1016/j.jshs.2023.10.010,https://pacompendium.com/running/,2026-12-19
+running,Running,12150,8.0,Running (Taylor Code 200),19,59,2024 Adult Compendium of Physical Activities,10.1016/j.jshs.2023.10.010,https://pacompendium.com/running/,2026-12-19
+cycling_easy,"Cycling, easy",01015,4.3,"Bicycling, self-selected easy pace",19,59,2024 Adult Compendium of Physical Activities,10.1016/j.jshs.2023.10.010,https://pacompendium.com/bicycling/,2026-12-19
+cycling,Cycling,01014,7.0,"Bicycling, general",19,59,2024 Adult Compendium of Physical Activities,10.1016/j.jshs.2023.10.010,https://pacompendium.com/bicycling/,2026-12-19
+swimming,Swimming,18310,6.0,"Swimming, leisurely, not lap swimming, general",19,59,2024 Adult Compendium of Physical Activities,10.1016/j.jshs.2023.10.010,https://pacompendium.com/water-activities/,2026-12-19
+gym,Gym workout,02060,5.5,"Health club exercise, general (Taylor Code 160)",19,59,2024 Adult Compendium of Physical Activities,10.1016/j.jshs.2023.10.010,https://pacompendium.com/conditioning-exercise/,2026-12-19
+weights,Weight training,02054,3.5,"Resistance (weight) training, multiple exercises, 8-15 reps at varied resistance",19,59,2024 Adult Compendium of Physical Activities,10.1016/j.jshs.2023.10.010,https://pacompendium.com/conditioning-exercise/,2026-12-19
+home_exercise,Home exercise,02064,3.8,"Home exercise, general",19,59,2024 Adult Compendium of Physical Activities,10.1016/j.jshs.2023.10.010,https://pacompendium.com/conditioning-exercise/,2026-12-19
+aerobics,Aerobics class,02000,7.3,"Aerobic, general",19,59,2024 Adult Compendium of Physical Activities,10.1016/j.jshs.2023.10.010,https://pacompendium.com/conditioning-exercise/,2026-12-19
+yoga,Yoga,02175,2.3,"Yoga, General",19,59,2024 Adult Compendium of Physical Activities,10.1016/j.jshs.2023.10.010,https://pacompendium.com/conditioning-exercise/,2026-12-19
+football,Football (soccer),15610,7.0,"Soccer, casual, general (Taylor Code 540)",19,59,2024 Adult Compendium of Physical Activities,10.1016/j.jshs.2023.10.010,https://pacompendium.com/sports/,2026-12-19
+basketball,Basketball,15055,7.5,"Basketball, general",19,59,2024 Adult Compendium of Physical Activities,10.1016/j.jshs.2023.10.010,https://pacompendium.com/sports/,2026-12-19
+tennis,Tennis,15675,6.8,"Tennis, general, moderate effort",19,59,2024 Adult Compendium of Physical Activities,10.1016/j.jshs.2023.10.010,https://pacompendium.com/sports/,2026-12-19

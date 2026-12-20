@@ -9,6 +9,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app import __version__
 from app.account.router import router as account_router
+from app.assistant.router import router as quick_add_router
 from app.auth.router import router as auth_router
 from app.catalogue.router import router as catalogue_router
 from app.common.errors import install_error_handlers
@@ -22,7 +23,11 @@ from app.meals.photo import router as photo_router
 from app.meals.router import router as meals_router
 from app.nutrition.router import router as foods_router
 from app.profile.router import router as profile_router
+from app.progress.router import router as progress_router
+from app.recommend.feedback import router as feedback_router
 from app.recommend.router import router as recommend_router
+from app.records.daily import router as daily_router
+from app.records.health_import import router as health_import_router
 from app.records.medications import router as medications_router
 from app.twin.router import router as twin_router
 
@@ -56,12 +61,17 @@ def create_app() -> FastAPI:
     app.include_router(account_router)
     app.include_router(profile_router)
     app.include_router(medications_router)
+    app.include_router(daily_router)
+    app.include_router(health_import_router)
+    app.include_router(quick_add_router)
+    app.include_router(progress_router)
     app.include_router(foods_router)
     app.include_router(meals_router)
     app.include_router(photo_router)
     app.include_router(catalogue_router)
     app.include_router(twin_router)
     app.include_router(recommend_router)
+    app.include_router(feedback_router)
     app.include_router(jobs_router)
     return app
 

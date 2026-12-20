@@ -3,9 +3,10 @@ import { useMemo } from 'react';
 
 import { Button } from '@/components/form';
 import { MealCard, TotalsSummary } from '@/components/meal';
-import { Card, ComingSoon, Screen, Txt } from '@/components/ui';
+import { RecordRow } from '@/components/records';
+import { Card, Screen, Txt } from '@/components/ui';
 import { localDate } from '@/lib/meals';
-import { useMeals, useNutritionDays } from '@/lib/queries';
+import { useDailyRecords, useMeals, useNutritionDays } from '@/lib/queries';
 
 const DAYS = 7;
 
@@ -24,34 +25,57 @@ export default function LogScreen() {
   }, []);
   const meals = useMeals(start, end);
   const days = useNutritionDays(start, end);
+  const records = useDailyRecords(start, end);
+  const loaded = !!meals.data && !!days.data && !!records.data;
+  const dates = [
+    ...new Set([...(days.data?.days ?? []).map((d) => d.date), ...(records.data ?? []).map((r) => r.local_date)]),
+  ].sort((a, b) => b.localeCompare(a));
+  const error = meals.error ?? days.error ?? records.error;
 
   return (
-    <Screen title="Log" subtitle="Meals you entered, with nutrients from USDA FoodData Central and their edit history.">
+    <Screen title="Log" subtitle="Your meals and daily records, with their edit history.">
       <Button testID="photo-meal" title="Photograph a meal" onPress={() => router.push('/meals/photo')} />
       <Button testID="add-meal" title="Add a meal by hand" kind="secondary" onPress={() => router.push('/meals/add')} />
-      {meals.isLoading ? <Txt variant="bodySmall">Loading…</Txt> : null}
-      {meals.error ? <Txt variant="bodySmall">{meals.error.message}</Txt> : null}
-      {meals.data && meals.data.length === 0 ? (
+      <Button
+        testID="add-record"
+        title="Add sleep, activity, weight…"
+        kind="secondary"
+        onPress={() => router.push('/records/add')}
+      />
+      {!loaded && !error ? <Txt variant="bodySmall">Loading…</Txt> : null}
+      {error ? <Txt variant="bodySmall">{error.message}</Txt> : null}
+      {loaded && dates.length === 0 ? (
         <Card>
-          <Txt variant="bodySmall">No meals in the last {DAYS} days yet.</Txt>
+          <Txt variant="bodySmall">Nothing recorded in the last {DAYS} days yet.</Txt>
         </Card>
       ) : null}
-      {days.data?.days.map((d) => (
-        <Card key={d.date} testID={`day-${d.date}`}>
-          <Txt variant="heading">{dayTitle(d.date, end, yesterday)}</Txt>
-          <TotalsSummary totals={d.totals} />
-          {meals.data
-            ?.filter((m) => m.local_date === d.date)
-            .map((m) => (
-              <MealCard
-                key={m.meal_id}
-                meal={m}
-                onPress={() => router.push({ pathname: '/meals/[id]', params: { id: m.meal_id } })}
-              />
-            ))}
-        </Card>
-      ))}
-      <ComingSoon what="Activity, sleep and weight" increment="Increment 5" />
+      {dates.map((date) => {
+        const day = days.data?.days.find((d) => d.date === date);
+        return (
+          <Card key={date} testID={`day-${date}`}>
+            <Txt variant="heading">{dayTitle(date, end, yesterday)}</Txt>
+            {day ? <TotalsSummary totals={day.totals} /> : null}
+            {meals.data
+              ?.filter((m) => m.local_date === date)
+              .map((m) => (
+                <MealCard
+                  key={m.meal_id}
+                  meal={m}
+                  onPress={() => router.push({ pathname: '/meals/[id]', params: { id: m.meal_id } })}
+                />
+              ))}
+            {records.data
+              ?.filter((r) => r.local_date === date)
+              .map((r) => (
+                <RecordRow
+                  key={r.record_id}
+                  record={r}
+                  onPress={() => router.push({ pathname: '/records/[id]', params: { id: r.record_id } })}
+                />
+              ))}
+          </Card>
+        );
+      })}
     </Screen>
   );
 }

@@ -8,6 +8,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
 
 import { AuthProvider, useAuth } from '@/lib/auth';
+import { useAutoHealthSync } from '@/lib/health/sync';
 import { colors, fonts } from '@/theme/tokens';
 
 SplashScreen.preventAutoHideAsync();
@@ -41,6 +42,7 @@ export default function RootLayout() {
 /** Signed-out users see only sign-in, sign-up and the connection check; everything else needs an account. */
 function Routes() {
   const { status } = useAuth();
+  useAutoHealthSync();
   if (status === 'loading') return null;
   const signedIn = status === 'signedIn';
   return (
@@ -72,6 +74,10 @@ function Routes() {
         <Stack.Screen name="meals/photo" options={{ title: 'Meal from a photo' }} />
         <Stack.Screen name="meals/[id]" options={{ title: 'Meal' }} />
         <Stack.Screen name="delete-account" options={{ title: 'Delete my account' }} />
+        <Stack.Screen name="records/add" options={{ title: 'Add a record' }} />
+        <Stack.Screen name="records/[id]" options={{ title: 'Record' }} />
+        <Stack.Screen name="phone-health" options={{ title: 'Phone health data' }} />
+        <Stack.Screen name="progress" options={{ title: 'Progress' }} />
         <Stack.Screen name="twin/history" options={{ title: 'Twin history' }} />
       </Stack.Protected>
       {/* In a folder on purpose: a top-level "privacy" route became the landing page for signed-out people. */}

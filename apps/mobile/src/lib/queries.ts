@@ -1,6 +1,8 @@
 /** Data hooks for the profile, medications and twin. Every change refreshes the profile and the twin. */
 import {
   newIdempotencyKey,
+  type DailyRecordIn,
+  type FeedbackIn,
   type GoalIn,
   type LabIn,
   type MealIn,
@@ -32,6 +34,8 @@ export const keys = {
   photo: (id: string) => ['photo', id] as const,
   analyzer: ['photo', 'analyzer'] as const,
   recommendations: ['recommendations'] as const,
+  records: ['records'] as const,
+  progress: ['progress'] as const,
 };
 
 /** Facts of the privacy notice that depend on the server's settings. Works signed out too. */
@@ -78,7 +82,7 @@ export async function lookupMedication(name: string, route: MedicationIn['route'
   return unwrap(await api.GET('/api/v1/medications/lookup', { params: { query: { name, route } } }));
 }
 
-function useRefreshAfterChange() {
+export function useRefreshAfterChange() {
   const qc = useQueryClient();
   return () =>
     Promise.all([
@@ -87,6 +91,8 @@ function useRefreshAfterChange() {
       qc.invalidateQueries({ queryKey: keys.medications }),
       qc.invalidateQueries({ queryKey: keys.meals }),
       qc.invalidateQueries({ queryKey: keys.nutrition }),
+      qc.invalidateQueries({ queryKey: keys.records }),
+      qc.invalidateQueries({ queryKey: keys.progress }),
       qc.invalidateQueries({ queryKey: keys.recommendations }), // a change can make the last one outdated
     ]);
 }
@@ -342,5 +348,90 @@ export function useAnotherOption() {
         }),
       ),
     onSuccess: (rec) => client.setQueryData(keys.recommendations, rec),
+  });
+}
+
+// ---- Daily records, feedback and progress (INC-05) ----
+
+export function useExercises() {
+  return useQuery({
+    queryKey: ['exercises'] as const,
+    staleTime: Infinity, // reference data
+    queryFn: async () => unwrap(await api.GET('/api/v1/daily-records/exercises')),
+  });
+}
+
+export function useDailyRecords(start: string, end: string) {
+  return useQuery({
+    queryKey: [...keys.records, 'list', start, end] as const,
+    queryFn: async () => unwrap(await api.GET('/api/v1/daily-records', { params: { query: { start, end } } })),
+  });
+}
+
+export function useDailyRecord(id: string) {
+  return useQuery({
+    queryKey: [...keys.records, 'one', id] as const,
+    queryFn: async () =>
+      unwrap(await api.GET('/api/v1/daily-records/{record_id}', { params: { path: { record_id: id } } })),
+  });
+}
+
+export function useAddRecords() {
+  const refresh = useRefreshAfterChange();
+  return useMutation({
+    mutationFn: async ({ records, key }: { records: DailyRecordIn[]; key: string }) =>
+      unwrap(
+        await api.POST('/api/v1/daily-records', { body: { records }, params: { header: { 'Idempotency-Key': key } } }),
+      ),
+    onSuccess: refresh,
+  });
+}
+
+export function useCorrectRecord() {
+  const refresh = useRefreshAfterChange();
+  return useMutation({
+    mutationFn: async ({ id, body, key }: { id: string; body: DailyRecordIn; key: string }) =>
+      unwrap(
+        await api.PUT('/api/v1/daily-records/{record_id}', {
+          body,
+          params: { path: { record_id: id }, header: { 'Idempotency-Key': key } },
+        }),
+      ),
+    onSuccess: refresh,
+  });
+}
+
+export function useDeleteRecord() {
+  const refresh = useRefreshAfterChange();
+  return useMutation({
+    mutationFn: async (id: string) =>
+      unwrap(await api.DELETE('/api/v1/daily-records/{record_id}', { params: { path: { record_id: id } } })),
+    onSuccess: refresh,
+  });
+}
+
+/** Understands a sentence; saves nothing. */
+export async function parseQuickAdd(text: string, localTime: string) {
+  return unwrap(await api.POST('/api/v1/assistant/quick-add', { body: { text, local_time: localTime } }));
+}
+
+export function useProgress(start: string, end: string) {
+  return useQuery({
+    queryKey: [...keys.progress, start, end] as const,
+    queryFn: async () => unwrap(await api.GET('/api/v1/progress', { params: { query: { start, end } } })),
+  });
+}
+
+export function useSendFeedback() {
+  const refresh = useRefreshAfterChange();
+  return useMutation({
+    mutationFn: async ({ id, body, key }: { id: string; body: FeedbackIn; key: string }) =>
+      unwrap(
+        await api.POST('/api/v1/recommendations/{recommendation_id}/feedback', {
+          body,
+          params: { path: { recommendation_id: id }, header: { 'Idempotency-Key': key } },
+        }),
+      ),
+    onSuccess: refresh,
   });
 }
