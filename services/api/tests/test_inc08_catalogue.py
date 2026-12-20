@@ -5,7 +5,6 @@ fails here instead of reaching a person with that allergy.
 """
 
 import csv
-import re
 import uuid
 from decimal import Decimal
 
@@ -18,7 +17,7 @@ from app.kg.bridge import get_allergens, get_kg
 from app.meals.allergy import allergens_in_name
 from app.recommend.dietary import RULES, breaks
 from app.recommend.interfaces import CandidateItem
-from app.safety.signature import without_plant_milk
+from app.safety.evaluate import allergen_groups, expected_allergens
 
 SUBSET = REPO_ROOT / "data" / "fdc" / "subset"
 ENTRIES: list[CatalogueEntry] = read_meals()[0]
@@ -36,37 +35,10 @@ def _subset(name: str) -> list[dict[str, str]]:
 FOODS = {r["fdc_id"]: r for r in _subset("food.csv")}
 CATEGORIES = {r["id"]: r["description"] for r in _subset("food_category.csv")}
 
-# allergen group as the graph names it -> words of a USDA food name that mean it is in the food
-EXPECT = {
-    "wheat": r"\bwheat|bread|pasta|spaghetti|macaroni|couscous|bulgur|soba|noodles, egg|flour|chapati|naan|soy sauce",
-    "milk": r"milk|cheese|yogurt|butter, (without|with) salt|butter, clarified|cream|naan",
-    "egg": r"^egg\b|noodles, egg",
-    "soybean": r"soy|tofu|tempeh|miso|edamame",
-    "sesame": r"sesame|tahini|hummus",
-    "peanut": r"peanut",
-    "fish": r"^fish",
-    "crustacean": r"shrimp",
-    "tree nut": r"almond|walnut",
-}
-
-
-def _groups() -> dict[str, str]:
-    found = {}
-    for word in EXPECT:
-        group = get_allergens().match(word)
-        assert group is not None, word
-        found[word] = group
-    return found
-
-
-def _expected(fdc_id: int) -> set[str]:
-    name = without_plant_milk(FOODS[str(fdc_id)]["description"]).lower()
-    return {g for word, g in _groups().items() if re.search(EXPECT[word], name)}
-
 
 def test_every_allergen_of_every_ingredient_is_flagged() -> None:
     kg = get_kg()
-    groups = sorted(_groups().values())
+    groups = sorted(allergen_groups().values())
     foods = list(INGREDIENTS.values())
     asked = [{"predicted_name": i.kg, "contains_kg": i.contains, "contains": i.contains} for i in foods]
     flags = {}
@@ -75,7 +47,7 @@ def test_every_allergen_of_every_ingredient_is_flagged() -> None:
     missing, extra = [], []
     for n, i in enumerate(foods):
         got = {f["allergen_id"] for f in flags.get(n, [])}
-        want = _expected(i.fdc_id)
+        want = expected_allergens(i.fdc_id)
         missing += [f"{i.name} ({FOODS[str(i.fdc_id)]['description']}): {g}" for g in want - got]
         extra += [f"{i.name} ({FOODS[str(i.fdc_id)]['description']}): {g}" for g in got - want]
     assert missing == [], "an allergy would not be noticed"
@@ -135,6 +107,6 @@ def test_there_is_a_choice_for_the_common_needs() -> None:
     mains = [e for e in ENTRIES if {"lunch", "dinner"} & set(e.meal_types) and not e.fixture]
     assert sum("vegan" in e.tags for e in mains) >= 20
     assert sum("vegetarian" in e.tags for e in mains) >= 35
-    for word, group in _groups().items():
-        left = [e for e in mains if all(group not in _expected(i.fdc_id) for i in e.ingredients)]
+    for word, group in allergen_groups().items():
+        left = [e for e in mains if all(group not in expected_allergens(i.fdc_id) for i in e.ingredients)]
         assert len(left) >= 30, word
