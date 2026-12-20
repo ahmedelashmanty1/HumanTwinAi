@@ -1,0 +1,59 @@
+meal_id,foods,basis
+legacy-b-chicken-rice-vegetables,"White rice, cooked",usda_rice
+legacy-b-chicken-rice-vegetables,"Mixed vegetables, cooked",usda_mixed_veg
+legacy-b-chicken-rice-vegetables,Grilled chicken breast,usda_rate
+legacy-c-chicken-lentils-vegetables,"Lentils, cooked",usda_lentils
+legacy-c-chicken-lentils-vegetables,"Mixed vegetables, cooked",usda_mixed_veg
+legacy-c-chicken-lentils-vegetables,Grilled chicken breast,usda_rate
+legacy-d-eggs-bread-salad,Green leaf lettuce,fattoush
+legacy-d-eggs-bread-salad,Scrambled eggs,usda_rate
+eg-koshari,"White rice, cooked",usda_rice
+eg-koshari,"Macaroni, cooked",usda_pasta
+eg-koshari,"Lentils, cooked",usda_lentils
+eg-koshari,"Chickpeas, cooked",usda_chickpeas
+eg-koshari,Tomato sauce,usda_tomato_sauce
+eg-ful-medames,"Fava beans, cooked|Olive oil|Lemon juice|Cumin",ful
+eg-tameya-sandwich,"Ta'meya (falafel, nearest FDC record)",falafel
+eg-molokhia-chicken-rice,"Molokhia (jute leaves), cooked|Garlic|Ghee|Chicken breast, roasted",molokhia
+eg-molokhia-chicken-rice,"White rice, cooked",usda_rice
+eg-mahshi-kousa,*,kousa_mahshi
+eg-fatta,"White rice, cooked",usda_rice
+eg-fatta,Tomato sauce,usda_tomato_sauce
+eg-fatta,"Beef chuck, braised",usda_rate
+eg-bessara,"Fava beans, cooked",usda_fava
+eg-bessara,"Molokhia (jute leaves), cooked",usda_jute
+eg-breakfast-plate,"Fava beans, cooked",ful
+eg-shakshuka,"Eggs, cooked|Tomato|Green bell pepper|Onion",usda_rate
+eg-sayadeya,*,sayadeya
+eg-kofta-rice-salad,"Ground beef, cooked|Onion|Parsley",kofta
+eg-kofta-rice-salad,"White rice, cooked",usda_rice
+eg-kofta-rice-salad,Cucumber|Tomato,fattoush
+eg-lentil-soup,"Lentils, cooked",usda_lentils
+eg-lentil-soup,Onion|Carrot,usda_rate
+eg-salata-baladi,*,fattoush
+eg-baba-ghanoug,"Eggplant, cooked|Tahini|Garlic|Lemon juice|Olive oil",baba_ghanoug
+eg-hawawshi,"Ground beef, cooked|Onion|Green bell pepper",kofta
+eg-mesaqaa,"Eggplant, cooked|Tomato sauce|Onion|Green bell pepper|Sunflower oil",moussaka
+eg-mesaqaa,"White rice, cooked",usda_rice
+eg-bamya,"Okra, cooked|Beef chuck, braised|Tomato sauce|Onion",bamya
+eg-bamya,"White rice, cooked",usda_rice
+eg-ful-egg-sandwich,"Fava beans, cooked|Olive oil",ful
+eg-chicken-shawarma-plate,"Chicken breast, roasted|Tahini",shawarma_chicken
+eg-kebda-eskandarani,"Beef liver, pan-fried|Green bell pepper",usda_rate
+eg-hummus-plate,"Hummus, home prepared",hummus
+tuna-salad,"Tuna, canned in water",usda_tuna
+tuna-salad,Green leaf lettuce|Tomato|Cucumber|Olive oil|Lemon juice,fattoush
+chicken-potato-salad,Green leaf lettuce|Tomato|Olive oil,fattoush
+chicken-potato-salad,"Chicken breast, roasted|Baked potato with skin",usda_rate
+beef-stew-rice,"White rice, cooked",usda_rice
+beef-stew-rice,Tomato sauce,usda_tomato_sauce
+beef-stew-rice,"Beef chuck, braised|Baked potato with skin|Carrot|Onion",usda_rate
+pasta-tomato-sauce,"Pasta, cooked",usda_pasta
+pasta-tomato-sauce,Tomato sauce,usda_tomato_sauce
+vegetable-omelette-bread,Omelette (eggs)|Red bell pepper|Onion|Tomato,usda_rate
+rice-vegetables-yogurt,"White rice, cooked",usda_rice
+rice-vegetables-yogurt,"Mixed vegetables, cooked",usda_mixed_veg
+garlic-shrimp-rice,"White rice, cooked",usda_rice
+garlic-shrimp-rice,"Shrimp, cooked",usda_rate
+salmon-vegetables,"Mixed vegetables, cooked",usda_mixed_veg
+salmon-vegetables,"Atlantic salmon, cooked",usda_rate

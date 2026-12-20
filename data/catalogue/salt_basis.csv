@@ -1,0 +1,23 @@
+basis,kind,sodium_mg_per_100g,low,high,description,source
+ful,measured,494.4,272,960,"Foul moudamas: mean of 5 samples, one per Lebanese governorate (chloride titration)",https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7702163/
+falafel,measured,620,520,760,"Falafel: mean of 5 samples, one per Lebanese governorate (chloride titration)",https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7702163/
+molokhia,measured,405.6,280,668,"Yakhnet mloukhie: mean of 5 samples, one per Lebanese governorate (chloride titration)",https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7702163/
+kousa_mahshi,measured,460.8,280,704,"Koussa mihchi: mean of 5 samples, one per Lebanese governorate (chloride titration)",https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7702163/
+sayadeya,measured,460,320,600,"Sayadieh: mean of 5 samples, one per Lebanese governorate (chloride titration)",https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7702163/
+baba_ghanoug,measured,346.4,252,480,"Baba ghanouj: mean of 5 samples, one per Lebanese governorate (chloride titration)",https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7702163/
+moussaka,measured,451.2,240,760,"Mousaka batinjen: mean of 5 samples, one per Lebanese governorate (chloride titration)",https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7702163/
+bamya,measured,400,280,600,"Yakhnet bemieh: mean of 5 samples, one per Lebanese governorate (chloride titration)",https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7702163/
+hummus,measured,328,240,400,"Hummus bi tahini: mean of 5 samples, one per Lebanese governorate (chloride titration)",https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7702163/
+shawarma_chicken,measured,444.8,320,560,"Shawarma djeij: mean of 5 samples, one per Lebanese governorate (chloride titration)",https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7702163/
+kofta,measured,428,320,500,"Kafta w batata, nearest measured dish: mean of 5 samples, one per Lebanese governorate (chloride titration)",https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7702163/
+fattoush,measured,292,120,520,"Fattoush, nearest measured salad: mean of 5 samples, one per Lebanese governorate (chloride titration)",https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7702163/
+usda_rice,usda,382,,,"White rice, cooked, with salt; SR28 20545, 1 data point",https://fdc.nal.usda.gov/
+usda_pasta,usda,131,,,"Pasta, cooked, with added salt; SR28 20521, mean of 5 data points",https://fdc.nal.usda.gov/
+usda_lentils,usda,238,,,"Lentils, cooked, with salt; SR28 16370, calculated by USDA",https://fdc.nal.usda.gov/
+usda_chickpeas,usda,243,,,"Chickpeas, cooked, with salt; SR28 16357, calculated by USDA",https://fdc.nal.usda.gov/
+usda_fava,usda,241,,,"Broad beans, cooked, with salt; SR28 16353, calculated by USDA",https://fdc.nal.usda.gov/
+usda_jute,usda,247,,,"Jute leaves, cooked, with salt; SR28 11789, calculated by USDA",https://fdc.nal.usda.gov/
+usda_mixed_veg,usda,271,,,"Mixed vegetables, cooked, with salt; SR28 11894, calculated by USDA",https://fdc.nal.usda.gov/
+usda_tomato_sauce,usda,474,,,"Tomato sauce, canned (regular); SR28 11549, mean of 12 data points",https://fdc.nal.usda.gov/
+usda_tuna,usda,247,,,"Tuna, canned in water, drained (regular); SR28 15121, mean of 24 data points",https://fdc.nal.usda.gov/
+usda_rate,rate,,,,"USDA adds 236 mg of sodium (0.6 g of salt) per 100 g in its calculated ""with salt"" records; used here for foods with no such record",https://fdc.nal.usda.gov/

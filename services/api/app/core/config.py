@@ -53,6 +53,8 @@ class Settings(BaseSettings):
     llm_enabled: bool = False
     simulation_enabled: bool = True
 
+    privacy_contact: str | None = None  # shown in the privacy notice (NFR09); blank = the notice says it is not set
+
     job_default_timeout_s: int = 60
     cors_origins: list[str] = ["*"]
 
@@ -65,6 +67,7 @@ class Settings(BaseSettings):
         "ollama_url",
         "llm_provider",
         "llm_api_key",
+        "privacy_contact",
         mode="before",
     )
     @classmethod

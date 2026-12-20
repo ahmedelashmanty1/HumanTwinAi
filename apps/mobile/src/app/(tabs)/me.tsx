@@ -67,6 +67,12 @@ export default function MeScreen() {
       </Card>
       <Card>
         <Row testID="row-twin" title="Twin history" detail={s.twin} onPress={() => router.push('/twin/history')} />
+        <Row
+          testID="row-privacy"
+          title="Privacy and your data"
+          detail="What is stored, and how to delete it"
+          onPress={() => router.push('/legal/privacy')}
+        />
         <Row title="Connection status" onPress={() => router.push('/connection')} />
       </Card>
       {profile.error ? <Txt variant="bodySmall">{profile.error.message}</Txt> : null}

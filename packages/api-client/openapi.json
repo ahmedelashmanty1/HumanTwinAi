@@ -915,6 +915,22 @@
         "title": "DeclaredList",
         "type": "object"
       },
+      "DeleteAccountIn": {
+        "properties": {
+          "password": {
+            "description": "The account's password, asked again",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Password",
+            "type": "string"
+          }
+        },
+        "required": [
+          "password"
+        ],
+        "title": "DeleteAccountIn",
+        "type": "object"
+      },
       "DrugRef": {
         "properties": {
           "drug_id": {
@@ -3209,6 +3225,63 @@
         "title": "PreviewOut",
         "type": "object"
       },
+      "PrivacyOut": {
+        "properties": {
+          "contact": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Who to ask about personal data, or null when the team has not set it",
+            "title": "Contact"
+          },
+          "draft_photo_hours": {
+            "description": "Photos of meals never confirmed are deleted after this",
+            "title": "Draft Photo Hours",
+            "type": "integer"
+          },
+          "photo_analysis": {
+            "description": "Where a meal photo is analysed",
+            "enum": [
+              "off",
+              "own_server",
+              "cloud"
+            ],
+            "title": "Photo Analysis",
+            "type": "string"
+          },
+          "photo_provider": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The outside company that receives photos, if any",
+            "title": "Photo Provider"
+          },
+          "updated": {
+            "description": "Date of this version of the notice",
+            "title": "Updated",
+            "type": "string"
+          }
+        },
+        "required": [
+          "updated",
+          "photo_analysis",
+          "photo_provider",
+          "draft_photo_hours",
+          "contact"
+        ],
+        "title": "PrivacyOut",
+        "type": "object"
+      },
       "ProductOption": {
         "properties": {
           "formulation": {
@@ -4559,6 +4632,86 @@
   },
   "openapi": "3.1.0",
   "paths": {
+    "/api/v1/account/delete": {
+      "post": {
+        "description": "Delete the signed-in account and everything recorded for it, now and for good. Needs the password again.\nA wrong password is 403, so the app does not treat it as an ended session.",
+        "operationId": "delete_account_api_v1_account_delete_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeleteAccountIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Delete Account",
+        "tags": [
+          "account"
+        ]
+      }
+    },
     "/api/v1/auth/login": {
       "post": {
         "operationId": "login_api_v1_auth_login_post",
@@ -7040,6 +7193,28 @@
         "summary": "Confirm",
         "tags": [
           "photo meals"
+        ]
+      }
+    },
+    "/api/v1/privacy": {
+      "get": {
+        "description": "The facts of the privacy notice that depend on this server's settings. No sign-in needed.",
+        "operationId": "privacy_api_v1_privacy_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PrivacyOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Privacy",
+        "tags": [
+          "account"
         ]
       }
     },

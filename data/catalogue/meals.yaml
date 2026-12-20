@@ -6,7 +6,9 @@
 # allergens to source ingredients only. The loader rejects a meal if any fdc_id or KG name does not resolve.
 #
 # Status: the grams below are typical home portions drafted by Claude Code for the team to review; they are not taken
-# from a published recipe. `reviewed: false` until a team member (or the dietitian) checks the meal and sets it to true.
+# from a published recipe. Salt is estimated from measured dishes and USDA values: see salt_plan.csv, salt_basis.csv
+# and docs/evaluation/recipe_salt.md (after a change run `python -m app.catalogue.salt`).
+# `reviewed: false` until a team member (or the dietitian) checks the meal and sets it to true.
 version: 1
 defaults:
   curator: Claude Code (draft for team review)
@@ -38,6 +40,7 @@ meals:
       - {name: "Grilled chicken breast", fdc_id: 171477, grams: 120, kg: chicken}
       - {name: "White rice, cooked", fdc_id: 169757, grams: 150, kg: white rice}
       - {name: "Mixed vegetables, cooked", fdc_id: 170472, grams: 150, kg: mixed vegetables}
+      - {name: "Table salt", fdc_id: 173468, grams: 3.1, kg: salt, note: "Estimate. Basis: usda_rice, usda_mixed_veg, usda_rate (salt_basis.csv)"}
   - id: legacy-c-chicken-lentils-vegetables
     name: Chicken, lentils and vegetables
     cuisine: International
@@ -49,6 +52,7 @@ meals:
       - {name: "Grilled chicken breast", fdc_id: 171477, grams: 120, kg: chicken}
       - {name: "Lentils, cooked", fdc_id: 172421, grams: 150, kg: lentil}
       - {name: "Mixed vegetables, cooked", fdc_id: 170472, grams: 150, kg: mixed vegetables}
+      - {name: "Table salt", fdc_id: 173468, grams: 2.6, kg: salt, note: "Estimate. Basis: usda_lentils, usda_mixed_veg, usda_rate (salt_basis.csv)"}
   - id: legacy-d-eggs-bread-salad
     name: Eggs, bread and salad
     cuisine: International
@@ -60,6 +64,7 @@ meals:
       - {name: "Scrambled eggs", fdc_id: 172187, grams: 120, kg: egg}
       - {name: "Whole-wheat bread", fdc_id: 172688, grams: 60, kg: bread, contains: [wheat]}
       - {name: "Green leaf lettuce", fdc_id: 169249, grams: 80, kg: lettuce}
+      - {name: "Table salt", fdc_id: 173468, grams: 1.3, kg: salt, note: "Estimate. Basis: fattoush, usda_rate (salt_basis.csv)"}
 
   # ---- Egyptian dishes -------------------------------------------------------------------------------------------
   - id: eg-koshari
@@ -77,6 +82,7 @@ meals:
       - {name: "Tomato sauce", fdc_id: 169074, grams: 100, kg: tomato sauce}
       - {name: "Fried onion", fdc_id: 170000, grams: 25, kg: FOODON_03316347}
       - {name: "Sunflower oil (for frying the onion)", fdc_id: 171025, grams: 8, kg: sunflower oil}
+      - {name: "Table salt", fdc_id: 173468, grams: 3.2, kg: salt, note: "Estimate. Basis: usda_rice, usda_pasta, usda_lentils, usda_chickpeas, usda_tomato_sauce (salt_basis.csv)"}
   - id: eg-ful-medames
     name: Ful medames with bread
     name_ar: فول مدمس
@@ -90,6 +96,7 @@ meals:
       - {name: "Lemon juice", fdc_id: 167747, grams: 10, kg: lemon juice}
       - {name: "Cumin", fdc_id: 170923, grams: 1, kg: FOODON_00003396}
       - {name: "Baladi bread (whole-wheat pita)", fdc_id: 174916, grams: 60, kg: pita bread, contains: [wheat]}
+      - {name: "Table salt", fdc_id: 173468, grams: 2.8, kg: salt, note: "Estimate. Basis: ful (salt_basis.csv)"}
   - id: eg-tameya-sandwich
     name: Ta'meya sandwich
     name_ar: ساندوتش طعمية
@@ -103,6 +110,7 @@ meals:
       - {name: "Tomato", fdc_id: 170457, grams: 40, kg: FOODON_03301453}
       - {name: "Cucumber", fdc_id: 168409, grams: 30, kg: cucumber}
       - {name: "Tahini", fdc_id: 170189, grams: 15, kg: tahini, contains: [sesame]}
+      - {name: "Table salt", fdc_id: 173468, grams: 0.8, kg: salt, note: "Estimate. Basis: falafel (salt_basis.csv)"}
   - id: eg-molokhia-chicken-rice
     name: Molokhia with chicken and rice
     name_ar: ملوخية بالفراخ والرز
@@ -115,6 +123,7 @@ meals:
       - {name: "Ghee", fdc_id: 171314, grams: 8, kg: ghee, contains: [milk]}
       - {name: "Chicken breast, roasted", fdc_id: 171477, grams: 120, kg: chicken}
       - {name: "White rice, cooked", fdc_id: 169757, grams: 150, kg: white rice}
+      - {name: "Table salt", fdc_id: 173468, grams: 4.7, kg: salt, note: "Estimate. Basis: molokhia, usda_rice (salt_basis.csv)"}
   - id: eg-mahshi-kousa
     name: Mahshi kousa (stuffed zucchini)
     name_ar: محشي كوسة
@@ -129,6 +138,7 @@ meals:
       - {name: "Onion", fdc_id: 170000, grams: 20, kg: FOODON_03316347}
       - {name: "Parsley", fdc_id: 170416, grams: 5, kg: parsley}
       - {name: "Sunflower oil", fdc_id: 171025, grams: 10, kg: sunflower oil}
+      - {name: "Table salt", fdc_id: 173468, grams: 4.1, kg: salt, note: "Estimate. Basis: kousa_mahshi (salt_basis.csv)"}
   - id: eg-fatta
     name: Fatta with beef
     name_ar: فتة
@@ -143,6 +153,7 @@ meals:
       - {name: "Garlic", fdc_id: 169230, grams: 5, kg: garlic}
       - {name: "Vinegar", fdc_id: 172237, grams: 10, kg: vinegar}
       - {name: "Ghee", fdc_id: 171314, grams: 10, kg: ghee, contains: [milk]}
+      - {name: "Table salt", fdc_id: 173468, grams: 2.8, kg: salt, note: "Estimate. Basis: usda_rice, usda_tomato_sauce, usda_rate (salt_basis.csv)"}
   - id: eg-bessara
     name: Bessara with bread
     name_ar: بصارة
@@ -157,6 +168,7 @@ meals:
       - {name: "Garlic", fdc_id: 169230, grams: 5, kg: garlic}
       - {name: "Sunflower oil", fdc_id: 171025, grams: 10, kg: sunflower oil}
       - {name: "Baladi bread (whole-wheat pita)", fdc_id: 174916, grams: 60, kg: pita bread, contains: [wheat]}
+      - {name: "Table salt", fdc_id: 173468, grams: 1.4, kg: salt, note: "Estimate. Basis: usda_fava, usda_jute (salt_basis.csv)"}
   - id: eg-breakfast-plate
     name: Egyptian breakfast plate
     name_ar: فطار مصري
@@ -171,6 +183,7 @@ meals:
       - {name: "Tomato", fdc_id: 170457, grams: 50, kg: FOODON_03301453}
       - {name: "Cucumber", fdc_id: 168409, grams: 50, kg: cucumber}
       - {name: "Baladi bread (whole-wheat pita)", fdc_id: 174916, grams: 60, kg: pita bread, contains: [wheat]}
+      - {name: "Table salt", fdc_id: 173468, grams: 1.5, kg: salt, note: "Estimate. Basis: ful (salt_basis.csv)"}
   - id: eg-shakshuka
     name: Shakshuka with bread
     name_ar: شكشوكة
@@ -185,6 +198,7 @@ meals:
       - {name: "Onion", fdc_id: 170000, grams: 40, kg: FOODON_03316347}
       - {name: "Olive oil", fdc_id: 171413, grams: 10, kg: olive oil}
       - {name: "Baladi bread (whole-wheat pita)", fdc_id: 174916, grams: 60, kg: pita bread, contains: [wheat]}
+      - {name: "Table salt", fdc_id: 173468, grams: 2.2, kg: salt, note: "Estimate. Basis: usda_rate (salt_basis.csv)"}
   - id: eg-sayadeya
     name: Sayadeya (fish with rice)
     name_ar: صيادية
@@ -198,6 +212,7 @@ meals:
       - {name: "Onion", fdc_id: 170000, grams: 30, kg: FOODON_03316347}
       - {name: "Cumin", fdc_id: 170923, grams: 1, kg: FOODON_00003396}
       - {name: "Sunflower oil", fdc_id: 171025, grams: 10, kg: sunflower oil}
+      - {name: "Table salt", fdc_id: 173468, grams: 3.8, kg: salt, note: "Estimate. Basis: sayadeya (salt_basis.csv)"}
   - id: eg-kofta-rice-salad
     name: Kofta with rice and salad
     name_ar: كفتة بالرز والسلطة
@@ -211,6 +226,7 @@ meals:
       - {name: "White rice, cooked", fdc_id: 169757, grams: 150, kg: white rice}
       - {name: "Cucumber", fdc_id: 168409, grams: 50, kg: cucumber}
       - {name: "Tomato", fdc_id: 170457, grams: 50, kg: FOODON_03301453}
+      - {name: "Table salt", fdc_id: 173468, grams: 3.6, kg: salt, note: "Estimate. Basis: kofta, usda_rice, fattoush (salt_basis.csv)"}
   - id: eg-lentil-soup
     name: Lentil soup with bread
     name_ar: شوربة عدس
@@ -226,6 +242,7 @@ meals:
       - {name: "Sunflower oil", fdc_id: 171025, grams: 5, kg: sunflower oil}
       - {name: "Lemon juice", fdc_id: 167747, grams: 10, kg: lemon juice}
       - {name: "Baladi bread (whole-wheat pita)", fdc_id: 174916, grams: 40, kg: pita bread, contains: [wheat]}
+      - {name: "Table salt", fdc_id: 173468, grams: 1.6, kg: salt, note: "Estimate. Basis: usda_lentils, usda_rate (salt_basis.csv)"}
   - id: eg-roz-bel-laban
     name: Roz bel laban (rice pudding)
     name_ar: رز بلبن
@@ -251,6 +268,7 @@ meals:
       - {name: "Parsley", fdc_id: 170416, grams: 5, kg: parsley}
       - {name: "Olive oil", fdc_id: 171413, grams: 10, kg: olive oil}
       - {name: "Lemon juice", fdc_id: 167747, grams: 10, kg: lemon juice}
+      - {name: "Table salt", fdc_id: 173468, grams: 1.8, kg: salt, note: "Estimate. Basis: fattoush (salt_basis.csv)"}
   - id: eg-baba-ghanoug
     name: Baba ghanoug with bread
     name_ar: بابا غنوج
@@ -265,6 +283,7 @@ meals:
       - {name: "Lemon juice", fdc_id: 167747, grams: 10, kg: lemon juice}
       - {name: "Olive oil", fdc_id: 171413, grams: 5, kg: olive oil}
       - {name: "Baladi bread (whole-wheat pita)", fdc_id: 174916, grams: 60, kg: pita bread, contains: [wheat]}
+      - {name: "Table salt", fdc_id: 173468, grams: 1.6, kg: salt, note: "Estimate. Basis: baba_ghanoug (salt_basis.csv)"}
   - id: eg-hawawshi
     name: Hawawshi
     name_ar: حواوشي
@@ -276,6 +295,7 @@ meals:
       - {name: "Baladi bread (whole-wheat pita)", fdc_id: 174916, grams: 90, kg: pita bread, contains: [wheat]}
       - {name: "Onion", fdc_id: 170000, grams: 30, kg: FOODON_03316347}
       - {name: "Green bell pepper", fdc_id: 170427, grams: 20, kg: bell pepper}
+      - {name: "Table salt", fdc_id: 173468, grams: 1.4, kg: salt, note: "Estimate. Basis: kofta (salt_basis.csv)"}
   - id: eg-mesaqaa
     name: Mesaqa'a (eggplant in tomato sauce) with rice
     name_ar: مسقعة
@@ -290,6 +310,7 @@ meals:
       - {name: "Green bell pepper", fdc_id: 170427, grams: 30, kg: bell pepper}
       - {name: "Sunflower oil", fdc_id: 171025, grams: 15, kg: sunflower oil}
       - {name: "White rice, cooked", fdc_id: 169757, grams: 120, kg: white rice}
+      - {name: "Table salt", fdc_id: 173468, grams: 5.5, kg: salt, note: "Estimate. Basis: moussaka, usda_rice (salt_basis.csv)"}
   - id: eg-bamya
     name: Bamya (okra stew) with rice
     name_ar: بامية باللحمة
@@ -302,6 +323,7 @@ meals:
       - {name: "Tomato sauce", fdc_id: 169074, grams: 100, kg: tomato sauce}
       - {name: "Onion", fdc_id: 170000, grams: 20, kg: FOODON_03316347}
       - {name: "White rice, cooked", fdc_id: 169757, grams: 150, kg: white rice}
+      - {name: "Table salt", fdc_id: 173468, grams: 4.9, kg: salt, note: "Estimate. Basis: bamya, usda_rice (salt_basis.csv)"}
   - id: eg-cheese-tomato-sandwich
     name: White cheese and tomato sandwich
     name_ar: ساندوتش جبنة وطماطم
@@ -326,6 +348,7 @@ meals:
       - {name: "Boiled egg", fdc_id: 173424, grams: 50, kg: egg}
       - {name: "Baladi bread (whole-wheat pita)", fdc_id: 174916, grams: 80, kg: pita bread, contains: [wheat]}
       - {name: "Olive oil", fdc_id: 171413, grams: 5, kg: olive oil}
+      - {name: "Table salt", fdc_id: 173468, grams: 1.3, kg: salt, note: "Estimate. Basis: ful (salt_basis.csv)"}
   - id: eg-chicken-shawarma-plate
     name: Chicken shawarma plate
     name_ar: شاورما فراخ
@@ -339,6 +362,7 @@ meals:
       - {name: "Tomato", fdc_id: 170457, grams: 50, kg: FOODON_03301453}
       - {name: "Cucumber", fdc_id: 168409, grams: 50, kg: cucumber}
       - {name: "Onion", fdc_id: 170000, grams: 20, kg: FOODON_03316347}
+      - {name: "Table salt", fdc_id: 173468, grams: 1.6, kg: salt, note: "Estimate. Basis: shawarma_chicken (salt_basis.csv)"}
   - id: eg-kebda-eskandarani
     name: Kebda eskandarani (Alexandrian liver) sandwich
     name_ar: كبدة إسكندراني
@@ -352,6 +376,7 @@ meals:
       - {name: "Cumin", fdc_id: 170923, grams: 1, kg: FOODON_00003396}
       - {name: "Sunflower oil", fdc_id: 171025, grams: 10, kg: sunflower oil}
       - {name: "White bread (pita)", fdc_id: 174915, grams: 60, kg: pita bread, contains: [wheat]}
+      - {name: "Table salt", fdc_id: 173468, grams: 0.9, kg: salt, note: "Estimate. Basis: usda_rate (salt_basis.csv)"}
   - id: eg-hummus-plate
     name: Hummus plate with bread and vegetables
     name_ar: طبق حمص
@@ -365,6 +390,7 @@ meals:
       - {name: "Cucumber", fdc_id: 168409, grams: 50, kg: cucumber}
       - {name: "Tomato", fdc_id: 170457, grams: 50, kg: FOODON_03301453}
       - {name: "Olive oil", fdc_id: 171413, grams: 5, kg: olive oil}
+      - {name: "Table salt", fdc_id: 173468, grams: 0.2, kg: salt, note: "Estimate. Basis: hummus (salt_basis.csv)"}
 
   # ---- Everyday meals ----------------------------------------------------------------------------------------------
   - id: oatmeal-milk-banana
@@ -402,6 +428,7 @@ meals:
       - {name: "Cucumber", fdc_id: 168409, grams: 60, kg: cucumber}
       - {name: "Olive oil", fdc_id: 171413, grams: 10, kg: olive oil}
       - {name: "Lemon juice", fdc_id: 167747, grams: 10, kg: lemon juice}
+      - {name: "Table salt", fdc_id: 173468, grams: 2.1, kg: salt, note: "Estimate. Basis: usda_tuna, fattoush (salt_basis.csv)"}
   - id: chicken-potato-salad
     name: Grilled chicken with baked potato and salad
     cuisine: International
@@ -413,6 +440,7 @@ meals:
       - {name: "Green leaf lettuce", fdc_id: 169249, grams: 50, kg: lettuce}
       - {name: "Tomato", fdc_id: 170457, grams: 50, kg: FOODON_03301453}
       - {name: "Olive oil", fdc_id: 171413, grams: 5, kg: olive oil}
+      - {name: "Table salt", fdc_id: 173468, grams: 2.6, kg: salt, note: "Estimate. Basis: fattoush, usda_rate (salt_basis.csv)"}
   - id: beef-stew-rice
     name: Beef and vegetable stew with rice
     cuisine: International
@@ -425,6 +453,7 @@ meals:
       - {name: "Onion", fdc_id: 170000, grams: 30, kg: FOODON_03316347}
       - {name: "Tomato sauce", fdc_id: 169074, grams: 60, kg: tomato sauce}
       - {name: "White rice, cooked", fdc_id: 169757, grams: 150, kg: white rice}
+      - {name: "Table salt", fdc_id: 173468, grams: 4.1, kg: salt, note: "Estimate. Basis: usda_rice, usda_tomato_sauce, usda_rate (salt_basis.csv)"}
   - id: pasta-tomato-sauce
     name: Pasta with tomato sauce and parmesan
     cuisine: Italian
@@ -437,6 +466,7 @@ meals:
       - {name: "Olive oil", fdc_id: 171413, grams: 10, kg: olive oil}
       - {name: "Parmesan, grated", fdc_id: 171247, grams: 15, kg: parmesan cheese (grated), contains: [milk]}
       - {name: "Garlic", fdc_id: 169230, grams: 3, kg: garlic}
+      - {name: "Table salt", fdc_id: 173468, grams: 2.1, kg: salt, note: "Estimate. Basis: usda_pasta, usda_tomato_sauce (salt_basis.csv)"}
   - id: vegetable-omelette-bread
     name: Vegetable omelette with bread
     cuisine: International
@@ -449,6 +479,7 @@ meals:
       - {name: "Onion", fdc_id: 170000, grams: 20, kg: FOODON_03316347}
       - {name: "Tomato", fdc_id: 170457, grams: 40, kg: FOODON_03301453}
       - {name: "Whole-wheat bread", fdc_id: 172688, grams: 60, kg: bread, contains: [wheat]}
+      - {name: "Table salt", fdc_id: 173468, grams: 1.3, kg: salt, note: "Estimate. Basis: usda_rate (salt_basis.csv)"}
   - id: fruit-plate
     name: Fruit plate
     cuisine: International
@@ -479,6 +510,7 @@ meals:
       - {name: "White rice, cooked", fdc_id: 169757, grams: 150, kg: white rice}
       - {name: "Mixed vegetables, cooked", fdc_id: 170472, grams: 150, kg: mixed vegetables}
       - {name: "Plain yogurt, whole milk", fdc_id: 171284, grams: 100, kg: yogurt, contains: [milk]}
+      - {name: "Table salt", fdc_id: 173468, grams: 2.4, kg: salt, note: "Estimate. Basis: usda_rice, usda_mixed_veg (salt_basis.csv)"}
   - id: garlic-shrimp-rice
     name: Garlic shrimp with rice
     cuisine: International
@@ -491,6 +523,7 @@ meals:
       - {name: "Garlic", fdc_id: 169230, grams: 5, kg: garlic}
       - {name: "Butter", fdc_id: 173430, grams: 10, kg: butter, contains: [milk]}
       - {name: "Lemon juice", fdc_id: 167747, grams: 5, kg: lemon juice}
+      - {name: "Table salt", fdc_id: 173468, grams: 2.2, kg: salt, note: "Estimate. Basis: usda_rice, usda_rate (salt_basis.csv)"}
   - id: salmon-vegetables
     name: Salmon with vegetables
     cuisine: International
@@ -502,3 +535,4 @@ meals:
       - {name: "Mixed vegetables, cooked", fdc_id: 170472, grams: 150, kg: mixed vegetables}
       - {name: "Olive oil", fdc_id: 171413, grams: 10, kg: olive oil}
       - {name: "Lemon juice", fdc_id: 167747, grams: 10, kg: lemon juice}
+      - {name: "Table salt", fdc_id: 173468, grams: 1.8, kg: salt, note: "Estimate. Basis: usda_mixed_veg, usda_rate (salt_basis.csv)"}

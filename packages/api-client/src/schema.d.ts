@@ -4,6 +4,27 @@
  */
 
 export interface paths {
+    "/api/v1/account/delete": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Delete Account
+         * @description Delete the signed-in account and everything recorded for it, now and for good. Needs the password again.
+         *     A wrong password is 403, so the app does not treat it as an ended session.
+         */
+        post: operations["delete_account_api_v1_account_delete_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/auth/login": {
         parameters: {
             query?: never;
@@ -487,6 +508,26 @@ export interface paths {
          *     which foods may contain an allergen, and which could not be checked.
          */
         post: operations["confirm_api_v1_photo_meals__draft_id__confirm_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/privacy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Privacy
+         * @description The facts of the privacy notice that depend on this server's settings. No sign-in needed.
+         */
+        get: operations["privacy_api_v1_privacy_get"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -1072,6 +1113,14 @@ export interface components {
             declared: "unknown" | "none" | "listed";
             /** Items */
             items?: string[];
+        };
+        /** DeleteAccountIn */
+        DeleteAccountIn: {
+            /**
+             * Password
+             * @description The account's password, asked again
+             */
+            password: string;
         };
         /** DrugRef */
         DrugRef: {
@@ -1886,6 +1935,35 @@ export interface components {
             items: components["schemas"]["MealItemOut"][];
             totals: components["schemas"]["TotalsOut"];
         };
+        /** PrivacyOut */
+        PrivacyOut: {
+            /**
+             * Contact
+             * @description Who to ask about personal data, or null when the team has not set it
+             */
+            contact: string | null;
+            /**
+             * Draft Photo Hours
+             * @description Photos of meals never confirmed are deleted after this
+             */
+            draft_photo_hours: number;
+            /**
+             * Photo Analysis
+             * @description Where a meal photo is analysed
+             * @enum {string}
+             */
+            photo_analysis: "off" | "own_server" | "cloud";
+            /**
+             * Photo Provider
+             * @description The outside company that receives photos, if any
+             */
+            photo_provider: string | null;
+            /**
+             * Updated
+             * @description Date of this version of the notice
+             */
+            updated: string;
+        };
         /** ProductOption */
         ProductOption: {
             /** Formulation */
@@ -2353,6 +2431,73 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    delete_account_api_v1_account_delete_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DeleteAccountIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
     login_api_v1_auth_login_post: {
         parameters: {
             query?: never;
@@ -4145,6 +4290,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    privacy_api_v1_privacy_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PrivacyOut"];
                 };
             };
         };

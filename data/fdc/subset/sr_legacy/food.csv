@@ -58,3 +58,4 @@ fdc_id,data_type,description,food_category_id,publication_date
 175168,sr_legacy_food,"Fish, salmon, Atlantic, farmed, cooked, dry heat",15,2019-04-01
 175177,sr_legacy_food,"Fish, tilapia, cooked, dry heat",15,2019-04-01
 175180,sr_legacy_food,"Crustaceans, shrimp, cooked",15,2019-04-01
+173468,sr_legacy_food,"Salt, table",2,2019-04-01
